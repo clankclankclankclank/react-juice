@@ -60,7 +60,7 @@ function Templates() {
   return (
     <main id="main" className="templates-page">
       <h1>Start from a finished site</h1>
-      <p>Open one and use it like the real thing. Playhead is free and in the repository. The other two are part of React Juice Pro.</p>
+      <p>Open one and use it like the real thing. Playhead is free and in the repository. The other two are sold one by one on React Juice Pro.</p>
       <TemplateRows />
     </main>
   );
