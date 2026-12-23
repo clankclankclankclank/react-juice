@@ -1,7 +1,6 @@
 import { Link } from 'react-router';
-import SaltFlats from '@/components/juice/salt-flats';
 import SatinStitch from '@/components/juice/satin-stitch';
-import { CopyButton } from './code';
+import SpectralFold from '@/components/juice/spectral-fold';
 import { CATEGORIES } from './entry';
 import { ArrowRight } from './icons';
 import { PRO, REPO, SUPPORT } from './links';
@@ -12,21 +11,19 @@ const columns = {
   Pro: [[PRO, 'React Juice Pro'], [`${PRO}/pricing`, 'Pricing'], [`${PRO}/templates/smallhours`, 'Smallhours'], [`${PRO}/templates/weir`, 'Weir']],
   Legal: [[`${PRO}/terms`, 'Terms'], [`${PRO}/privacy`, 'Privacy'], [`${PRO}/refunds`, 'Refunds'], [`mailto:${SUPPORT}`, 'Support']]
 };
-const START = 'npx shadcn@latest add https://reactjuice.dev/r/spectral-fold.json';
 
 export default function Footer({ closing = false }: { closing?: boolean }) {
   return (
     <footer className="footer">
       <div className="footer-panel">
         {closing && (
-          <SaltFlats className="closing" tint="#ff6a4d" intensity={1.1}>
+          <SpectralFold className="closing" tint="var(--sky)" intensity={1.05} speed={0.6}>
             <h2>Build a page worth sharing</h2>
             <div className="closing-actions">
               <Link to="/components">Browse the library <ArrowRight /></Link>
               <a href={REPO}>Star it on GitHub</a>
             </div>
-            <div className="closing-command"><code>{START}</code><CopyButton text={START} label="Copy" className="button" /></div>
-          </SaltFlats>
+          </SpectralFold>
         )}
         <div className="footer-links">
           <div>
@@ -42,7 +39,7 @@ export default function Footer({ closing = false }: { closing?: boolean }) {
         </div>
         {/* Sewn in as it scrolls into view. The thread catches the light where you point. */}
         <div className="wordmark" role="img" aria-label="React Juice">
-          <SatinStitch aria-hidden color="#ff5a3d" thread={3} stitch={34} sheen={0.9} duration={2.6}>React Juice</SatinStitch>
+          <SatinStitch aria-hidden color="var(--thread)" thread={3} stitch={34} sheen={1} duration={2.6}>React Juice</SatinStitch>
         </div>
       </div>
     </footer>
