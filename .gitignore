@@ -1,0 +1,8 @@
+node_modules
+dist
+public/r
+src/site/sizes.json
+.DS_Store
+.vercel
+.env*
+src/site/traits.json
