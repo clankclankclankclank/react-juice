@@ -51,7 +51,7 @@ export default function App() {
           </Route>
         </Routes>
       </Suspense>
-      {!immersive && <Footer key={pathname} />}
+      {!immersive && <Footer key={pathname} closing={pathname === '/'} />}
     </>
   );
 }
