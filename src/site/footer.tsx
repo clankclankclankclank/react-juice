@@ -4,13 +4,13 @@ import SatinStitch from '@/components/juice/satin-stitch';
 import { CopyButton } from './code';
 import { CATEGORIES } from './entry';
 import { ArrowRight } from './icons';
-import { PRO, REPO } from './links';
+import { PRO, REPO, SUPPORT } from './links';
 
 const columns = {
   Library: [...Object.entries(CATEGORIES).map(([key, name]) => [`/components?category=${key}`, name]), ['/installation', 'Install guide']],
   Project: [['/templates', 'Templates'], [REPO, 'GitHub'], [`${REPO}/issues`, 'Report a problem'], [`${REPO}/blob/main/LICENSE`, 'MIT license']],
   Pro: [[PRO, 'React Juice Pro'], [`${PRO}/pricing`, 'Pricing'], [`${PRO}/templates/smallhours`, 'Smallhours'], [`${PRO}/templates/weir`, 'Weir']],
-  Legal: [[`${PRO}/terms`, 'Terms'], [`${PRO}/privacy`, 'Privacy'], [`${PRO}/refunds`, 'Refunds']]
+  Legal: [[`${PRO}/terms`, 'Terms'], [`${PRO}/privacy`, 'Privacy'], [`${PRO}/refunds`, 'Refunds'], [`mailto:${SUPPORT}`, 'Support']]
 };
 const START = 'npx shadcn@latest add https://reactjuice.dev/r/spectral-fold.json';
 
@@ -36,7 +36,7 @@ export default function Footer({ closing = false }: { closing?: boolean }) {
           {Object.entries(columns).map(([title, links]) => (
             <nav key={title} aria-label={title}>
               <h2>{title}</h2>
-              {links.map(([to, label]) => (to.startsWith('http') ? <a key={to} href={to}>{label}</a> : <Link key={to} to={to}>{label}</Link>))}
+              {links.map(([to, label]) => (/^(http|mailto)/.test(to) ? <a key={to} href={to}>{label}</a> : <Link key={to} to={to}>{label}</Link>))}
             </nav>
           ))}
         </div>

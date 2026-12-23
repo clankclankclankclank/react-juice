@@ -23,3 +23,4 @@ export function Stars() {
     </a>
   );
 }
+export const SUPPORT = 'support@reactjuice.dev';
