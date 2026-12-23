@@ -4,12 +4,12 @@ import FreshTag from '@/components/juice/fresh-tag';
 import SpectralFold from '@/components/juice/spectral-fold';
 import SwellType from '@/components/juice/swell-type';
 import { CATALOG } from './catalog';
-import Dial from './dial';
+import Console from './console';
 import { pathOf } from './entry';
-import Facts from './facts';
 import { ArrowRight } from './icons';
-import Jobs from './jobs';
+import Showcase from './showcase';
 import { TemplateRows } from './template-rows';
+import Words from './words';
 import releases from './releases.json';
 import './home.css';
 
@@ -43,11 +43,11 @@ export default function Home() {
         </div>
         <Link className="hero-source" to="/backgrounds/spectral-fold">Spectral Fold</Link>
       </SpectralFold>
-      <Dial />
-      <Jobs />
-      <Facts />
+      <Showcase />
+      <Words />
+      <Console />
       <section className="home-templates" aria-labelledby="templates">
-        <h2 id="templates">See it all working together</h2>
+        <h2 id="templates">Or start from a whole site</h2>
         <TemplateRows />
       </section>
     </main>

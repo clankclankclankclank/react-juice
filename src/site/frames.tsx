@@ -5,7 +5,7 @@ import BackstagePass from '@/components/juice/backstage-pass';
 import PrismReel from '@/components/juice/prism-reel';
 import { number, plain, toggle, type Entry, type Settings } from './entry';
 
-const scenes = [
+export const scenes = [
   {
     title: 'Altitude',
     subtitle: 'Hida, Japan',
