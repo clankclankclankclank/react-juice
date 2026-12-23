@@ -1,0 +1,141 @@
+import { MemoryRouter } from 'react-router';
+import assert from 'node:assert/strict';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { createServer } from 'vite';
+
+const server = await createServer({
+  server: { middlewareMode: true, ws: false, hmr: false, watch: null },
+  optimizeDeps: { noDiscovery: true },
+});
+try {
+  const { STUDIO } = await server.ssrLoadModule('/src/site/studio.tsx');
+  const { matches } = await server.ssrLoadModule('/src/site/discovery.ts');
+  const { startSettings } = await server.ssrLoadModule('/src/site/entry.ts');
+  assert.equal(new Set(STUDIO.map((e) => e.slug)).size, 13);
+  for (const entry of STUDIO) {
+    const html = renderToStaticMarkup(
+      createElement(entry.Demo, { settings: startSettings(entry) }),
+    );
+    assert.ok(html.includes('demo-'), entry.slug);
+    assert.ok(entry.usage('').includes('/' + entry.slug + "'"));
+  }
+  // Installed components must work outside the catalog, including when data
+  // is still loading or a parent supplies the clock or loading state.
+  async function renderPixel(slug, props) {
+    const { default: Pixel } = await server.ssrLoadModule(
+      '/src/components/juice/' + slug + '.tsx',
+    );
+    return renderToStaticMarkup(createElement(Pixel, props));
+  }
+  for (const [slug, props] of [
+    ['diff-text', { values: [] }],
+    ['fluid-stepper', { steps: [] }],
+    ['infinite-canvas', { images: [] }],
+    ['stacked-notifications', { messages: [] }],
+  ]) {
+    assert.doesNotMatch(await renderPixel(slug, props), /NaN|Infinity/, slug);
+  }
+  const caption = await renderPixel('kinetic-caption', {
+    text: 'one  two three',
+    bpm: 120,
+    seconds: 0.5,
+  });
+  assert.match(caption, /data-active="true">two/);
+  assert.doesNotMatch(caption, /<input|<button/);
+  const loaded = await renderPixel('smart-skeleton', {
+    children: 'Ready',
+    loading: false,
+  });
+  assert.match(loaded, /aria-busy="false"/);
+  assert.doesNotMatch(loaded, /<button|inert=""/);
+  const stepper = await renderPixel('fluid-stepper', {
+    steps: ['Only step'], initial: 8,
+  });
+  assert.match(stepper, /aria-current="step"/);
+  assert.doesNotMatch(stepper, /NaN|Infinity/);
+  assert.equal(STUDIO.filter((e) => matches(e, 'background webgl')).length, 2);
+  assert.equal(STUDIO.filter((e) => matches(e, 'under 0kb')).length, 0);
+  assert.deepEqual(
+    STUDIO.filter((e) =>
+      matches(e, 'checkout', { use: 'Ecommerce', renderer: 'CSS' }),
+    ).map((e) => e.slug),
+    ['morphing-checkout'],
+  );
+  assert.equal(
+    STUDIO.filter((e) =>
+      matches(e, '', { renderer: 'WebGL', dependencies: 'Standalone' }),
+    ).length,
+    0,
+  );
+  const { CATALOG } = await server.ssrLoadModule('/src/site/catalog.tsx');
+  const { ordered, isNew } = await server.ssrLoadModule(
+    '/src/site/releases.ts',
+  );
+  const { default: releases } = await server.ssrLoadModule(
+    '/src/site/releases.json',
+  );
+  const newest = ordered(CATALOG, 'newest');
+  assert.deepEqual(
+    newest.map((e) => e.slug),
+    releases.flat().filter((slug) => CATALOG.some((e) => e.slug === slug)),
+  );
+  assert.deepEqual(
+    newest.filter((e) => isNew(e.slug)).map((e) => e.slug),
+    releases[0],
+  );
+  const alphabetic = ordered(CATALOG, 'az');
+  assert.equal(alphabetic[0].name, 'Action Halo');
+  assert.ok(
+    alphabetic.every(
+      (e, i) =>
+        !i ||
+        alphabetic[i - 1].name.localeCompare(e.name, 'en', { numeric: true }) <=
+          0,
+    ),
+  );
+  const backgrounds = newest.filter(
+    (e) => e.category === 'backgrounds' && matches(e, 'webgl'),
+  );
+  assert.ok(
+    backgrounds.length && backgrounds.every((e) => e.draws.includes('WebGL')),
+  );
+  const { default: Browse } = await server.ssrLoadModule(
+    '/src/site/browse.tsx',
+  );
+  const render = (search = '') =>
+    renderToStaticMarkup(
+      createElement(
+        MemoryRouter,
+        { initialEntries: ['/components' + search] },
+        createElement(Browse),
+      ),
+    );
+  const slugs = (html) =>
+    Array.from(html.matchAll(/data-slug="([^"]+)"/g), (m) => m[1]);
+  const initial = render();
+  assert.equal(
+    (initial.match(/class="release-tag"/g) ?? []).length,
+    releases[0].length,
+  );
+  assert.deepEqual(
+    slugs(initial),
+    newest.map((e) => e.slug),
+  );
+  assert.deepEqual(
+    slugs(render('?sort=az')),
+    alphabetic.map((e) => e.slug),
+  );
+  assert.deepEqual(
+    slugs(render('?category=backgrounds&renderer=WebGL&q=webgl')),
+    backgrounds.map((e) => e.slug),
+  );
+  assert.match(render('?q=NoSuchPixelAtAll'), /No matching components/);
+  console.log(
+    'Studio, explorer and release checks passed for',
+    CATALOG.length,
+    'components',
+  );
+} finally {
+  await server.close();
+}
