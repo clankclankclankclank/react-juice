@@ -16,6 +16,7 @@ const site = (await Promise.all((await readdir(`${root}src/site`)).filter(f => f
 
 const server = await createServer({ root, logLevel: 'error', server: { middlewareMode: true, ws: false, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } });
 const { CATALOG } = await server.ssrLoadModule('/src/site/catalog.tsx');
+const { pathOf } = await server.ssrLoadModule('/src/site/entry.ts');
 await server.close();
 
 await mkdir(`${root}public/r`, { recursive: true });
@@ -97,6 +98,8 @@ const registry = { $schema: 'https://ui.shadcn.com/schema/registry.json', name: 
 const inRepo = item => ({ ...item, files: item.files.map(file => ({ ...file, path: 'src/' + file.path })) });
 await writeFile(`${root}public/r/registry.json`, JSON.stringify({ ...registry, items: index }, null, 2) + '\n');
 await writeFile(`${root}registry.json`, JSON.stringify({ ...registry, items: index.map(inRepo) }, null, 2) + '\n');
+const pages = ['/', '/components', '/templates', '/templates/playhead', '/installation', ...CATALOG.map(pathOf)];
+await writeFile(`${root}public/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(page => `<url><loc>https://reactjuice.dev${page}</loc></url>`).join('\n')}\n</urlset>\n`);
 await writeFile(`${root}src/site/traits.json`, JSON.stringify(traits, null, 2) + '\n');
 await writeFile(`${root}src/site/sizes.json`, JSON.stringify(sizes, null, 2) + '\n');
 console.log('Registry ready. Gzipped KB:', sizes);

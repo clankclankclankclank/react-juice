@@ -1,6 +1,7 @@
 node_modules
 dist
 public/r
+public/sitemap.xml
 src/site/sizes.json
 .DS_Store
 .vercel
