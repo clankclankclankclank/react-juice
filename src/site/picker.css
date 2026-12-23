@@ -1,0 +1,49 @@
+.picker { position: relative; }
+.picker-trigger { display: flex; align-items: center; gap: 9px; width: 100%; height: 43px; padding: 0 12px; border: 0; border-radius: var(--radius); background: var(--background); font-weight: 500; white-space: nowrap; }
+.picker-trigger:is(:hover, [aria-expanded='true']) { background: color-mix(in srgb, var(--foreground) 11%, var(--card)); }
+.picker svg { flex: none; }
+.picker-trigger > svg { color: var(--muted-foreground); }
+.picker-trigger:is(:hover, [aria-expanded='true']) > svg { color: var(--foreground); }
+.picker-trigger > svg:last-child { margin-left: auto; }
+
+.picker-menu { --row: 42px; position: absolute; top: calc(100% + 9px); right: 0; z-index: 9; min-width: max(100%, 168px); padding: 6px; border-radius: calc(var(--outer) + 2px); background: color-mix(in srgb, var(--card) 92%, var(--foreground)); box-shadow: 0 24px 50px -12px #000a, 0 0 0 1px color-mix(in srgb, var(--foreground) 15%, transparent), inset 0 1px 0 color-mix(in srgb, var(--foreground) 9%, transparent); transform-origin: 100% 0; }
+[data-theme='light'] .picker-menu { background: var(--raised); box-shadow: 0 24px 50px -16px #0005, 0 0 0 1px var(--border); }
+/* The one highlight. Every row is the same height, so its place is just a count of rows. */
+.picker-menu > i { position: absolute; inset: 6px 6px auto; height: var(--row); border-radius: calc(var(--radius) - 1px); background: color-mix(in srgb, var(--foreground) 12%, transparent); translate: 0 calc(var(--at) * var(--row)); pointer-events: none; }
+.picker-menu > button { position: relative; display: flex; align-items: center; gap: 11px; width: 100%; height: var(--row); padding: 0 12px; border: 0; border-radius: calc(var(--radius) - 1px); background: none; color: color-mix(in srgb, var(--foreground) 74%, transparent); text-align: left; white-space: nowrap; }
+.picker-menu > button:is([data-at='true'], [aria-checked='true']) { color: var(--foreground); }
+.picker-menu > button:focus-visible { outline-offset: -2px; }
+.picker-menu > button > :last-child:not(span) { margin-left: auto; }
+.picker-menu > button > span { padding-right: 18px; }
+.picker-menu small { color: var(--muted-foreground); font-size: .86em; font-variant-numeric: tabular-nums; }
+.picker-menu [aria-checked='true'] > svg:last-child { color: var(--primary); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .picker { --spring: linear(0, .37 11%, .78 24%, 1.02 38%, 1.07 48%, 1.03 64%, .995 80%, 1); }
+  .picker-trigger { transition: background .18s; }
+  .picker-trigger > svg:last-child { transition: rotate .45s var(--spring); }
+  .picker-trigger[aria-expanded='true'] > svg:last-child { rotate: 180deg; }
+  .picker-trigger > [data-moved='true'] { animation: picker-roll .38s cubic-bezier(.2, .9, .25, 1); }
+  .picker-menu { animation: picker-open .42s var(--spring); }
+  .picker-menu > i { transition: translate .42s var(--spring); }
+  .picker-menu > button { transition: color .15s; animation: picker-row .34s cubic-bezier(.2, .9, .25, 1) calc(var(--i) * 26ms + 30ms) backwards; }
+  .picker-menu > button > span { transition: translate .42s var(--spring); }
+  .picker-menu > button[data-at='true'] > span { translate: 3px 0; }
+  .picker-menu [aria-checked='true'] > svg:last-child { stroke-dasharray: 22; animation: picker-check .4s ease-out .16s backwards; }
+  @keyframes picker-open { from { opacity: 0; scale: .9 .8; } }
+  @keyframes picker-row { from { opacity: 0; translate: 0 -10px; } }
+  @keyframes picker-roll { from { opacity: 0; translate: 0 70%; filter: blur(4px); } }
+  @keyframes picker-check { from { stroke-dashoffset: 22; } }
+
+  /* Icons */
+  .glyph * { transform-box: fill-box; transform-origin: center; transition: transform .5s linear(0, .37 11%, .78 24%, 1.02 38%, 1.07 48%, 1.03 64%, .995 80%, 1); }
+  :is(button, a):is(:hover, [data-at='true']) .glyph-all circle { transform: translate(-10px, 10px); }
+  :is(button, a):is(:hover, [data-at='true']) .glyph-all rect:nth-of-type(2) { transform: translate(10px, -10px); }
+  :is(button, a):is(:hover, [data-at='true']) .glyph-micro .knob { transform: translateX(-8px); }
+  :is(button, a):is(:hover, [data-at='true']) .glyph-components .lid { transform: translateY(-2.5px); }
+  :is(button, a):is(:hover, [data-at='true']) .glyph-backgrounds .sun { transform: translate(-6.5px, -.5px); }
+  :is(button, a):is(:hover, [data-at='true']) .glyph-text .caret { animation: caret .7s steps(2, jump-none) infinite; }
+  :is(button, a):is(:hover, [aria-expanded='true']) .glyph-tune .first { transform: translateX(-7px); }
+  :is(button, a):is(:hover, [aria-expanded='true']) .glyph-tune .second { transform: translateX(7px); }
+  @keyframes caret { to { opacity: 0; } }
+}

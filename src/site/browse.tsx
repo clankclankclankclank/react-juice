@@ -1,117 +1,25 @@
-import { useId, useRef, useState, useEffect, type ReactNode } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { CATALOG } from './catalog';
 import { filters, matches, type Filters } from './discovery';
 import { CATEGORIES } from './entry';
 import { Card } from './catalog-card';
-import { All, Check, Down, Search, Sort, Tune } from './icons';
+import { All, CATEGORY_ICONS, Clock, Letters, Search, Shrink, Sort, Tune } from './icons';
+import { Picker, type Choice } from './picker';
 import { ordered } from './releases';
 import './browse.css';
 
-const categories = { all: 'All components', ...CATEGORIES };
-const sorting = { az: 'A to Z', newest: 'Newest' };
-
-function Picker({
-  label,
-  icon,
-  options,
-  value,
-  change,
-}: {
-  label: string;
-  icon: ReactNode;
-  options: Record<string, string>;
-  value: string;
-  change: (key: string) => void;
-}) {
-  const root = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const id = useId();
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('pointerdown', close);
-    root.current
-      ?.querySelector<HTMLButtonElement>('[aria-checked=true]')
-      ?.focus({ preventScroll: true });
-    return () => document.removeEventListener('pointerdown', close);
-  }, [open]);
-  function dismiss() {
-    setOpen(false);
-    trigger.current?.focus({ preventScroll: true });
-  }
-  return (
-    <div
-      className="catalog-picker"
-      ref={root}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
-      }}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape' && open) {
-          e.preventDefault();
-          dismiss();
-          return;
-        }
-        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
-        e.preventDefault();
-        if (!open) {
-          setOpen(true);
-          return;
-        }
-        const buttons = Array.from(
-          e.currentTarget.querySelectorAll<HTMLButtonElement>(
-            '[role=menuitemradio]',
-          ),
-        );
-        const index = buttons.indexOf(e.target as HTMLButtonElement);
-        buttons[
-          e.key === 'Home'
-            ? 0
-            : e.key === 'End'
-              ? buttons.length - 1
-              : (index + (e.key === 'ArrowDown' ? 1 : -1) + buttons.length) %
-                buttons.length
-        ].focus();
-      }}
-    >
-      <button
-        ref={trigger}
-        aria-label={label + ', ' + options[value]}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={open ? id : undefined}
-        onClick={() => setOpen(!open)}
-      >
-        {icon}
-        {options[value]}
-        <Down />
-      </button>
-      {open && (
-        <div id={id} role="menu" aria-label={label}>
-          {Object.entries(options).map(([key, text]) => (
-            <button
-              key={key}
-              role="menuitemradio"
-              aria-checked={key === value}
-              tabIndex={-1}
-              onClick={() => {
-                change(key);
-                dismiss();
-              }}
-            >
-              {text}
-              {key === value && <Check />}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+const categories: Record<string, Choice> = { all: { label: 'All components', icon: <All />, count: CATALOG.length } };
+for (const key of Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[]) {
+  const Icon = CATEGORY_ICONS[key];
+  categories[key] = { label: CATEGORIES[key], icon: <Icon />, count: CATALOG.filter(entry => entry.category === key).length };
 }
+const sorting: Record<string, Choice> = {
+  newest: { label: 'Newest', icon: <Clock /> },
+  az: { label: 'A to Z', icon: <Letters /> },
+  smallest: { label: 'Smallest', icon: <Shrink /> }
+};
+const anyOf = (options: string[]): Record<string, Choice> => Object.fromEntries([['', { label: 'Any' }], ...options.map(label => [label, { label }])]);
 
 export default function Browse() {
   const [params, update] = useSearchParams();
@@ -119,7 +27,8 @@ export default function Browse() {
   const query = params.get('q') ?? '';
   const category = params.get('category') ?? 'all';
   const group = Object.hasOwn(categories, category) ? category : 'all';
-  const sort = params.get('sort') === 'az' ? 'az' : 'newest';
+  const asked = params.get('sort') ?? '';
+  const sort = Object.hasOwn(sorting, asked) ? asked : 'newest';
   const active: Filters = {};
   for (const key of Object.keys(filters) as (keyof Filters)[]) {
     const value = params.get(key);
@@ -140,7 +49,7 @@ export default function Browse() {
     update(next, { replace: true, preventScrollReset: true });
   }
   function clear() {
-    update(sort === 'az' ? { sort } : {}, {
+    update(sort === 'newest' ? {} : { sort }, {
       replace: true,
       preventScrollReset: true,
     });
@@ -167,7 +76,7 @@ export default function Browse() {
           </label>
           <Picker
             label="Category"
-            icon={<All />}
+            icon={categories[group].icon}
             options={categories}
             value={group}
             change={(key) => change('category', key === 'all' ? '' : key)}
@@ -193,20 +102,15 @@ export default function Browse() {
         </div>
       </div>
       <div id="more-filters" hidden={!expanded} className="catalog-filters">
-        {Object.entries(filters).map(([key, options]) => (
-          <label key={key}>
-            {key === 'use' ? 'Use case' : key}
-            <select
-              value={active[key as keyof Filters] ?? ''}
-              onChange={(e) => change(key, e.target.value)}
-            >
-              <option value="">Any</option>
-              {options.map((option) => (
-                <option key={option}>{option}</option>
-              ))}
-            </select>
-          </label>
-        ))}
+        {Object.entries(filters).map(([key, options]) => {
+          const name = key === 'use' ? 'Use case' : key[0].toUpperCase() + key.slice(1);
+          return (
+            <div key={key}>
+              <span aria-hidden>{name}</span>
+              <Picker label={name} options={anyOf(options)} value={active[key as keyof Filters] ?? ''} change={value => change(key, value)} />
+            </div>
+          );
+        })}
         <button className="button" onClick={clear}>
           Clear filters
         </button>

@@ -1,11 +1,12 @@
 import {matches} from './discovery';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { CATALOG } from './catalog';
 import { CATEGORIES, pathOf } from './entry';
 import { All, CATEGORY_ICONS, Search } from './icons';
 
 type Category = keyof typeof CATEGORIES;
+const GROUPS = ['all', ...Object.keys(CATEGORIES)] as (Category | 'all')[];
 
 export default function Shell() {
   const [category, setCategory] = useState<Category | 'all'>('all');
@@ -22,8 +23,8 @@ export default function Shell() {
     <div className="shell">
       <aside className="sidebar" aria-label="Components">
         <NavLink to="/components" className="sidebar-all"><All /> Browse all components</NavLink>
-        <div className="segments" role="group" aria-label="Category">
-          {(['all', ...Object.keys(CATEGORIES)] as (Category | 'all')[]).map(id => {
+        <div className="segments" role="group" aria-label="Category" style={{ '--at': GROUPS.indexOf(category) } as CSSProperties}>
+          {GROUPS.map(id => {
             const Icon = id === 'all' ? All : CATEGORY_ICONS[id];
             const name = id === 'all' ? 'All' : CATEGORIES[id];
             return (
