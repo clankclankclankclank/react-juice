@@ -96,7 +96,7 @@ Swap `claude` for `cursor`, `vscode`, `codex` or `opencode`.
 
 ## React Juice Pro
 
-The free library stays free. Pro adds 15 bigger pieces, from a real fluid simulation to a price chart you can measure with your finger. Every one runs on the site, so you can play with them before you pay.
+The free library stays free. Pro adds 27 bigger pieces, from a real fluid simulation to a price chart you can measure with your finger. Every one runs on the site, so you can play with them before you pay.
 
 <a href="https://pro.reactjuice.dev/components">
   <picture>
