@@ -7,7 +7,7 @@
     </picture>
   </a>
   <h3>React components in motion</h3>
-  <p>114 free animated components that take on your theme.<br />Copy the code, install it with one command, or let your agent do it.</p>
+  <p>129 free animated components that take on your theme.<br />Copy the code, install it with one command, or let your agent do it.</p>
   <p>
     <a href="LICENSE"><img src=".github/readme/badge-license.svg" alt="License: MIT"></a>
     &nbsp;
@@ -42,10 +42,10 @@ Every component has a live demo with controls, its props and its full source. Al
 
 | Category | Count | What you'll find |
 | --- | ---: | --- |
-| [Components](https://reactjuice.dev/components?category=components) | 38 | Galleries, menus, cards, docks and pickers you can drag, flip and throw |
-| [Text](https://reactjuice.dev/components?category=text) | 27 | Headlines that fill, swell, flip, stretch and cast shadows |
-| [Backgrounds](https://reactjuice.dev/components?category=backgrounds) | 25 | Liquid, light, weather and a black hole, for whole sections |
-| [Micro](https://reactjuice.dev/components?category=micro) | 24 | Buttons, sliders, tabs and confirmations that answer your hand |
+| [Components](https://reactjuice.dev/components?category=components) | 44 | Galleries, menus, cards, docks and pickers you can drag, flip and throw |
+| [Text](https://reactjuice.dev/components?category=text) | 30 | Headlines that fill, swell, flip, stretch and cast shadows |
+| [Backgrounds](https://reactjuice.dev/components?category=backgrounds) | 28 | Liquid, light, weather and a black hole, for whole sections |
+| [Micro](https://reactjuice.dev/components?category=micro) | 27 | Buttons, sliders, tabs and confirmations that answer your hand |
 
 ## Installation
 
