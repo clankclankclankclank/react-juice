@@ -44,6 +44,42 @@
       ]
     },
     {
+      "name": "air-mail",
+      "type": "registry:component",
+      "title": "Air Mail",
+      "description": "A newsletter form written on a letter. Sign up and it slides into its envelope, which folds shut and gets a seal.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/air-mail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "awning",
+      "type": "registry:component",
+      "title": "Awning",
+      "description": "A select menu that rolls out like the awning over a shop, with a striped edge that flaps as it lands.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/awning.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "backstage-pass",
       "type": "registry:component",
       "title": "Backstage Pass",
@@ -111,6 +147,26 @@
       "files": [
         {
           "path": "src/components/juice/card-wheel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "clothesline",
+      "type": "registry:component",
+      "title": "Clothesline",
+      "description": "A moving row of photos or cards, pegged to a line. Stop it, and everything swings on.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/clothesline.tsx",
           "type": "registry:component"
         },
         {
@@ -712,6 +768,22 @@
       ]
     },
     {
+      "name": "hole-punch",
+      "type": "registry:component",
+      "title": "Hole Punch",
+      "description": "A checklist on a punch card. Ticking an item punches a real hole, and the paper dot falls out.",
+      "categories": [
+        "micro"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/hole-punch.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "huddle",
       "type": "registry:component",
       "title": "Huddle",
@@ -808,6 +880,26 @@
       ]
     },
     {
+      "name": "juice-bar",
+      "type": "registry:component",
+      "title": "Juice Bar",
+      "description": "A bar chart served in glasses. New numbers are poured in, and the juice sloshes when you brush past.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/juice-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "juice-pour",
       "type": "registry:component",
       "title": "Juice Pour",
@@ -859,6 +951,26 @@
       "files": [
         {
           "path": "src/components/juice/kinetic-caption.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "kite-tip",
+      "type": "registry:component",
+      "title": "Kite Tip",
+      "description": "A tooltip that goes up like a kite. It hangs on a string, leans into your pointer and sways in the wind.",
+      "categories": [
+        "micro"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/kite-tip.tsx",
           "type": "registry:component"
         },
         {
@@ -1104,6 +1216,26 @@
       ]
     },
     {
+      "name": "marble-switch",
+      "type": "registry:component",
+      "title": "Marble Switch",
+      "description": "A switch that tips like a seesaw, so the glass marble inside rolls to the other end.",
+      "categories": [
+        "micro"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/marble-switch.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "mercury-bath",
       "type": "registry:component",
       "title": "Mercury Bath",
@@ -1159,6 +1291,26 @@
       "files": [
         {
           "path": "src/components/juice/murmuration.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "needle-drop",
+      "type": "registry:component",
+      "title": "Needle Drop",
+      "description": "An audio player with a record on it. Pick up the arm and put the needle down where you want to listen.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/needle-drop.tsx",
           "type": "registry:component"
         },
         {
@@ -1228,6 +1380,30 @@
       ]
     },
     {
+      "name": "night-shift",
+      "type": "registry:component",
+      "title": "Night Shift",
+      "description": "A skyline for the bottom of a section, where people keep switching their lights on and off.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/night-shift.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/pixel-shader.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "one-light",
       "type": "registry:component",
       "title": "One Light",
@@ -1268,6 +1444,22 @@
         {
           "path": "src/hooks/use-onscreen-frame.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "paper-clock",
+      "type": "registry:component",
+      "title": "Paper Clock",
+      "description": "A countdown on paper pads. Every time a number changes, its sheet tears off and flutters away.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/paper-clock.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -1336,6 +1528,30 @@
         {
           "path": "src/hooks/use-onscreen-frame.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "pinwheels",
+      "type": "registry:component",
+      "title": "Pinwheels",
+      "description": "A field of paper pinwheels. Gusts run across it, and every wheel you pass picks up speed and color.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/pinwheels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/pixel-shader.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -1660,6 +1876,26 @@
       ]
     },
     {
+      "name": "read-along",
+      "type": "registry:component",
+      "title": "Read Along",
+      "description": "A paragraph that inks itself in, line after line, as people scroll to it.",
+      "categories": [
+        "text"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/read-along.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "ribbon-type",
       "type": "registry:component",
       "title": "Ribbon Type",
@@ -1676,6 +1912,22 @@
         {
           "path": "src/hooks/use-onscreen-frame.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "roll-call",
+      "type": "registry:component",
+      "title": "Roll Call",
+      "description": "Link text whose letters roll over one by one, starting where your pointer came in.",
+      "categories": [
+        "text"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/roll-call.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -1779,6 +2031,26 @@
       "files": [
         {
           "path": "src/components/juice/screen-wall.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "shear-type",
+      "type": "registry:component",
+      "title": "Shear Type",
+      "description": "A headline cut into strips that slide into line. Brush across it and it shears like a deck of cards.",
+      "categories": [
+        "text"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/shear-type.tsx",
           "type": "registry:component"
         },
         {
@@ -2331,6 +2603,34 @@
       "files": [
         {
           "path": "src/components/juice/velvet-orbs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/light-surface.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/pixel-shader.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "wet-paper",
+      "type": "registry:component",
+      "title": "Wet Paper",
+      "description": "Watercolor that blooms on wet paper, dries with a dark edge and makes room for the next drop.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/wet-paper.tsx",
           "type": "registry:component"
         },
         {

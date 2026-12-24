@@ -1,4 +1,5 @@
 import { FRAMES } from './frames';
+import { HARVEST } from './harvest';
 import { JUICE } from './juice';
 import { STUDIO } from "./studio";
 import { EDITIONS } from './editions';
@@ -151,7 +152,7 @@ const FIRST: Entry[] = [
   }
 ];
 
-export const CATALOG: Entry[] = (Object.keys(CATEGORIES) as Entry['category'][]).flatMap(id => [...EDITIONS, ...COLLECTION, ...PARTS, ...CONTROLS, ...MICRO, ...FIRST, ...LETTERING, ...TEXT, ...SCENES, ...BACKGROUNDS,...STUDIO, ...FRAMES, ...JUICE].filter(entry => entry.category === id));
+export const CATALOG: Entry[] = (Object.keys(CATEGORIES) as Entry['category'][]).flatMap(id => [...EDITIONS, ...COLLECTION, ...PARTS, ...CONTROLS, ...MICRO, ...FIRST, ...LETTERING, ...TEXT, ...SCENES, ...BACKGROUNDS,...STUDIO, ...FRAMES, ...JUICE, ...HARVEST].filter(entry => entry.category === id));
 
 function Rock({ small }: { small?: boolean }) {
   const drag = (event: React.PointerEvent<HTMLDivElement>) => {

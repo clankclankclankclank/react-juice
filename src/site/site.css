@@ -381,3 +381,28 @@ td code { white-space: nowrap; }
 .button.pour:is(:hover, :focus-visible)::before { top: -60px; rotate: 130deg; }
 .button.clear { background: color-mix(in srgb, var(--background) 45%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 22%, transparent); backdrop-filter: blur(10px); }
 .demo-swell { font: italic 400 clamp(3.4rem, 15cqi, 9rem)/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -.05em; }
+.demo-harvest-top { width: min(400px, 84cqi); margin: 0 auto; padding-top: clamp(20px, 9cqi, 84px); }
+.demo-glasses { display: grid; justify-items: center; gap: 30px; width: min(720px, 92cqi); }
+.demo-pads { width: min(760px, 90cqi); }
+.demo-pads > p { margin-bottom: 26px; font: 500 1.7rem/1.2 'Funnel Display Variable', sans-serif; letter-spacing: -0.02em; text-align: center; }
+.demo-pads [role='timer'] { font-family: 'Funnel Display Variable', sans-serif; }
+.demo-mail { width: min(430px, 90cqi); }
+.demo-mail[data-small='true'] { width: 430px; scale: 0.6; }
+.demo-record { width: min(520px, 90cqi); }
+.demo-record[data-small='true'] { width: 520px; scale: 0.66; }
+.demo-washing { display: grid; align-content: center; height: 100%; }
+.demo-print { padding: 9px 9px 30px; background: #fbf8f1; box-shadow: 0 10px 22px -10px #000a; }
+.demo-print img { display: block; width: 190px; aspect-ratio: 1 / var(--tall); object-fit: cover; }
+.demo-washing[data-small='true'] .demo-print { padding: 6px 6px 18px; }
+.demo-washing[data-small='true'] .demo-print img { width: 96px; }
+.demo-switches { display: grid; gap: 26px; font-size: 1.1rem; }
+.demo-tools { display: flex; gap: 12px; margin-top: 60px; }
+.demo-tools .button { width: 48px; height: 48px; }
+.demo-roll { display: grid; justify-items: center; gap: 4px; font: 500 clamp(2.6rem, 9cqi, 5rem)/1.2 'Funnel Display Variable', sans-serif; letter-spacing: -0.04em; }
+.demo-roll a { padding: 0 0.2em; text-decoration: none; }
+.demo-roll[data-small='true'] { font-size: 2.7rem; }
+.demo-scroll { height: 100%; overflow-y: auto; padding: 300px 0 380px; }
+.demo-scroll > .tip { margin: 0 0 120px; text-align: center; }
+.demo-scroll > .demo-copy { margin: 0 auto !important; }
+.demo-tight { font-size: clamp(2.6rem, 11cqi, 8.4rem); }
+.card .card-stage .demo-aloud { padding: 0; font-size: clamp(1.5rem, 8.4cqi, 2.2rem); }
