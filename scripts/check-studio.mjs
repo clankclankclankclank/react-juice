@@ -1,5 +1,6 @@
 import { MemoryRouter } from 'react-router';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
@@ -131,6 +132,12 @@ try {
     backgrounds.map((e) => e.slug),
   );
   assert.match(render('?q=NoSuchPixelAtAll'), /No matching components/);
+  const readme = await readFile('README.md', 'utf8');
+  assert.ok(readme.includes(`${CATALOG.length} free animated components`), 'README: total count');
+  for (const category of ['components', 'text', 'backgrounds', 'micro']) {
+    const count = CATALOG.filter((e) => e.category === category).length;
+    assert.match(readme, new RegExp(`category=${category}\\) \\| ${count} \\|`), `README: ${category} count`);
+  }
   console.log(
     'Studio, explorer and release checks passed for',
     CATALOG.length,
