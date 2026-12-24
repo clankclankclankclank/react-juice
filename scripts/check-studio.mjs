@@ -34,6 +34,15 @@ try {
     ['fluid-stepper', { steps: [] }],
     ['infinite-canvas', { images: [] }],
     ['stacked-notifications', { messages: [] }],
+    ['juice-bar', { items: [] }],
+    ['juice-bar', { items: [{ label: 'None', value: 0 }] }],
+    ['clothesline', { children: [] }],
+    ['awning', { label: 'Room', options: [] }],
+    ['hole-punch', { label: 'List', items: [] }],
+    ['read-along', { children: '' }],
+    ['shear-type', { children: '' }],
+    ['roll-call', { children: '' }],
+    ['paper-clock', { to: 'not a date' }],
   ]) {
     assert.doesNotMatch(await renderPixel(slug, props), /NaN|Infinity/, slug);
   }
@@ -50,6 +59,8 @@ try {
   });
   assert.match(loaded, /aria-busy="false"/);
   assert.doesNotMatch(loaded, /<button|inert=""/);
+  // A countdown that is over shows zeros, never negative numbers.
+  assert.doesNotMatch(await renderPixel('paper-clock', { to: 0 }), />-\d/);
   const stepper = await renderPixel('fluid-stepper', {
     steps: ['Only step'], initial: 8,
   });
