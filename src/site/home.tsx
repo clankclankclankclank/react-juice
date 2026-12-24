@@ -9,7 +9,6 @@ import { pathOf } from './entry';
 import Features from './features';
 import { ArrowRight } from './icons';
 import { poster } from './posters';
-import Showcase from './showcase';
 import { TemplateRows } from './template-rows';
 import releases from './releases.json';
 import './home.css';
@@ -49,7 +48,6 @@ export default function Home() {
         </div>
         <Link className="hero-source" to="/backgrounds/spectral-fold">Spectral Fold</Link>
       </SpectralFold>
-      <Showcase />
       <Features />
       <section className="wall" aria-labelledby="wall">
         <header>
