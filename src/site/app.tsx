@@ -5,6 +5,7 @@ import { CATALOG } from './catalog';
 import ComponentPage from './component-page';
 import { matches } from './discovery';
 import { pathOf } from './entry';
+import { metaOf } from './meta';
 import Footer from './footer';
 import Home from './home';
 import { Logo, Moon, Search, Sun } from './icons';
@@ -15,12 +16,6 @@ import { TemplateRows } from './template-rows';
 import { setTheme, useTheme } from './theme';
 
 const Playhead = lazy(() => import('../templates/playhead/playhead'));
-const pages: Record<string, string> = {
-  '/components': 'Components',
-  '/installation': 'Installation',
-  '/templates': 'Templates',
-  '/templates/playhead': 'Playhead, a free portfolio template'
-};
 
 export default function App() {
   const { pathname } = useLocation();
@@ -28,8 +23,7 @@ export default function App() {
   const immersive = pathname.startsWith('/templates/');
   useEffect(() => {
     scrollTo(0, 0);
-    const title = CATALOG.find(entry => pathOf(entry) === pathname)?.name ?? pages[pathname];
-    document.title = title ? `${title} | React Juice` : 'React Juice: animated React components';
+    document.title = metaOf(pathname).title;
   }, [pathname]);
 
   return (
