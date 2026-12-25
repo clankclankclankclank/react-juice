@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router';
 import FreshTag from '@/components/juice/fresh-tag';
 import ScreenWall from '@/components/juice/screen-wall';
@@ -10,9 +10,9 @@ import Features from './features';
 import { ArrowRight, GitHub } from './icons';
 import { REPO } from './links';
 import { poster } from './posters';
-import { useStats } from './stats';
 import { TemplateRows } from './template-rows';
 import releases from './releases.json';
+import visitors from './visitors.json';
 import './home.css';
 
 /** The best-looking pictures, ordered so neighbors never share a color. */
@@ -22,12 +22,13 @@ const WALL = [
 ].map(poster);
 const fresh = releases[0].map(slug => CATALOG.find(entry => entry.slug === slug)!);
 
-/** A real number from the site's own analytics. The line keeps its place while it loads, and stays empty without one. */
+/** A real number from the site's own analytics, taken by scripts/visitors.mjs. After two weeks it is no longer recent, so the line stays empty. */
 function Visitors() {
-  const { visitors } = useStats();
+  const [recent, setRecent] = useState(false);
+  useEffect(() => setRecent(Date.now() - Date.parse(visitors.on) < 14 * 86_400_000), []);
   return (
-    <div className="hero-visitors" data-ready={!!visitors} title="Visitors in the last seven days">
-      {!!visitors && <><i aria-hidden /><strong>{visitors.toLocaleString('en')}</strong> {visitors === 1 ? 'visitor' : 'visitors'} active recently</>}
+    <div className="hero-visitors" data-ready={recent} title={`Visitors in the seven days up to ${visitors.on}`}>
+      {recent && <><i aria-hidden /><strong>{visitors.count.toLocaleString('en')}</strong> visitors active recently</>}
     </div>
   );
 }

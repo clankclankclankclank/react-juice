@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
-type Stats = { stars?: number; visitors?: number };
+type Stats = { stars?: number };
 let stats: Promise<Stats> | undefined;
 
-/** Stars on GitHub and visitors in the last seven days. Both are missing until they load, or if they can't. */
+/** Stars on GitHub. Missing until they load, or if they can't. */
 export function useStats() {
   const [found, setFound] = useState<Stats>({});
   useEffect(() => {

@@ -15,6 +15,7 @@
     "dev": "npm run registry && vite --host 127.0.0.1 --port 5191 --strictPort",
     "typecheck": "tsc --noEmit",
     "build": "npm run registry && tsc --noEmit && vite build && node scripts/pages.mjs",
+    "visitors": "node scripts/visitors.mjs",
     "check": "npm run registry && node scripts/check-studio.mjs && node scripts/check-frames.mjs"
   },
   "dependencies": {
