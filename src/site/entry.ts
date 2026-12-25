@@ -39,5 +39,7 @@ export const plain = (name: string, type: string, fallback: string, about: strin
 export const startSettings = (entry: Entry): Settings =>
   Object.fromEntries(entry.props.flatMap(p => (p.control ? [[p.name, p.control.start]] : [])));
 
-export const pathOf = (entry: Entry) => `/${entry.category}/${entry.slug}`;
-export const installCommand = (slug: string) => `npx shadcn@latest add ${location.origin}/r/${slug}.json`;
+export const pathOf = (entry: Pick<Entry, 'category' | 'slug'>) => `/${entry.category}/${entry.slug}`;
+/** Pages are also rendered ahead of time, where there is no address bar to read. */
+export const ORIGIN = import.meta.env.DEV && typeof location !== 'undefined' ? location.origin : 'https://reactjuice.dev';
+export const installCommand = (slug: string) => `npx shadcn@latest add ${ORIGIN}/r/${slug}.json`;
