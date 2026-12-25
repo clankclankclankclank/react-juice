@@ -7,8 +7,10 @@ import SwellType from '@/components/juice/swell-type';
 import { CATALOG } from './catalog';
 import { pathOf } from './entry';
 import Features from './features';
-import { ArrowRight } from './icons';
+import { ArrowRight, GitHub } from './icons';
+import { REPO } from './links';
 import { poster } from './posters';
+import { useStats } from './stats';
 import { TemplateRows } from './template-rows';
 import releases from './releases.json';
 import './home.css';
@@ -19,6 +21,16 @@ const WALL = [
   'spectral-fold', 'cover-arc', 'crystal-reef', 'swing-tags', 'sundial', 'pool-floor', 'daybreak', 'patch-bay', 'tide-line', 'afterimage-menu'
 ].map(poster);
 const fresh = releases[0].map(slug => CATALOG.find(entry => entry.slug === slug)!);
+
+/** A real number from the site's own analytics. The line keeps its place while it loads, and stays empty without one. */
+function Visitors() {
+  const { visitors } = useStats();
+  return (
+    <div className="hero-visitors" data-ready={!!visitors} title="Visitors in the last seven days">
+      {!!visitors && <><i aria-hidden /><strong>{visitors.toLocaleString('en')}</strong> {visitors === 1 ? 'visitor' : 'visitors'} active recently</>}
+    </div>
+  );
+}
 
 export default function Home() {
   const navigate = useNavigate();
@@ -41,11 +53,12 @@ export default function Home() {
           </span>
           <SwellType aria-hidden colors={['var(--foreground)', 'var(--sky)', 'var(--sky-warm)', 'var(--foreground)']}>in motion.</SwellType>
         </h1>
-        <p>Play with the previews, tune the details, then copy the code straight into your project.</p>
+        <p>Shape {CATALOG.length} free React components to fit your site, right in the browser. Take the code yourself, or have your AI agent add them.</p>
         <div className="hero-actions">
-          <Link to="/components">Explore components <ArrowRight /></Link>
-          <Link to="/installation">Installation</Link>
+          <Link to="/components">Browse components <ArrowRight /></Link>
+          <a href={REPO}><GitHub /> Star on GitHub</a>
         </div>
+        <Visitors />
         <Link className="hero-source" to="/backgrounds/spectral-fold">Spectral Fold</Link>
       </SpectralFold>
       <Features />
