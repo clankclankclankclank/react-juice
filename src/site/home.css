@@ -29,7 +29,7 @@
 .hero-actions a:first-child:hover svg { translate: 5px 0; }
 .hero-actions a:last-child:hover svg { rotate: -10deg; }
 .hero-visitors { display: flex; align-items: center; gap: .32em; width: fit-content; min-height: 34px; margin: 16px auto 0; padding: 0 16px; border-radius: 99px; background: color-mix(in srgb, var(--background) 52%, transparent); backdrop-filter: blur(10px); color: color-mix(in oklab, var(--foreground), var(--background) 12%); font-size: .98rem; opacity: 0; }
-.hero-visitors[data-ready='true'] { opacity: 1; transition: opacity .6s; }
+.hero-visitors[data-ready='true'] { opacity: 1; transition: opacity .6s 1.1s; }
 .hero-visitors strong { color: var(--foreground); font-weight: 600; font-variant-numeric: tabular-nums; }
 .hero-visitors i { position: relative; width: 8px; height: 8px; margin-right: .5em; border-radius: 50%; background: #4ade80; }
 .hero-visitors i::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; opacity: .3; scale: 2.2; }
