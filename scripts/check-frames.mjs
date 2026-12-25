@@ -12,7 +12,7 @@ const server = await createServer({
 
 try {
   const { FRAMES } = await server.ssrLoadModule('/src/site/frames.tsx');
-  const { CATALOG } = await server.ssrLoadModule('/src/site/catalog.tsx');
+  const { CATALOG } = await server.ssrLoadModule('/src/site/entries.ts');
   const { startSettings } = await server.ssrLoadModule('/src/site/entry.ts');
   const { matches } = await server.ssrLoadModule('/src/site/discovery.ts');
   for (const entry of FRAMES) {

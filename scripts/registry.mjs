@@ -15,7 +15,7 @@ const names = (await readdir(`${root}src/components/juice`)).map(file => file.re
 const site = (await Promise.all((await readdir(`${root}src/site`)).filter(f => f.endsWith('.tsx')).map(f => readFile(`${root}src/site/${f}`, 'utf8')))).join('\n');
 
 const server = await createServer({ root, logLevel: 'error', server: { middlewareMode: true, ws: false, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } });
-const { CATALOG } = await server.ssrLoadModule('/src/site/catalog.tsx');
+const { CATALOG, ENTRIES } = await server.ssrLoadModule('/src/site/entries.ts');
 const { pathOf } = await server.ssrLoadModule('/src/site/entry.ts');
 await server.close();
 
@@ -100,6 +100,9 @@ await writeFile(`${root}public/r/registry.json`, JSON.stringify({ ...registry, i
 await writeFile(`${root}registry.json`, JSON.stringify({ ...registry, items: index.map(inRepo) }, null, 2) + '\n');
 const pages = ['/', '/components', '/templates', '/templates/playhead', '/installation', ...CATALOG.map(pathOf)];
 await writeFile(`${root}public/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(page => `<url><loc>https://reactjuice.dev${page}</loc></url>`).join('\n')}\n</urlset>\n`);
+// The site's own short list. Demos, props and code load separately.
+const listed = ENTRIES.map(({ group, entry: { slug, category, name, about, tip, draws, reduced } }) => ({ slug, category, name, about, tip, draws, reduced, group }));
+await writeFile(`${root}src/site/catalog.json`, JSON.stringify(listed, null, 2) + '\n');
 await writeFile(`${root}src/site/traits.json`, JSON.stringify(traits, null, 2) + '\n');
 await writeFile(`${root}src/site/sizes.json`, JSON.stringify(sizes, null, 2) + '\n');
 console.log('Registry ready. Gzipped KB:', sizes);

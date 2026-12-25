@@ -80,7 +80,7 @@ try {
     ).length,
     0,
   );
-  const { CATALOG } = await server.ssrLoadModule('/src/site/catalog.tsx');
+  const { CATALOG } = await server.ssrLoadModule('/src/site/entries.ts');
   const { ordered, isNew } = await server.ssrLoadModule(
     '/src/site/releases.ts',
   );

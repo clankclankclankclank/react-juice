@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { CATEGORIES, pathOf, startSettings, type Entry } from './entry';
+import type { Listed } from './catalog';
+import { Demo } from './demo';
+import { CATEGORIES, pathOf } from './entry';
 import { isNew } from './releases';
 
 export function Card({
   entry,
   compact = false,
 }: {
-  entry: Entry;
+  entry: Listed;
   compact?: boolean;
 }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -25,7 +27,7 @@ export function Card({
     <article className="card" data-slug={entry.slug}>
       <div ref={stage} className="card-stage">
         {isNew(entry.slug) && <span className="release-tag">New</span>}
-        {near && <entry.Demo small settings={startSettings(entry)} />}
+        {near && <Demo small entry={entry} />}
       </div>
       <h3>
         <Link to={pathOf(entry)}>{entry.name}</Link>

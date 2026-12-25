@@ -7,3 +7,4 @@ src/site/sizes.json
 .vercel
 .env*
 src/site/traits.json
+src/site/catalog.json

@@ -1,26 +1,13 @@
-import { FRAMES } from './frames';
-import { HARVEST } from './harvest';
-import { JUICE } from './juice';
-import { STUDIO } from "./studio";
-import { EDITIONS } from './editions';
-import { COLLECTION } from './collection';
 import LocalSky from '@/components/juice/local-sky';
 import { Lit, OneLight } from '@/components/juice/one-light';
 import PlumbSlider from '@/components/juice/plumb-slider';
 import Slipstream from '@/components/juice/slipstream';
 import SubpixelText from '@/components/juice/subpixel-text';
-import { CATEGORIES, number, plain, toggle, type Entry, type Settings } from './entry';
-import { BACKGROUNDS } from './backgrounds';
-import { CONTROLS } from './controls';
-import { LETTERING } from './lettering';
-import { SCENES } from './scenes';
-import { MICRO } from './micro';
-import { PARTS } from './parts';
-import { TEXT } from './text';
+import { number, plain, toggle, type Entry, type Settings } from './entry';
 
 const time = (hour: number) => `${String(Math.floor(hour) % 24).padStart(2, '0')}:${String(Math.round((hour % 1) * 60)).padStart(2, '0')}`;
 
-const FIRST: Entry[] = [
+export const FIRST: Entry[] = [
   {
     slug: 'subpixel-text',
     category: 'text',
@@ -152,8 +139,6 @@ const FIRST: Entry[] = [
   }
 ];
 
-export const CATALOG: Entry[] = (Object.keys(CATEGORIES) as Entry['category'][]).flatMap(id => [...EDITIONS, ...COLLECTION, ...PARTS, ...CONTROLS, ...MICRO, ...FIRST, ...LETTERING, ...TEXT, ...SCENES, ...BACKGROUNDS,...STUDIO, ...FRAMES, ...JUICE, ...HARVEST].filter(entry => entry.category === id));
-
 function Rock({ small }: { small?: boolean }) {
   const drag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (small || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
@@ -171,7 +156,7 @@ function Rock({ small }: { small?: boolean }) {
   );
 }
 
-export function LightDemo({ settings, small }: { settings: Settings; small?: boolean }) {
+function LightDemo({ settings, small }: { settings: Settings; small?: boolean }) {
   return (
     <OneLight {...settings} {...(small && { reach: 420, shadow: 150 })} className="demo-fill">
       {small ? (

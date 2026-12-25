@@ -11,7 +11,7 @@
       import { createElement } from 'react';
       import { createRoot } from 'react-dom/client';
       import { MemoryRouter } from 'react-router';
-      import { CATALOG } from '/src/site/catalog.tsx';
+      import { CATALOG } from '/src/site/entries.ts';
       import { startSettings } from '/src/site/entry.ts';
       const tone = decodeURIComponent(location.search.slice(1));
       if (tone) document.documentElement.style.setProperty('--primary', tone);

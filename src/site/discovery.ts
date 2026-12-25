@@ -1,5 +1,6 @@
 import traits from './traits.json';
-import { CATEGORIES, type Entry } from './entry';
+import type { Listed } from './catalog';
+import { CATEGORIES } from './entry';
 import sizes from './sizes.json';
 
 export const filters = {
@@ -12,7 +13,7 @@ export const filters = {
   dependencies: ['Standalone', 'Shared helpers'],
 };
 export type Filters = Partial<Record<keyof typeof filters, string>>;
-export function matches(entry: Entry, query: string, selected: Filters = {}) {
+export function matches(entry: Omit<Listed, 'group'>, query: string, selected: Filters = {}) {
   const { slug, category, draws, reduced, about, tip, name } = entry;
   const kb = sizes[slug as keyof typeof sizes];
   const description = [about, tip].join(' ');

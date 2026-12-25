@@ -1,12 +1,11 @@
 import releases from './releases.json';
-import type { Entry } from './entry';
 import sizes from './sizes.json';
 
 const rank = new Map(releases.flat().map((slug, index) => [slug, index]));
 const latest = new Set(releases[0]);
 export const isNew = (slug: string) => latest.has(slug);
 
-export function ordered(entries: Entry[], sort: string) {
+export function ordered<T extends { slug: string; name: string }>(entries: T[], sort: string) {
   return [...entries].sort((a, b) =>
     sort === 'az'
       ? a.name.localeCompare(b.name, 'en', { numeric: true })
