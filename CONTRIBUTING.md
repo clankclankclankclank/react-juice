@@ -9,7 +9,8 @@ Bug fixes and small improvements are welcome. For a new component, open an issue
 3. Use theme variables with fallbacks, such as `var(--primary, #1f5fe0)`.
 4. Use `useOnscreenFrame` for anything that moves. It pauses off screen and handles reduced motion.
 5. Add an entry to one of the lists in `src/site`, with a demo.
-6. Run `npm run check`. It fails if a component imports something it can't ship or has no entry.
+6. Run `node scripts/share.mjs` on a Mac with Chrome. It takes the picture that shared links show. The build stops without it.
+7. Run `npm run check`. It fails if a component imports something it can't ship or has no entry.
 
 Send only work you made yourself. Don't port components from other libraries.
 

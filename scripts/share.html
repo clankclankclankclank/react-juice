@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <style>
+    .share { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 14px; height: 100vh; padding: 10px 10px 10px 24px; background: #000; }
+    .share-text { display: grid; grid-template-rows: auto 1fr; padding: 13px 0 15px; }
+    .share-text p:first-child { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; }
+    .share-text div { align-self: end; }
+    .share-text h1 { font-size: 31px; line-height: 1; letter-spacing: -.045em; }
+    .share-text div p { margin-top: 9px; color: var(--muted-foreground); font-size: 13.5px; }
+    .share .card-stage { height: auto; border-radius: 16px; background: #0c0c0d; }
+  </style>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      // The picture a shared link shows. scripts/share.mjs photographs it for every component.
+      import '@fontsource-variable/funnel-display';
+      import '@fontsource-variable/funnel-sans';
+      import '@fontsource-variable/jetbrains-mono';
+      import '/src/site/site.css';
+      import { createElement as h } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import { MemoryRouter } from 'react-router';
+      import { CATALOG } from '/src/site/entries.ts';
+      import { startSettings } from '/src/site/entry.ts';
+      import { TONES } from '/src/site/posters.ts';
+      const entry = CATALOG.find(each => each.slug === location.hash.slice(1));
+      if (TONES[entry.slug]) document.documentElement.style.setProperty('--primary', TONES[entry.slug]);
+      const kind = { components: 'React component', micro: 'React micro-interaction', text: 'React text animation', backgrounds: 'React background' }[entry.category];
+      const text = h('div', { className: 'share-text' },
+        h('p', null, h('img', { src: '/logo.svg', width: 20, height: 20, alt: '' }), 'React Juice'),
+        h('div', null, h('h1', null, entry.name), h('p', null, 'Free ' + kind)));
+      const stage = h('div', { className: 'card-stage' }, h(entry.Demo, { small: true, settings: startSettings(entry) }));
+      createRoot(document.getElementById('root')).render(h(MemoryRouter, null, h('main', { className: 'share' }, text, stage)));
+    </script>
+  </body>
+</html>
