@@ -14,7 +14,7 @@ const load = async () => {
 };
 let highlighter: ReturnType<typeof load> | undefined;
 
-export function CopyButton({ text, label = 'Copy', className = 'button quiet' }: { text: string; label?: string; className?: string }) {
+export function CopyButton({ text, label = 'Copy', className = 'button quiet', onCopy }: { text: string; label?: string; className?: string; onCopy?: () => void }) {
   const [state, setState] = useState<'idle' | 'done' | 'failed'>('idle');
   useEffect(() => {
     if (state === 'idle') return;
@@ -25,7 +25,10 @@ export function CopyButton({ text, label = 'Copy', className = 'button quiet' }:
     <button
       type="button"
       className={className}
-      onClick={() => navigator.clipboard.writeText(text).then(() => setState('done'), () => setState('failed'))}
+      onClick={() => {
+        onCopy?.();
+        navigator.clipboard.writeText(text).then(() => setState('done'), () => setState('failed'));
+      }}
     >
       {state === 'done' ? <Check /> : <Copy />}
       <span aria-live="polite">{state === 'done' ? 'Copied' : state === 'failed' ? 'Select and copy it' : label}</span>
@@ -33,7 +36,7 @@ export function CopyButton({ text, label = 'Copy', className = 'button quiet' }:
   );
 }
 
-export function Code({ code, lang = 'tsx', title }: { code: string; lang?: 'tsx' | 'bash'; title?: string }) {
+export function Code({ code, lang = 'tsx', title, onCopy }: { code: string; lang?: 'tsx' | 'bash'; title?: string; onCopy?: () => void }) {
   const [html, setHtml] = useState('');
   useEffect(() => {
     let live = true;
@@ -49,7 +52,7 @@ export function Code({ code, lang = 'tsx', title }: { code: string; lang?: 'tsx'
     <figure className="code">
       <figcaption>
         <span>{title}</span>
-        <CopyButton text={code} />
+        <CopyButton text={code} onCopy={onCopy} />
       </figcaption>
       {html ? <div tabIndex={0} dangerouslySetInnerHTML={{ __html: html }} /> : <div tabIndex={0}><pre>{code}</pre></div>}
     </figure>

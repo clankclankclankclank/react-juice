@@ -4,10 +4,11 @@ import MorphingCheckout from '@/components/juice/morphing-checkout';
 import TallyWheel from '@/components/juice/tally-wheel';
 import { CATALOG } from './catalog';
 import { CopyButton } from './code';
-import { CATEGORIES } from './entry';
+import { CATEGORIES, installCommand, ORIGIN } from './entry';
 import { ArrowRight, CATEGORY_ICONS } from './icons';
 import { poster } from './posters';
 import sizes from './sizes.json';
+import { track } from './track';
 
 type Category = keyof typeof CATEGORIES;
 const PICTURES: Record<Category, string[]> = {
@@ -81,14 +82,14 @@ const FILES = ['components/juice/one-light.tsx', 'hooks/use-onscreen-frame.ts', 
 
 function Install() {
   const [runner, setRunner] = useState(0);
-  const command = `${RUNNERS[runner][1]} add ${location.origin}/r/one-light.json`;
+  const command = `${RUNNERS[runner][1]} add ${ORIGIN}/r/one-light.json`;
   return (
     <div className="install">
       <header>
         <div role="group" aria-label="Package manager">
           {RUNNERS.map(([name], i) => <button key={name} type="button" aria-pressed={i === runner} onClick={() => setRunner(i)}>{name}</button>)}
         </div>
-        <CopyButton text={command} />
+        <CopyButton text={command} onCopy={() => track('Copy install', { component: 'one-light' })} />
       </header>
       <pre tabIndex={0} aria-label="Install command"><code key={runner}>{command}</code></pre>
       <ul>{FILES.map(file => <li key={file}>{file}</li>)}</ul>
@@ -119,13 +120,13 @@ function Sizes() {
   );
 }
 
-const PROMPT = `Add the One Light component from React Juice to this project. Install it with npx shadcn@latest add ${typeof location === 'undefined' ? '' : location.origin}/r/one-light.json, then light the dashboard cards with it.`;
+const PROMPT = `Add the One Light component from React Juice to this project. Install it with ${installCommand('one-light')}, then light the dashboard cards with it.`;
 
 function Agent() {
   return (
     <div className="agent">
       <p>Add the One Light component from React Juice, then light the dashboard cards with it.</p>
-      <CopyButton text={PROMPT} label="Copy for AI" className="button" />
+      <CopyButton text={PROMPT} label="Copy for AI" className="button" onCopy={() => track('Copy prompt', { component: 'one-light' })} />
     </div>
   );
 }
