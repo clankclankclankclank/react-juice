@@ -286,8 +286,8 @@ export const ORCHARD: Entry[] = [
     reduced: 'Draws bubbles that stay put',
     props: [
       plain('children', 'string', 'required', 'The text. It stays real text, so it can be selected and read aloud.'),
-      number('amount', 'How many bubbles cling to large letters. Small text gets fewer.', 210, 0, 400, 10),
-      number('size', 'Radius of the largest bubble in pixels.', 8, 2, 20, 0.5),
+      number('amount', 'How many bubbles cling to a headline of 110 pixels. Larger text gets more.', 210, 0, 400, 10),
+      number('size', 'Radius of the largest bubble in pixels, on a headline of 110 pixels.', 8, 2, 20, 0.5),
       number('speed', 'How fast bubbles grow and rise.', 1, 0.2, 3, 0.1),
       number('reach', 'How far the pointer stirs, in pixels.', 70, 0, 200, 5),
       plain('bubble', 'string', "'currentColor'", 'Color of the bubbles.')

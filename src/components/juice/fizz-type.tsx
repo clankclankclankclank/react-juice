@@ -5,9 +5,9 @@ import { useOnscreenFrame } from '@/hooks/use-onscreen-frame';
 
 export interface FizzTypeProps extends Omit<ComponentProps<'span'>, 'children'> {
   children: string;
-  /** How many bubbles cling to large letters. Small text gets fewer. */
+  /** How many bubbles cling to a headline of 110 pixels. Larger text gets more, smaller text fewer. */
   amount?: number;
-  /** Radius of the largest bubble in pixels. */
+  /** Radius of the largest bubble in pixels, on a headline of 110 pixels. */
   size?: number;
   /** How fast bubbles grow and rise. */
   speed?: number;
@@ -60,9 +60,10 @@ function trace(text: HTMLElement, css: CSSStyleDeclaration): Site[] {
   }
   const { data } = c.getImageData(0, 0, page.width, page.height), W = page.width, sites: Site[] = [];
   const ink = (x: number, y: number) => data[(y * W + x) * 4 + 3] / 255;
-  for (let y = 3; y < page.height - 3; y += 2)
-    for (let x = 3; x < W - 3; x += 2) {
-      if (ink(x, y) < 0.3 || ink(x, y) > 0.8) continue;
+  // Straight edges can fall right between two pixels, so a spot is any pixel outside a letter that touches the inside.
+  for (let y = 3; y < page.height - 3; y++)
+    for (let x = 3; x < W - 3; x++) {
+      if (ink(x, y) > 0.5 || Math.max(ink(x - 1, y), ink(x + 1, y), ink(x, y - 1), ink(x, y + 1)) <= 0.5) continue;
       const gx = ink(x - 2, y) - ink(x + 2, y), gy = ink(x, y - 2) - ink(x, y + 2), long = Math.hypot(gx, gy);
       if (long > 0.3) sites.push([x / k - 10, y / k - 10, gx / long, gy / long]);
     }
@@ -91,13 +92,13 @@ export default function FizzType({ children, amount = 210, size = 8, speed = 1, 
     if (!v.sites.length) return false;
     v.time += delta;
     const dt = delta * speed;
-    // Small text gets smaller bubbles, and fewer of them.
-    const k = Math.min(1, parseFloat(css.fontSize) / 110), most = Math.round(amount * (0.3 + 0.7 * k));
+    // Bubbles grow with the text, and larger text gets more of them.
+    const k = Math.min(1.8, parseFloat(css.fontSize) / 110), most = Math.round(amount * (0.3 + 0.7 * k));
     const born = (old?: Bubble): Bubble => {
       const site = v.sites[Math.floor(Math.random() * v.sites.length)];
       // Bubbles under a ledge can stay and grow. On top they soon let go.
       const max = Math.max(0.8, size * k * (0.22 + Math.random() ** 2.4 * 0.78) * (site[3] > 0.4 ? 1 : 0.62));
-      return Object.assign(old ?? ({} as Bubble), { site, x: site[0], y: site[1], vx: 0, vy: 0, r: 0.2, max, free: false, top: -PAD * k * (0.25 + Math.random() * 0.62), gone: 0, phase: Math.random() * 7 });
+      return Object.assign(old ?? ({} as Bubble), { site, x: site[0], y: site[1], vx: 0, vy: 0, r: 0.2, max, free: false, top: -PAD * Math.min(1, k) * (0.25 + Math.random() * 0.62), gone: 0, phase: Math.random() * 7 });
     };
     while (v.all.length < most) {
       const b = born();

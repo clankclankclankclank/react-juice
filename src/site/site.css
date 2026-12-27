@@ -431,11 +431,12 @@ kbd { padding: 1px 7px; border-radius: 5px; background: var(--raised); }
 .demo-stamps[data-small='true'] { width: 460px; scale: 0.62; }
 .demo-wheel { display: grid; justify-items: center; gap: 16px; width: min(430px, 88cqi, 82cqh); }
 .demo-wheel p { color: var(--muted-foreground); font-size: 1.05rem; }
-.demo-wheel[data-small='true'] { width: min(80cqi, 92cqh); }
+.demo-wheel[data-small='true'] { width: 66cqi; }
 .demo-orange { position: relative; width: min(400px, 84cqi, 92cqh); }
+.demo-orange[data-small='true'] { width: 70cqi; }
 .demo-orange svg { display: block; width: 100%; overflow: visible; }
-.demo-orange > span { position: absolute !important; left: 47%; top: 56%; translate: -50% -50%; rotate: -12deg; }
-.demo-sticker { display: grid; gap: 3px; padding: clamp(14px, 4.4cqi, 26px) clamp(24px, 8cqi, 44px) clamp(15px, 4.7cqi, 28px); text-align: center; line-height: 1.05; }
+.demo-orange > span { position: absolute !important; width: max-content; left: 47%; top: 56%; translate: -50% -50%; rotate: -12deg; }
+.demo-sticker { display: grid; white-space: nowrap; gap: 3px; padding: clamp(14px, 4.4cqi, 26px) clamp(24px, 8cqi, 44px) clamp(15px, 4.7cqi, 28px); text-align: center; line-height: 1.05; }
 .demo-sticker b { font: 750 clamp(1.3rem, 5.8cqi, 2.2rem)/1 'Funnel Display Variable', sans-serif; letter-spacing: -0.045em; }
 .demo-sticker small { font-size: clamp(0.72rem, 2.2cqi, 0.95rem); opacity: 0.92; }
 .demo-crate { display: grid; gap: 18px; width: min(720px, 90cqi); }
