@@ -106,6 +106,25 @@
 .agent .button { background: var(--foreground); color: var(--background); font-weight: 550; }
 .agent .button:hover:not(:disabled) { background: color-mix(in oklab, var(--foreground), var(--background) 14%); }
 
+.squeezed > header p { color: var(--muted-foreground); font-size: 1.08rem; }
+.squeezed > div { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+.squeezed article { grid-column: span 5; padding: 8px 8px 0; border-radius: 26px; background: var(--card); }
+.squeezed article:nth-child(1) { grid-column: span 7; }
+.squeezed article:nth-child(4) { grid-column: span 3; }
+.squeezed article:nth-child(5) { grid-column: span 4; }
+.squeezed article > div { container-type: size; height: clamp(360px, 33vw, 440px); overflow: hidden; border-radius: 19px; background: var(--background); }
+.squeezed h3 a { display: flex; align-items: center; justify-content: space-between; padding: 17px 16px 20px; font-size: 1.2rem; letter-spacing: -.025em; text-decoration: none; }
+.squeezed h3 svg { width: 19px; height: 19px; color: var(--muted-foreground); transition: translate .35s cubic-bezier(.3, 1.8, .5, 1); }
+.squeezed h3 a:hover svg { translate: 4px 0; color: var(--foreground); }
+@media (max-width: 1080px) {
+  .squeezed article:nth-child(n) { grid-column: span 6; }
+  .squeezed article:nth-child(1) { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .squeezed article:nth-child(n) { grid-column: 1 / -1; }
+  .squeezed article > div { height: 390px; }
+}
+
 .home > .wall { width: 100%; }
 .wall > header { width: min(1280px, 100% - 48px); margin-inline: auto; }
 .wall img { outline: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent); outline-offset: -1px; }

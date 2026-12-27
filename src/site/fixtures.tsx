@@ -80,10 +80,10 @@ const MENUS = [
   ] },
   { id: 'pricing', label: 'Pricing', href: '#pricing' }
 ];
-const TURNS = ['product', null, 'help', null];
+const TURNS = ['product', 'help'];
 
 function Menu({ settings, small }: Demo) {
-  const [step] = useCycle(TURNS.length, 1900);
+  const [step] = useCycle(TURNS.length, 2800);
   return (
     <div className="demo-center demo-shrink">
       <div className="demo-menu" data-small={small} inert={small} onClick={event => { if ((event.target as Element).closest('a')) event.preventDefault(); }}>

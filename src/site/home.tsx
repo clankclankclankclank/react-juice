@@ -10,6 +10,7 @@ import Features from './features';
 import { ArrowRight, GitHub } from './icons';
 import { REPO } from './links';
 import { poster } from './posters';
+import Squeezed from './squeezed';
 import { TemplateRows } from './template-rows';
 import releases from './releases.json';
 import visitors from './visitors.json';
@@ -17,8 +18,8 @@ import './home.css';
 
 /** The best-looking pictures, ordered so neighbors never share a color. */
 const WALL = [
-  'prism-reel', 'photon-loop', 'glass-caustics', 'backstage-pass', 'one-light', 'velvet-orbs', 'pulp-type', 'light-table',
-  'spectral-fold', 'cover-arc', 'crystal-reef', 'swing-tags', 'sundial', 'pool-floor', 'daybreak', 'patch-bay', 'tide-line', 'afterimage-menu'
+  'prism-reel', 'photon-loop', 'glass-caustics', 'backstage-pass', 'one-light', 'velvet-orbs', 'slice-wheel', 'pulp-type', 'light-table',
+  'spectral-fold', 'cover-arc', 'crystal-reef', 'splat-frame', 'swing-tags', 'sundial', 'pool-floor', 'daybreak', 'last-piece', 'patch-bay', 'tide-line', 'afterimage-menu'
 ].map(poster);
 const fresh = releases[0].map(slug => CATALOG.find(entry => entry.slug === slug)!);
 
@@ -63,6 +64,7 @@ export default function Home() {
         <Link className="hero-source" to="/backgrounds/spectral-fold">Spectral Fold</Link>
       </SpectralFold>
       <Features />
+      <Squeezed />
       <section className="wall" aria-labelledby="wall">
         <header>
           <h2 id="wall">Take a look around</h2>

@@ -32,9 +32,11 @@ function Password({ settings, small }: { settings: Settings; small?: boolean }) 
     return () => clearInterval(timer);
   }, [small]);
   return (
-    <form className="demo-form" data-small={small} onSubmit={event => event.preventDefault()}>
-      <LockPins {...settings} label="New password" value={value} onValueChange={setValue} />
-    </form>
+    <div className={small ? 'demo-shrink' : 'demo-center'}>
+      <div className="demo-lock" data-small={small}><form className="demo-form" onSubmit={event => event.preventDefault()}>
+        <LockPins {...settings} label="New password" value={value} onValueChange={setValue} />
+      </form></div>
+    </div>
   );
 }
 
@@ -129,7 +131,7 @@ export const MICRO: Entry[] = [
       toggle('disabled', 'Turns the field off.', false)
     ],
     usage: a => `import LockPins from '@/components/juice/lock-pins';\n\n<LockPins\n  label="New password"\n  name="password"\n  onLockedChange={setReady}${lines(a)}\n/>`,
-    Demo: ({ settings, small }) => <div className="demo-center"><Password settings={settings} small={small} /></div>
+    Demo: Password
   },
   {
     slug: 'huddle',

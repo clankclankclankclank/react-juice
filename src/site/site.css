@@ -148,13 +148,21 @@ kbd { padding: 1px 7px; border-radius: 5px; background: var(--raised); }
 .switch input:checked { background: var(--primary); }
 .switch input:checked::before { translate: 16px 0; }
 
-.table { margin: 5px; overflow-x: auto; background: var(--background); border-radius: var(--radius); }
-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
-th { padding: 14px 16px; font-weight: 500; color: var(--muted-foreground); }
-td { padding: 13px 16px; border-top: 1px solid var(--border); vertical-align: top; }
-td:last-child { color: var(--muted-foreground); }
-td code { white-space: nowrap; }
-.type { color: var(--muted-foreground); }
+.props { display: block; margin: 5px; overflow: hidden; background: var(--background); border-radius: var(--radius); font-size: 0.95rem; text-align: left; }
+.props thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.props tbody { display: block; }
+.props tr { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 6px 24px; padding: 15px 18px 16px; border-top: 1px solid var(--border); }
+.props tr:first-child { border-top: 0; }
+.props :is(th, td) { display: block; overflow-wrap: anywhere; }
+.props th { font-weight: 400; }
+.props th code { display: block; font-size: 0.88rem; }
+.props th .type { margin-top: 5px; color: var(--muted-foreground); font-size: 0.8rem; line-height: 1.5; }
+.props td { color: var(--muted-foreground); }
+.need, .start { display: block; margin-top: 5px; font-size: 0.88rem; }
+.need { color: var(--primary); }
+.start code { color: var(--foreground); }
+.panel:has(> .props) { container-type: inline-size; }
+@container (width < 560px) { .props tr { grid-template-columns: minmax(0, 1fr); } }
 .chip, .prose p code { padding: 2px 7px; border-radius: 6px; background: var(--card); }
 .code { background: var(--card); border-radius: var(--outer); padding: 5px; min-width: 0; }
 .code figcaption { display: flex; align-items: center; justify-content: space-between; min-height: 42px; padding: 0 4px 5px 13px; font-size: 0.92rem; }
@@ -239,6 +247,8 @@ td code { white-space: nowrap; }
 .demo-lamp[data-small='true']::before { background-position: 0 -16px; mask-image: linear-gradient(transparent 84px, #000 88px, transparent 96%); }
 .demo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 28px; }
 .demo-form { width: min(460px, 86cqi); }
+.demo-lock[data-small='true'] { width: 440px; scale: 0.68; }
+.demo-lock[data-small='true'] .demo-form { width: 100%; }
 .demo-timers { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 36px clamp(40px, 12cqi, 130px); }
 .demo-timers > div { display: grid; justify-items: center; gap: 16px; }
 .demo-timers label { display: grid; gap: 6px; text-align: center; color: var(--muted-foreground); font-size: 0.92rem; }
@@ -268,7 +278,7 @@ td code { white-space: nowrap; }
 .demo-cookies[data-small='true'] { width: 430px; scale: 0.74; }
 .demo-after { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; }
 .demo-menu { width: min(880px, 92cqi); height: 420px; }
-.demo-menu[data-small='true'] { width: 660px; height: 340px; scale: 0.52; }
+.demo-menu[data-small='true'] { width: 660px; height: 340px; scale: 0.48; }
 .demo-praise { width: min(520px, 90cqi); }
 .demo-praise[data-small='true'] { width: 480px; scale: 0.62; }
 .demo-stops { display: grid; gap: 44px; width: min(680px, 92cqi); }
@@ -417,6 +427,30 @@ td code { white-space: nowrap; }
 .demo-roll { display: grid; justify-items: center; gap: 4px; font: 500 clamp(2.6rem, 9cqi, 5rem)/1.2 'Funnel Display Variable', sans-serif; letter-spacing: -0.04em; }
 .demo-roll a { padding: 0 0.2em; text-decoration: none; }
 .demo-roll[data-small='true'] { font-size: 2.7rem; }
+.demo-stamps { display: grid; justify-items: center; gap: 22px; width: min(460px, 90cqi); }
+.demo-stamps[data-small='true'] { width: 460px; scale: 0.62; }
+.demo-wheel { display: grid; justify-items: center; gap: 16px; width: min(430px, 88cqi, 82cqh); }
+.demo-wheel p { color: var(--muted-foreground); font-size: 1.05rem; }
+.demo-wheel[data-small='true'] { width: min(80cqi, 92cqh); }
+.demo-orange { position: relative; width: min(400px, 84cqi, 92cqh); }
+.demo-orange svg { display: block; width: 100%; overflow: visible; }
+.demo-orange > span { position: absolute !important; left: 47%; top: 56%; translate: -50% -50%; rotate: -12deg; }
+.demo-sticker { display: grid; gap: 3px; padding: clamp(14px, 4.4cqi, 26px) clamp(24px, 8cqi, 44px) clamp(15px, 4.7cqi, 28px); text-align: center; line-height: 1.05; }
+.demo-sticker b { font: 750 clamp(1.3rem, 5.8cqi, 2.2rem)/1 'Funnel Display Variable', sans-serif; letter-spacing: -0.045em; }
+.demo-sticker small { font-size: clamp(0.72rem, 2.2cqi, 0.95rem); opacity: 0.92; }
+.demo-crate { display: grid; gap: 18px; width: min(720px, 90cqi); }
+.demo-crate[data-small='true'] { width: 88cqi; }
+.demo-crate p { color: var(--muted-foreground); text-align: center; }
+.demo-chip { padding: 0.52em 1.15em 0.6em; border: 0; border-radius: 99px; background: linear-gradient(#ffffff4d, #fff0 46%), var(--chip); color: #1c0d05; font-size: 1.15rem; font-weight: 600; line-height: 1.2; box-shadow: inset 0 0 0 1.5px #0002, inset 0 -5px 7px -3px #0003; cursor: inherit; }
+.demo-chip[aria-pressed='true'] { box-shadow: inset 0 0 0 3px #1c0d05, inset 0 -5px 7px -3px #0003; }
+.demo-crate[data-small='true'] .demo-chip { font-size: 0.92rem; }
+.demo-jigsaw { display: grid; gap: 26px; width: min(620px, 88cqi, 104cqh); }
+.demo-jigsaw > div:last-child:not([role]) { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.demo-jigsaw[data-small='true'] { width: min(76cqi, 128cqh); }
+.demo-fizz { color: var(--primary); font-size: clamp(3.4rem, 17cqi, 10rem); }
+.card-stage .demo-title.demo-fizz { font-size: clamp(3.4rem, 27cqi, 6.6rem); }
+.demo-splat { width: min(560px, 88cqi) !important; aspect-ratio: 1.42; max-height: 88cqh; }
+.demo-splat img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .demo-scroll { height: 100%; overflow-y: auto; padding: 300px 0 380px; }
 .demo-scroll > .tip { margin: 0 0 120px; text-align: center; }
 .demo-scroll > .demo-copy { margin: 0 auto !important; }

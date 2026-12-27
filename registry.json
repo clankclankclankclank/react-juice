@@ -120,6 +120,30 @@
       ]
     },
     {
+      "name": "bottle-shelf",
+      "type": "registry:component",
+      "title": "Bottle Shelf",
+      "description": "Shelves of juice with a lamp behind them. The light follows the pointer, and bottles wobble when you brush past.",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/bottle-shelf.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/pixel-shader.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "carbon-copy",
       "type": "registry:component",
       "title": "Carbon Copy",
@@ -588,6 +612,26 @@
       ]
     },
     {
+      "name": "fizz-type",
+      "type": "registry:component",
+      "title": "Fizz Type",
+      "description": "A headline in sparkling water. Bubbles gather on the letters, let go and race each other up.",
+      "categories": [
+        "text"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/fizz-type.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "flip-dots",
       "type": "registry:component",
       "title": "Flip Dots",
@@ -696,6 +740,46 @@
         {
           "path": "src/components/juice/fresh-tag.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "fruit-crate",
+      "type": "registry:component",
+      "title": "Fruit Crate",
+      "description": "Tags, links or chips that tumble into a crate and pile up. Pick one up and throw it.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/fruit-crate.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "fruit-sticker",
+      "type": "registry:component",
+      "title": "Fruit Sticker",
+      "description": "A badge like the stickers on fruit. Take it by the edge and peel it off to dismiss it.",
+      "categories": [
+        "micro"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/fruit-sticker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
         }
       ]
     },
@@ -991,6 +1075,22 @@
       "files": [
         {
           "path": "src/components/juice/label-maker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "last-piece",
+      "type": "registry:component",
+      "title": "Last Piece",
+      "description": "Progress as a jigsaw. Pieces fly in and click into place until the picture is whole.",
+      "categories": [
+        "micro"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/last-piece.tsx",
           "type": "registry:component"
         }
       ]
@@ -2100,6 +2200,26 @@
       ]
     },
     {
+      "name": "slice-wheel",
+      "type": "registry:component",
+      "title": "Slice Wheel",
+      "description": "A prize wheel cut from an orange. Flick it, and a leaf clicks over the seeds until it stops.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/slice-wheel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "sliding-frames",
       "type": "registry:component",
       "title": "Sliding Frames",
@@ -2208,6 +2328,26 @@
       ]
     },
     {
+      "name": "splat-frame",
+      "type": "registry:component",
+      "title": "Splat Frame",
+      "description": "Puts a picture inside a splash of juice. It lands with a splat, wobbles when brushed and drips while you look.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/splat-frame.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "stacked-notifications",
       "type": "registry:component",
       "title": "Stacked Notifications",
@@ -2219,6 +2359,22 @@
       "files": [
         {
           "path": "src/components/juice/stacked-notifications.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stamp-card",
+      "type": "registry:component",
+      "title": "Stamp Card",
+      "description": "A loyalty card. Press the next place and a rubber stamp thumps down on it, never quite straight.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/stamp-card.tsx",
           "type": "registry:component"
         }
       ]

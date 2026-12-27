@@ -26,11 +26,11 @@ export function Card({
   return (
     <article className="card" data-slug={entry.slug}>
       <div ref={stage} className="card-stage">
-        {isNew(entry.slug) && <span className="release-tag">New</span>}
         {near && <Demo small entry={entry} />}
       </div>
       <h3>
         <Link to={pathOf(entry)}>{entry.name}</Link>
+        {isNew(entry.slug) && <span className="release-tag">New</span>}
       </h3>
       <p>{compact ? CATEGORIES[entry.category] : entry.about}</p>
     </article>

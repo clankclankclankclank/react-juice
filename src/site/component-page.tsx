@@ -189,21 +189,20 @@ function PropsTable({ props }: { props: Prop[] }) {
   return (
     <section className="panel" aria-labelledby="props">
       <div className="panel-head"><h2 id="props">Props</h2></div>
-      <div className="table" tabIndex={0} role="region" aria-labelledby="props">
-        <table>
-          <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
-          <tbody>
-            {props.map(p => (
-              <tr key={p.name}>
-                <td><code>{p.name}</code></td>
-                <td><code className="type">{p.type}</code></td>
-                <td>{p.default && <code className="chip">{p.default}</code>}</td>
-                <td>{p.about}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <table className="props">
+        <thead><tr><th>Name and type</th><th>What it does</th></tr></thead>
+        <tbody>
+          {props.map(p => (
+            <tr key={p.name}>
+              <th scope="row"><code>{p.name}</code><code className="type">{p.type}</code></th>
+              <td>
+                {p.about}
+                {p.default === 'required' ? <span className="need">Required</span> : p.default && p.default !== 'none' && <span className="start">Default <code>{p.default}</code></span>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
   );
 }

@@ -15,5 +15,6 @@ export const GROUPS = {
   studio: () => import('./studio').then(file => file.STUDIO),
   frames: () => import('./frames').then(file => file.FRAMES),
   juice: () => import('./juice').then(file => file.JUICE),
-  harvest: () => import('./harvest').then(file => file.HARVEST)
+  harvest: () => import('./harvest').then(file => file.HARVEST),
+  orchard: () => import('./orchard').then(file => file.ORCHARD)
 } satisfies Record<string, () => Promise<Entry[]>>;

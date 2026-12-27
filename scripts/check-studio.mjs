@@ -43,6 +43,12 @@ try {
     ['shear-type', { children: '' }],
     ['roll-call', { children: '' }],
     ['paper-clock', { to: 'not a date' }],
+    ['stamp-card', { title: 'Card', count: 0 }],
+    ['slice-wheel', { items: [] }],
+    ['fruit-crate', { children: [] }],
+    ['last-piece', { src: '/a.jpg', alt: 'Upload', value: 0 }],
+    ['fizz-type', { children: '' }],
+    ['splat-frame', { children: null }],
   ]) {
     assert.doesNotMatch(await renderPixel(slug, props), /NaN|Infinity/, slug);
   }

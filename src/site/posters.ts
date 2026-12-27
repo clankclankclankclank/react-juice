@@ -7,7 +7,8 @@ export const POSTER_SLUGS = [
   ...WALL_SLUGS,
   'sundial', 'tide-line', 'echo-print', 'glass-focus', 'pulp-type',
   'follow-spot', 'leaf-shade', 'swing-tags', 'crystal-reef', 'velvet-orbs',
-  'reaction-tide', 'sand-timer', 'string-lights', 'tally-wheel', 'morphing-checkout'
+  'reaction-tide', 'sand-timer', 'string-lights', 'tally-wheel', 'morphing-checkout',
+  'slice-wheel', 'splat-frame', 'last-piece'
 ];
 export const poster = (slug: string) => `/posters/${slug}.webp`;
 export const WALL = WALL_SLUGS.map(poster);
@@ -16,5 +17,6 @@ export const TONES: Record<string, string> = {
   'spectral-fold': '#8d7bff', 'one-light': '#ffb648', 'event-horizon': '#ff9a4a', 'cover-arc': '#ffd257', 'soap-film': '#4fd6c4',
   'photon-loop': '#ff5fa8', 'patch-bay': '#7dde4b', 'pool-floor': '#19b5e6', 'glass-caustics': '#36d6b0', daybreak: '#ffb648',
   'leaf-shade': '#e9b56b', 'crystal-reef': '#22c7b0', 'velvet-orbs': '#a58bff', 'tide-line': '#2fb7ff', 'swing-tags': '#7dde4b',
-  'sand-timer': '#ffd257', 'follow-spot': '#ff7ac0', 'morphing-checkout': '#8d7bff', 'press-proof': '#ff4f9a'
+  'sand-timer': '#ffd257', 'follow-spot': '#ff7ac0', 'morphing-checkout': '#8d7bff', 'press-proof': '#ff4f9a',
+  'splat-frame': '#ff4f9a'
 };
