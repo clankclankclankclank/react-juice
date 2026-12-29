@@ -7,7 +7,7 @@
   "homepage": "https://reactjuice.dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/clankclankclankclank/react-juice.git"
+    "url": "git+https://github.com/harumasa/react-juice.git"
   },
   "type": "module",
   "scripts": {

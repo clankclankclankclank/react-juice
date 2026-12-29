@@ -64,7 +64,7 @@ function TemplateBar() {
   return (
     <aside className="template-bar" aria-label="Template preview">
       <Link to="/templates">All templates</Link>
-      <a href="https://github.com/clankclankclankclank/react-juice/tree/main/src/templates/playhead">Get the code, free</a>
+      <a href="https://github.com/harumasa/react-juice/tree/main/src/templates/playhead">Get the code, free</a>
     </aside>
   );
 }

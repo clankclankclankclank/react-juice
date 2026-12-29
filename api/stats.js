@@ -2,7 +2,7 @@
 export default async function handler(_request, response) {
   let stars;
   try {
-    const answer = await fetch('https://api.github.com/repos/clankclankclankclank/react-juice', { headers: { 'User-Agent': 'React-Juice' }, signal: AbortSignal.timeout(3500) });
+    const answer = await fetch('https://api.github.com/repos/harumasa/react-juice', { headers: { 'User-Agent': 'React-Juice' }, signal: AbortSignal.timeout(3500) });
     const repo = answer.ok ? await answer.json() : {};
     if (repo.visibility === 'public' && Number.isInteger(repo.stargazers_count)) stars = repo.stargazers_count;
   } catch {

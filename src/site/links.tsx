@@ -2,7 +2,7 @@ import { GitHub } from './icons';
 import { useStats } from './stats';
 
 export const PRO = 'https://pro.reactjuice.dev';
-export const REPO = 'https://github.com/clankclankclankclank/react-juice';
+export const REPO = 'https://github.com/harumasa/react-juice';
 export const SUPPORT = 'support@reactjuice.dev';
 
 /** Links to the repository. The star count joins in once there is one worth showing. */

@@ -134,7 +134,7 @@ npx shadcn@latest add https://reactjuice.dev/r/playhead.json
 
 ## Contributing
 
-Ideas and fixes are welcome. [Open an issue](https://github.com/clankclankclankclank/react-juice/issues) to suggest something, and read the [contribution guide](CONTRIBUTING.md) before you send a component.
+Ideas and fixes are welcome. [Open an issue](https://github.com/harumasa/react-juice/issues) to suggest something, and read the [contribution guide](CONTRIBUTING.md) before you send a component.
 
 ```sh
 npm install
