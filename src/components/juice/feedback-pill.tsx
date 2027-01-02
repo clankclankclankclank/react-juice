@@ -11,14 +11,19 @@ export interface FeedbackPillProps {
   thanks?: string;
   /** How long the pill takes to change shape, in milliseconds. */
   duration?: number;
+  /** Every text inside, so you can translate it. */
+  words?: Partial<typeof WORDS>;
   className?: string;
   style?: CSSProperties;
 }
 
+const WORDS = { yes: 'Yes, helpful', no: 'No, not helpful', optional: 'Optional', send: 'Send note', skip: 'Skip' };
+
 /** “Was this helpful?” in a small pill. An answer opens it into a note, and sending folds it up again. */
 export default function FeedbackPill({
-  question = 'Was this page helpful?', onSend, prompts = { yes: 'What worked well?', no: 'What was missing?' }, thanks = 'Thanks for telling us', duration = 480, className, style
+  question = 'Was this page helpful?', onSend, prompts = { yes: 'What worked well?', no: 'What was missing?' }, thanks = 'Thanks for telling us', duration = 480, words, className, style
 }: FeedbackPillProps) {
+  const say = { ...WORDS, ...words };
   const [step, setStep] = useState<'ask' | 'note' | 'sent'>('ask');
   const [helpful, setHelpful] = useState(true);
   const [note, setNote] = useState('');
@@ -55,15 +60,15 @@ export default function FeedbackPill({
       <div ref={panel} key={step} className="rj-feedback-panel">
         {step === 'ask' && <>
           <span>{question}</span>
-          <button type="button" aria-label="Yes, helpful" onClick={() => answer(true)}>{thumb}</button>
-          <button type="button" aria-label="No, not helpful" className="rj-feedback-down" onClick={() => answer(false)}>{thumb}</button>
+          <button type="button" aria-label={say.yes} onClick={() => answer(true)}>{thumb}</button>
+          <button type="button" aria-label={say.no} className="rj-feedback-down" onClick={() => answer(false)}>{thumb}</button>
         </>}
         {step === 'note' && (
           <form onSubmit={send}>
-            <label htmlFor={id}>{helpful ? prompts.yes : prompts.no} <small>Optional</small></label>
+            <label htmlFor={id}>{helpful ? prompts.yes : prompts.no} <small>{say.optional}</small></label>
             <textarea ref={field} id={id} rows={3} value={note} onChange={event => setNote(event.target.value)}
               onKeyDown={event => { if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) event.currentTarget.form!.requestSubmit(); }} />
-            <button>{note.trim() ? 'Send note' : 'Skip'}</button>
+            <button>{note.trim() ? say.send : say.skip}</button>
           </form>
         )}
         {step === 'sent' && <span role="status" className="rj-feedback-sent"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden><path pathLength="1" d="m4 10.6 4 3.9 8-9" /></svg>{thanks}</span>}

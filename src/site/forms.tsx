@@ -229,6 +229,7 @@ export const FORMS: Entry[] = [
       plain('onSend', '({ helpful, note? }) => void', 'required', 'Called with the answer straight away, and again with a note if one is sent.'),
       plain('question, thanks', 'string', "'Was this page helpful?'", 'The question, and what it says at the end.'),
       plain('prompts', '{ yes, no }', '', 'What to ask after a yes and after a no.'),
+      plain('words', '{ … }', 'English', 'Every text inside, so you can translate it.'),
       number('duration', 'How long the pill takes to change shape, in milliseconds.', 480, 150, 1200, 10), box
     ],
     usage: a => `import FeedbackPill from '@/components/juice/feedback-pill';\n\n<FeedbackPill${a} onSend={answer => track('feedback', answer)} />`,
