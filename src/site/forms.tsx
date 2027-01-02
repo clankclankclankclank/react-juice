@@ -1,4 +1,5 @@
 import CrowdRange from '@/components/juice/crowd-range';
+import MentionField from '@/components/juice/mention-field';
 import PickMany from '@/components/juice/pick-many';
 import { number, plain, type Entry } from './entry';
 import { Fit } from './fit';
@@ -7,6 +8,10 @@ const NIGHTS = Array.from({ length: 420 }, (_, i) => {
   const r = (n: number) => Math.abs(Math.sin(i * n) * 9973) % 1;
   return Math.round(Math.min(498, i % 9 ? 44 + (r(12.9) + r(4.1) + r(7.7)) * 92 : 300 + (r(3.3) + r(8.8)) * 88));
 });
+const PEOPLE = [
+  { id: 'ana', name: 'Ana Duarte', about: 'Design' }, { id: 'tom', name: 'Tom Okafor', about: 'Support' }, { id: 'mei', name: 'Mei Lin', about: 'Product' },
+  { id: 'jonas', name: 'Jonas Weber', about: 'Engineering' }, { id: 'priya', name: 'Priya Nair', about: 'Engineering' }, { id: 'luca', name: 'Luca Romano', about: 'Sales' }
+];
 const SKILLS = ['Accessibility', 'Animation', 'Branding', 'Copywriting', 'Figma', 'Illustration', 'Prototyping', 'React', 'Research', 'TypeScript'].map(label => ({ value: label.toLowerCase(), label }));
 
 const box = plain('className, style', 'string, CSSProperties', '', 'Passed to the outer element.');
@@ -48,5 +53,22 @@ export const FORMS: Entry[] = [
     ],
     usage: a => `import CrowdRange from '@/components/juice/crowd-range';\n\n<CrowdRange${a}\n  label="Price per night"\n  values={stays.map(stay => stay.price)}\n  format={price => \`$\${price}\`}\n  unit={['stay', 'stays']}\n  onValueChange={setRange}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 400, maxWidth: '100%' }}><CrowdRange {...settings} label="Price per night" values={NIGHTS} min={40} max={500} defaultValue={[110, 240]} format={price => `$${price}`} unit={['stay', 'stays']} /></div></Fit>
+  },
+  {
+    slug: 'mention-field', category: 'components', name: 'Mention Field',
+    about: 'A text field for comments. Type @ and a list opens at the caret; the name you pick is inked into the line.',
+    tip: 'Type @ followed by a letter, then use the arrow keys and Enter.',
+    draws: 'HTML and CSS', idle: 'Runs only when something changes', reduced: 'Opens and highlights at once',
+    props: [
+      plain('label', 'string', 'required', 'Name of the field for screen readers.'),
+      plain('people', '{ id, name, about?, picture? }[]', 'required', 'Who can be mentioned.'),
+      plain('value, defaultValue', 'string', "''", 'The text.'),
+      plain('onValueChange', '(text, mentioned: string[]) => void', '', 'Receives the text and the ids of everyone mentioned.'),
+      plain('placeholder', 'string', '', 'Text in the empty field.'),
+      number('rows', 'Lines of text the field shows.', 4, 2, 8, 1),
+      number('limit', 'Most names to offer at once.', 4, 1, 6, 1), box
+    ],
+    usage: a => `import MentionField from '@/components/juice/mention-field';\n\n<MentionField${a}\n  label="Comment"\n  people={[{ id: 'ana', name: 'Ana Duarte', about: 'Design' }]}\n  onValueChange={(text, mentioned) => save(text, mentioned)}\n/>`,
+    Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 440, maxWidth: '100%', paddingBottom: 150 }}><MentionField {...settings} label="Comment" people={PEOPLE} placeholder="Add a comment. Type @ to mention someone" defaultValue="The new header is ready. @Mei Lin can you check the copy before Friday? " /></div></Fit>
   }
 ];
