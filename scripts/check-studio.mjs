@@ -117,6 +117,13 @@ try {
   const { default: releases } = await server.ssrLoadModule(
     '/src/site/releases.json',
   );
+  const { ENTRIES } = await server.ssrLoadModule('/src/site/entries.ts');
+  for (const { group, entry } of ENTRIES) {
+    if (!['forms', 'ledger', 'wayfinding', 'storefront'].includes(group)) continue;
+    assert.ok(entry.usage('').includes('/' + entry.slug + "'"), entry.slug);
+    for (const small of [true, false])
+      assert.doesNotMatch(renderToStaticMarkup(createElement(entry.Demo, { small, settings: startSettings(entry) })), /NaN|Infinity|undefined/, entry.slug);
+  }
   const newest = ordered(CATALOG, 'newest');
   assert.deepEqual(
     newest.map((e) => e.slug),
