@@ -2,8 +2,9 @@ import CrowdRange from '@/components/juice/crowd-range';
 import MentionField from '@/components/juice/mention-field';
 import OneLineCard from '@/components/juice/one-line-card';
 import PickMany from '@/components/juice/pick-many';
+import PromoField from '@/components/juice/promo-field';
 import { number, plain, toggle, type Entry } from './entry';
-import { Fit } from './fit';
+import { Fit, wait } from './fit';
 
 const NIGHTS = Array.from({ length: 420 }, (_, i) => {
   const r = (n: number) => Math.abs(Math.sin(i * n) * 9973) % 1;
@@ -85,5 +86,21 @@ export const FORMS: Entry[] = [
     ],
     usage: a => `import OneLineCard from '@/components/juice/one-line-card';\n\n<OneLineCard${a} onChange={card => setReady(card.complete)} />`,
     Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 400, maxWidth: '100%' }}><OneLineCard {...settings} /></div></Fit>
+  },
+  {
+    slug: 'promo-field', category: 'components', name: 'Promo Field',
+    about: 'A discount code field. A good code becomes a ticket, and the total counts down to the new price.',
+    tip: 'Try the code FRESH20, then a wrong one.',
+    draws: 'HTML and CSS', idle: 'Sleeps once the total has settled', reduced: 'Shows the new price at once',
+    props: [
+      plain('total', 'number', 'required', 'Total before the discount.'),
+      plain('onApply', '(code: string) => Promise<number | null>', 'required', 'Checks a code on your server. Return the amount off, or null.'),
+      plain('value, defaultValue', '{ code, off } | null', 'null', 'The code in use.'),
+      plain('onValueChange', '(promo) => void', '', 'Called when a code is added or removed.'),
+      plain('format', '(amount: number) => string', 'dollars', 'Writes the amounts.'),
+      plain('prompt, error', 'string', '', 'The link that opens the field, and the message for a bad code.'), box
+    ],
+    usage: a => `import PromoField from '@/components/juice/promo-field';\n\n<PromoField${a} total={cart.total} onApply={code => checkCode(code)} />`,
+    Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 340, maxWidth: '100%' }}><PromoField {...settings} total={148} onApply={async code => { await wait(800); return code === 'FRESH20' ? 29.6 : null; }} /><p style={{ marginTop: 14, color: 'var(--muted-foreground)', fontSize: 14 }}>Demo code: FRESH20</p></div></Fit>
   }
 ];
