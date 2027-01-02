@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import CrumbFold from '@/components/juice/crumb-fold';
 import NewsBar from '@/components/juice/news-bar';
 import SectionTrace from '@/components/juice/section-trace';
 import SetupList from '@/components/juice/setup-list';
@@ -31,6 +32,7 @@ const TASKS = [
   { id: 'team', title: 'Invite your team', text: 'Everyone gets their own sign-in, and you decide what they see.', action: 'Send invites' },
   { id: 'invoice', title: 'Send a first invoice', text: 'Try it on yourself to see what your customers get.', action: 'Create invoice' }
 ];
+const PATH = ['Files', 'Clients', 'Halden Energy', '2026', 'Campaigns', 'Spring', 'Photos'].map((label, i) => ({ label, href: `#${i}` }));
 
 function Rail({ settings, small }: Demo) {
   const [page, setPage] = useState('inbox');
@@ -142,5 +144,19 @@ export const WAYFINDING: Entry[] = [
     ],
     usage: a => `import NewsBar from '@/components/juice/news-bar';\n\n<NewsBar${a}\n  items={[{ id: 'shipping', text: 'Free shipping this week', href: '/shop', link: 'Shop now' }]}\n  onDismiss={() => localStorage.setItem('news', 'closed')}\n/>`,
     Demo: News
+  },
+  {
+    slug: 'crumb-fold', category: 'micro', name: 'Crumb Fold',
+    about: 'A path for deep pages. The middle folds into three dots and opens out in place, one step after another.',
+    tip: 'Press the three dots.',
+    draws: 'HTML and CSS', idle: 'Runs only when something changes', reduced: 'Opens at once',
+    props: [
+      plain('items', '{ label, href }[]', 'required', 'The path from the first page to this one.'),
+      plain('label', 'string', "'Breadcrumb'", 'Name for screen readers.'),
+      number('keep', 'Steps that stay visible. The first one and the last ones are kept.', 3, 2, 6, 1),
+      number('duration', 'How long one step takes to unfold, in milliseconds.', 340, 100, 1000, 10), box
+    ],
+    usage: a => `import CrumbFold from '@/components/juice/crumb-fold';\n\n<CrumbFold${a}\n  items={[\n    { label: 'Files', href: '/files' },\n    { label: 'Clients', href: '/files/clients' },\n    { label: 'Photos', href: '/files/clients/photos' }\n  ]}\n/>`,
+    Demo: ({ settings, small }) => <Fit small={small}><div onClick={event => { if ((event.target as Element).closest('a')) event.preventDefault(); }}><CrumbFold {...settings} items={PATH} /></div></Fit>
   }
 ];
