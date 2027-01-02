@@ -1,7 +1,8 @@
 import CrowdRange from '@/components/juice/crowd-range';
 import MentionField from '@/components/juice/mention-field';
+import OneLineCard from '@/components/juice/one-line-card';
 import PickMany from '@/components/juice/pick-many';
-import { number, plain, type Entry } from './entry';
+import { number, plain, toggle, type Entry } from './entry';
 import { Fit } from './fit';
 
 const NIGHTS = Array.from({ length: 420 }, (_, i) => {
@@ -70,5 +71,19 @@ export const FORMS: Entry[] = [
     ],
     usage: a => `import MentionField from '@/components/juice/mention-field';\n\n<MentionField${a}\n  label="Comment"\n  people={[{ id: 'ana', name: 'Ana Duarte', about: 'Design' }]}\n  onValueChange={(text, mentioned) => save(text, mentioned)}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 440, maxWidth: '100%', paddingBottom: 150 }}><MentionField {...settings} label="Comment" people={PEOPLE} placeholder="Add a comment. Type @ to mention someone" defaultValue="The new header is ready. @Mei Lin can you check the copy before Friday? " /></div></Fit>
+  },
+  {
+    slug: 'one-line-card', category: 'components', name: 'One Line Card',
+    about: 'A card form on one line. A finished number folds down to its last four digits and makes room for the rest.',
+    tip: 'Type the test number 4242 4242 4242 4242.',
+    draws: 'HTML and SVG', idle: 'Runs only when something changes', reduced: 'Folds at once',
+    props: [
+      plain('label', 'string', "'Card details'", 'Label above the field.'),
+      plain('onChange', '(details: CardDetails) => void', '', 'Receives number, expiry, cvc, brand and complete. Hand them to your payment provider and never store them: handling raw card numbers has its own security rules (PCI DSS).'),
+      number('duration', 'How long the number takes to fold away, in milliseconds.', 520, 150, 1200, 10),
+      toggle('disabled', 'Locks the form.', false), box
+    ],
+    usage: a => `import OneLineCard from '@/components/juice/one-line-card';\n\n<OneLineCard${a} onChange={card => setReady(card.complete)} />`,
+    Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 400, maxWidth: '100%' }}><OneLineCard {...settings} /></div></Fit>
   }
 ];
