@@ -15,16 +15,28 @@ export interface SeatPricingProps {
   format?: (amount: number) => string;
   /** What one seat is called, such as ['person', 'people']. */
   unit?: [string, string];
+  /** Every text inside, so you can translate it. */
+  words?: Partial<typeof WORDS>;
   className?: string;
   style?: CSSProperties;
 }
 
 const DOTS = 60;
+const WORDS = {
+  label: 'Price by team size',
+  yearly: 'Pay yearly',
+  month: 'a month',
+  billed: 'a month, paid yearly',
+  per: (unit: string) => `per ${unit}`,
+  saved: (amount: string) => `You save ${amount} a month`,
+  next: (price: string, from: number, units: string) => `${price} each from ${from} ${units}`
+};
 
 /** Pricing by team size. Seats fill up as you slide, and the price per seat drops a step each time you reach a new tier. */
 export default function SeatPricing({
-  tiers, max = 120, value, defaultValue = 12, onValueChange, yearlyMonths = 10, format = amount => `$${amount.toLocaleString('en', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 })}`, unit = ['seat', 'seats'], className, style
+  tiers, max = 120, value, defaultValue = 12, onValueChange, yearlyMonths = 10, format = amount => `$${amount.toLocaleString('en', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 })}`, unit = ['seat', 'seats'], words, className, style
 }: SeatPricingProps) {
+  const say = { ...WORDS, ...words };
   const [inner, setInner] = useState(defaultValue);
   const [yearly, setYearly] = useState(false);
   const id = useId();
@@ -43,11 +55,11 @@ export default function SeatPricing({
   const place = (count: number) => (count - 1) / Math.max(1, max - 1);
 
   return (
-    <div role="group" aria-label="Price by team size" className={`rj-seats ${className ?? ''}`} style={{ '--at': place(seats), ...style } as CSSProperties}>
+    <div role="group" aria-label={say.label} className={`rj-seats ${className ?? ''}`} style={{ '--at': place(seats), ...style } as CSSProperties}>
       <style>{styles}</style>
       <div className="rj-seats-top">
         <label htmlFor={id}><strong>{seats}{seats === max ? '+' : ''}</strong> {unit[seats === 1 ? 0 : 1]}</label>
-        {yearlyMonths > 0 && <button type="button" role="switch" aria-checked={yearly} onClick={() => setYearly(!yearly)}><i />Pay yearly</button>}
+        {yearlyMonths > 0 && <button type="button" role="switch" aria-checked={yearly} onClick={() => setYearly(!yearly)}><i />{say.yearly}</button>}
       </div>
       <div className="rj-seats-dots" aria-hidden>
         {Array.from({ length: DOTS }, (_, i) => {
@@ -57,7 +69,7 @@ export default function SeatPricing({
       </div>
       <div className="rj-seats-track">
         {sorted.slice(1).map(tier => <span key={tier.from} aria-hidden data-on={tier.from <= seats} style={{ '--place': place(tier.from) } as CSSProperties}><b />{tier.from}</span>)}
-        <input id={id} type="range" min={1} max={max} value={seats} aria-valuetext={`${seats} ${unit[seats === 1 ? 0 : 1]}, ${whole(total)} a month`}
+        <input id={id} type="range" min={1} max={max} value={seats} aria-valuetext={`${seats} ${unit[seats === 1 ? 0 : 1]}, ${whole(total)} ${say.month}`}
           onChange={event => {
             const count = Number(event.target.value);
             setInner(count);
@@ -65,8 +77,8 @@ export default function SeatPricing({
           }} />
       </div>
       <div className="rj-seats-sum">
-        <div><strong ref={sum}>{whole(total)}</strong><small>a month{yearly && ', paid yearly'}</small></div>
-        <div><span data-step={index % 2}><b ref={one}>{format(each)}</b> per {unit[0]}</span><small>{saved > 0.5 ? `You save ${whole(saved)} a month` : next ? `${format(next.price * factor)} each from ${next.from} ${unit[1]}` : ''}</small></div>
+        <div><strong ref={sum}>{whole(total)}</strong><small>{yearly ? say.billed : say.month}</small></div>
+        <div><span data-step={index % 2}><b ref={one}>{format(each)}</b> {say.per(unit[0])}</span><small>{saved > 0.5 ? say.saved(whole(saved)) : next ? say.next(format(next.price * factor), next.from, unit[1]) : ''}</small></div>
       </div>
     </div>
   );

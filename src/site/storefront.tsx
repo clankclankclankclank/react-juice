@@ -162,6 +162,7 @@ export const STOREFRONT: Entry[] = [
       plain('onValueChange', '(seats, total) => void', '', 'Receives the seats and the monthly total.'),
       plain('format', '(amount: number) => string', 'dollars', 'Writes the prices.'),
       plain('unit', '[string, string]', "['seat', 'seats']", 'Name of one seat and of several.'),
+      plain('words', '{ … }', 'English', 'Every text inside, so you can translate it.'),
       number('max', 'Most seats on the slider.', 120, 10, 500, 10),
       number('yearlyMonths', 'Months to pay for when paying yearly. 0 hides the switch.', 10, 0, 12, 1), box
     ],
