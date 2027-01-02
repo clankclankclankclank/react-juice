@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import ChatThread, { type ChatMessage } from '@/components/juice/chat-thread';
 import CodeSteps from '@/components/juice/code-steps';
 import LaneBoard from '@/components/juice/lane-board';
+import LogoRelay from '@/components/juice/logo-relay';
 import OpenSlots from '@/components/juice/open-slots';
 import SeatPricing from '@/components/juice/seat-pricing';
 import SwatchCard from '@/components/juice/swatch-card';
@@ -53,6 +54,14 @@ const STEPS = [
   { title: 'Move the logic out', text: 'Now any component can count.', code: `import { useState } from 'react';\n\nfunction useCounter() {\n  const [count, setCount] = useState(0);\n  return { count, add: () => setCount(count + 1) };\n}\n\nexport function Counter() {\n  const { count, add } = useCounter();\n  return (\n    <button onClick={add}>\n      Count is {count}\n    </button>\n  );\n}` }
 ];
 // Made-up companies.
+const LOGOS = ([
+  ['Halden', 'M4 4h5v16H4zM15 4h5v16h-5zM9 10h6v4H9z'], ['Ostro', 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z'], ['Fernhill', 'M12 2c6 5 7 12 0 20C5 14 6 7 12 2Z'], ['Kite', 'M12 2 21 10 12 22 3 10Z'],
+  ['Bluebird', 'M2 13c6 0 8-9 17-8l3 2-3 1c0 8-6 12-12 11 3-1 4-2 5-3-5 1-8-1-10-3Z'], ['Maple', 'M12 2l3 6 6-1-3 6 3 3-7 1-1 5h-2l-1-5-7-1 3-3-3-6 6 1Z'], ['Northwind', 'M3 8h12a3 3 0 1 0-3-3h3M3 12h17M3 16h10a3 3 0 1 1-3 3h3'], ['Quarry', 'M2 20 9 6l4 7 3-4 6 11Z'],
+  ['Tandem', 'M8 4a8 8 0 0 0 0 16h2V4Zm6 0v16h2a8 8 0 0 0 0-16Z'], ['Lumen', 'M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5 19 19M19 5l-3.5 3.5M8.5 15.5 5 19']
+] as const).map(([name, d]) => {
+  const open = name === 'Northwind' || name === 'Lumen';
+  return { name, logo: <span style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 19, fontWeight: 650, letterSpacing: '-0.03em' }}><svg viewBox="0 0 24 24" width="23" height="23" fill={open ? 'none' : 'currentColor'} fillRule="evenodd" stroke={open ? 'currentColor' : 'none'} strokeWidth="2.4" strokeLinecap="round" aria-hidden><path d={d} /></svg>{name}</span> };
+});
 
 const ANSWERS = ['Yes, we can. What is the order number?', 'Got it. I changed the address and the parcel is still on time for Thursday.', 'Happy to help! Anything else I can look at?'];
 function Support({ settings, small }: Demo) {
@@ -190,5 +199,20 @@ export const STOREFRONT: Entry[] = [
     ],
     usage: a => `import CodeSteps from '@/components/juice/code-steps';\n\n<CodeSteps${a}\n  file="counter.tsx"\n  steps={[\n    { title: 'Start with a button', code: first },\n    { title: 'Give it a memory', code: second }\n  ]}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small} scale={0.56}><CodeSteps {...settings} file="counter.tsx" steps={STEPS} defaultStep={small ? 1 : 0} /></Fit>
+  },
+  {
+    slug: 'logo-relay', category: 'components', name: 'Logo Relay',
+    about: 'A customer wall for more logos than you have room for. One place changes at a time, so every logo holds still long enough to read.',
+    tip: 'Watch for a moment. It waits while your pointer is on it.',
+    draws: 'HTML and CSS', idle: 'Sleeps off screen', reduced: 'Shows the first logos and stays still',
+    props: [
+      plain('logos', '{ name, logo, href? }[]', 'required', 'Every logo you have. logo can be an image or an SVG.'),
+      plain('label', 'string', "'Customers'", 'Name for screen readers.'),
+      number('places', 'Logos on screen at once.', 6, 2, 9, 1),
+      number('every', 'Seconds between two changes.', 1.6, 0.5, 5, 0.1),
+      number('width', 'Narrowest a place gets before the row wraps, in pixels.', 170, 90, 260, 5), box
+    ],
+    usage: a => `import LogoRelay from '@/components/juice/logo-relay';\n\n<LogoRelay${a}\n  logos={[{ name: 'Halden', logo: <img src="/halden.svg" alt="" height={24} /> }]}\n/>`,
+    Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 620, maxWidth: '100%' }}><LogoRelay {...settings} logos={LOGOS} /></div></Fit>
   }
 ];
