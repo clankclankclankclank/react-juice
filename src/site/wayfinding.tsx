@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import NewsBar from '@/components/juice/news-bar';
 import SectionTrace from '@/components/juice/section-trace';
 import SetupList from '@/components/juice/setup-list';
 import SideRail from '@/components/juice/side-rail';
@@ -19,6 +20,11 @@ const GUIDE = [
   ['start', 'Before you start', 0, 2], ['install', 'Install the app', 0, 1], ['mac', 'On a Mac', 1, 2], ['windows', 'On Windows', 1, 2], ['first', 'Your first project', 0, 1],
   ['name', 'Name it', 1, 1], ['invite', 'Invite people', 1, 2], ['roles', 'Choose their roles', 2, 2], ['share', 'Share your work', 0, 3]
 ] as const;
+const NEWS = [
+  { id: 'a', text: 'Free shipping on every order this week', href: '#', link: 'Shop now' },
+  { id: 'b', text: 'Our new store in Lisbon opens on Saturday', href: '#', link: 'See the address' },
+  { id: 'c', text: 'Returns are now open for 60 days' }
+];
 const TASKS = [
   { id: 'logo', title: 'Add your logo', text: 'It appears on invoices and in emails to your customers.', action: 'Upload logo' },
   { id: 'bank', title: 'Connect a bank account', text: 'Payouts arrive every Friday. It takes about two minutes.', action: 'Connect bank' },
@@ -57,6 +63,16 @@ function Contents({ settings, small }: Demo) {
         </div>
       </div>
     </Fit>
+  );
+}
+function News({ settings, small }: Demo) {
+  const [round, setRound] = useState(0);
+  const [gone, setGone] = useState(false);
+  return (
+    <div className="demo-fill" inert={small} style={{ display: 'grid', gridTemplateRows: 'auto 1fr' }}>
+      {!gone ? <NewsBar key={round} {...settings} items={NEWS} onDismiss={() => setGone(true)} /> : <span />}
+      <div style={{ display: 'grid', placeItems: 'center' }}>{gone ? <button type="button" className="button" onClick={() => { setGone(false); setRound(round + 1); }}>Show the bar again</button> : <span style={{ color: 'var(--muted-foreground)' }}>Your page starts here</span>}</div>
+    </div>
   );
 }
 
@@ -111,5 +127,20 @@ export const WAYFINDING: Entry[] = [
     ],
     usage: a => `import SetupList from '@/components/juice/setup-list';\n\n<SetupList${a}\n  tasks={[{ id: 'logo', title: 'Add your logo', text: 'It appears on invoices.', action: 'Upload logo' }]}\n  onAction={id => open(id)}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small} scale={0.62}><div style={{ width: 400, maxWidth: '100%', minHeight: small ? undefined : 390 }}><SetupList {...settings} tasks={TASKS} defaultDone={['logo']} /></div></Fit>
+  },
+  {
+    slug: 'news-bar', category: 'components', name: 'News Bar',
+    about: 'A strip for announcements across the top of a page. Messages turn over like a block, wait while you read, and the bar folds away when closed.',
+    tip: 'Use the arrows, or close the bar.',
+    draws: 'HTML and CSS', idle: 'Sleeps off screen, and waits under your pointer', reduced: 'Changes only when you press an arrow',
+    props: [
+      plain('items', '{ id, text, href?, link? }[]', 'required', 'The messages. link is the text of the link.'),
+      plain('onDismiss', '() => void', '', 'Called after the bar has folded away, so you can remember it.'),
+      plain('color, ink', 'string', 'theme colors', 'Background and text.'),
+      plain('label', 'string', "'Announcements'", 'Name for screen readers.'),
+      number('seconds', 'Seconds each message stays. 0 stops it from turning by itself.', 5, 0, 12, 0.5), box
+    ],
+    usage: a => `import NewsBar from '@/components/juice/news-bar';\n\n<NewsBar${a}\n  items={[{ id: 'shipping', text: 'Free shipping this week', href: '/shop', link: 'Shop now' }]}\n  onDismiss={() => localStorage.setItem('news', 'closed')}\n/>`,
+    Demo: News
   }
 ];
