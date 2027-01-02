@@ -156,6 +156,22 @@
       ]
     },
     {
+      "name": "chat-thread",
+      "type": "registry:component",
+      "title": "Chat Thread",
+      "description": "A chat window. Your words lift out of the text box into a bubble, and the typing dots grow into the reply.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/chat-thread.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "clothesline",
       "type": "registry:component",
       "title": "Clothesline",
@@ -171,6 +187,26 @@
         },
         {
           "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "code-steps",
+      "type": "registry:component",
+      "title": "Code Steps",
+      "description": "Code that explains itself. Between steps, lines you already know slide to their new place and only the new ones light up.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/code-steps.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-glide.ts",
           "type": "registry:hook"
         }
       ]
@@ -280,6 +316,38 @@
         {
           "path": "src/hooks/use-onscreen-frame.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "crowd-range",
+      "type": "registry:component",
+      "title": "Crowd Range",
+      "description": "A range slider that shows how many results sit at each value, and lets go of the ones you leave out.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/crowd-range.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "crumb-fold",
+      "type": "registry:component",
+      "title": "Crumb Fold",
+      "description": "A path for deep pages. The middle folds into three dots and opens out in place, one step after another.",
+      "categories": [
+        "micro"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/crumb-fold.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -448,6 +516,22 @@
       ]
     },
     {
+      "name": "edit-in-place",
+      "type": "registry:component",
+      "title": "Edit in Place",
+      "description": "Text you can click and change where it stands. A line runs out from your click, and nothing around it moves.",
+      "categories": [
+        "micro"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/edit-in-place.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "editorial-reveal",
       "type": "registry:component",
       "title": "Editorial Reveal",
@@ -564,6 +648,42 @@
         {
           "path": "src/components/juice/fan-deck.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feedback-pill",
+      "type": "registry:component",
+      "title": "Feedback Pill",
+      "description": "“Was this helpful?” in a small pill. An answer opens it into a note, and sending folds it up again.",
+      "categories": [
+        "micro"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/feedback-pill.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "filter-pills",
+      "type": "registry:component",
+      "title": "Filter Pills",
+      "description": "Filters for a list or a shop. The ones you turn on move to the front, so what is active is always in view.",
+      "categories": [
+        "micro"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/filter-pills.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-glide.ts",
+          "type": "registry:hook"
         }
       ]
     },
@@ -743,6 +863,26 @@
         },
         {
           "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "glide-table",
+      "type": "registry:component",
+      "title": "Glide Table",
+      "description": "A table whose rows travel to their new place when you sort, so you never lose the one you were reading.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/glide-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-glide.ts",
           "type": "registry:hook"
         }
       ]
@@ -996,6 +1136,26 @@
       ]
     },
     {
+      "name": "lane-board",
+      "type": "registry:component",
+      "title": "Lane Board",
+      "description": "A task board. Pick a card up and it leans into the move, while the others step aside to show where it will land.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/lane-board.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-glide.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "leaf-shade",
       "type": "registry:component",
       "title": "Leaf Shade",
@@ -1120,6 +1280,26 @@
       ]
     },
     {
+      "name": "logo-relay",
+      "type": "registry:component",
+      "title": "Logo Relay",
+      "description": "A customer wall for more logos than you have room for. One place changes at a time, so every logo holds still long enough to read.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/logo-relay.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "loom",
       "type": "registry:component",
       "title": "Loom",
@@ -1236,6 +1416,22 @@
       ]
     },
     {
+      "name": "mention-field",
+      "type": "registry:component",
+      "title": "Mention Field",
+      "description": "A text field for comments. Type @ and a list opens at the caret; the name you pick is inked into the line.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/mention-field.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "mercury-bath",
       "type": "registry:component",
       "title": "Mercury Bath",
@@ -1260,6 +1456,30 @@
         {
           "path": "src/lib/pixel-shader.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "metric-tile",
+      "type": "registry:component",
+      "title": "Metric Tile",
+      "description": "One number from a dashboard with its trend. Run along the line and the number rewinds to that day.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/metric-tile.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-count.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
         }
       ]
     },
@@ -1360,6 +1580,26 @@
       ]
     },
     {
+      "name": "news-bar",
+      "type": "registry:component",
+      "title": "News Bar",
+      "description": "A strip for announcements across the top of a page. Messages turn over like a block, wait while you read, and the bar folds away when closed.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/news-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "next-stop",
       "type": "registry:component",
       "title": "Next Stop",
@@ -1428,6 +1668,38 @@
       ]
     },
     {
+      "name": "one-line-card",
+      "type": "registry:component",
+      "title": "One Line Card",
+      "description": "A card form on one line. A finished number folds down to its last four digits and makes room for the rest.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/one-line-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "open-slots",
+      "type": "registry:component",
+      "title": "Open Slots",
+      "description": "A booking calendar under a small sky. The sun moves to the hour you point at, so you see what time of day you are choosing.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/open-slots.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "orbit-breakdown",
       "type": "registry:component",
       "title": "Orbit Breakdown",
@@ -1443,6 +1715,26 @@
         },
         {
           "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "page-runner",
+      "type": "registry:component",
+      "title": "Page Runner",
+      "description": "Page numbers on a strip. It runs along under a fixed number of places, so the buttons never move away from your pointer.",
+      "categories": [
+        "micro"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/page-runner.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-glide.ts",
           "type": "registry:hook"
         }
       ]
@@ -1508,6 +1800,26 @@
         {
           "path": "src/lib/pixel-shader.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "pick-many",
+      "type": "registry:component",
+      "title": "Pick Many",
+      "description": "A searchable list for several choices. The option you pick flies out of the list and becomes a chip in the field.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/pick-many.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-glide.ts",
+          "type": "registry:hook"
         }
       ]
     },
@@ -1712,6 +2024,46 @@
       ]
     },
     {
+      "name": "promise-button",
+      "type": "registry:component",
+      "title": "Promise Button",
+      "description": "A button that runs your async work and tells the truth about it: waiting, done, or failed and ready to retry.",
+      "categories": [
+        "micro"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/promise-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "promo-field",
+      "type": "registry:component",
+      "title": "Promo Field",
+      "description": "A discount code field. A good code becomes a ticket, and the total counts down to the new price.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/promo-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-count.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "pull-cord",
       "type": "registry:component",
       "title": "Pull Cord",
@@ -1784,6 +2136,30 @@
         {
           "path": "src/components/juice/quick-find.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "quick-poll",
+      "type": "registry:component",
+      "title": "Quick Poll",
+      "description": "A poll whose answers turn into the chart. Vote, and each button fills up to its share.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/quick-poll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-count.ts",
+          "type": "registry:hook"
         },
         {
           "path": "src/hooks/use-onscreen-frame.ts",
@@ -1891,6 +2267,26 @@
         },
         {
           "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "review-filter",
+      "type": "registry:component",
+      "title": "Review Filter",
+      "description": "Ratings that answer back. Press a bar in the summary and only those reviews stay, sliding up to close the gaps.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/review-filter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-glide.ts",
           "type": "registry:hook"
         }
       ]
@@ -2040,6 +2436,62 @@
       ]
     },
     {
+      "name": "seat-pricing",
+      "type": "registry:component",
+      "title": "Seat Pricing",
+      "description": "Pricing by team size. Seats fill up as you slide, and the price per seat drops a step each time you reach a new tier.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/seat-pricing.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-count.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "section-trace",
+      "type": "registry:component",
+      "title": "Section Trace",
+      "description": "A table of contents with a line that follows every indent. The lit part covers exactly the sections on screen.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/section-trace.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "setup-list",
+      "type": "registry:component",
+      "title": "Setup List",
+      "description": "First steps for a new account. Finish one and the next opens by itself; finish them all and the list folds up.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/setup-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "shear-type",
       "type": "registry:component",
       "title": "Shear Type",
@@ -2076,6 +2528,22 @@
         {
           "path": "src/hooks/use-onscreen-frame.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "side-rail",
+      "type": "registry:component",
+      "title": "Side Rail",
+      "description": "An app sidebar that folds down to its icons. They never move while it does, so you can keep clicking.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/side-rail.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -2208,6 +2676,46 @@
       ]
     },
     {
+      "name": "split-action",
+      "type": "registry:component",
+      "title": "Split Action",
+      "description": "A button with a menu of alternatives. The one you pick rolls into the button and stays there.",
+      "categories": [
+        "micro"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/split-action.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stack-bars",
+      "type": "registry:component",
+      "title": "Stack Bars",
+      "description": "A bar chart that unstacks. The same bars slide apart to compare, then climb back on top of each other for the total.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/stack-bars.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-count.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "stacked-notifications",
       "type": "registry:component",
       "title": "Stacked Notifications",
@@ -2308,6 +2816,22 @@
         {
           "path": "src/lib/pixel-shader.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "swatch-card",
+      "type": "registry:component",
+      "title": "Swatch Card",
+      "description": "A product card where the color you pick spreads over the picture from the very dot you pressed.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/swatch-card.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -2428,6 +2952,34 @@
         {
           "path": "src/components/juice/tide-line.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-onscreen-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "tidy-cart",
+      "type": "registry:component",
+      "title": "Tidy Cart",
+      "description": "A shopping cart that keeps itself in order. Rows close the gap when one leaves, the total counts, and a van drives up to free shipping.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/tidy-cart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-count.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/hooks/use-glide.ts",
+          "type": "registry:hook"
         },
         {
           "path": "src/hooks/use-onscreen-frame.ts",
@@ -2644,6 +3196,22 @@
         {
           "path": "src/lib/pixel-shader.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "year-grid",
+      "type": "registry:component",
+      "title": "Year Grid",
+      "description": "A year of activity, one square per day. The days fill in like a wave, and a label follows the one you point at.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/juice/year-grid.tsx",
+          "type": "registry:component"
         }
       ]
     },
