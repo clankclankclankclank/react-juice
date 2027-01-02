@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import SectionTrace from '@/components/juice/section-trace';
 import SideRail from '@/components/juice/side-rail';
 import { number, plain, type Entry, type Settings } from './entry';
 import { Fit } from './fit';
@@ -13,6 +14,10 @@ const PAGES = [
   { id: 'reports', label: 'Reports', badge: 1, icon: icon('M4 16.5V11M10 16.5v-13M16 16.5V8') },
   { id: 'people', label: 'People', icon: icon('M7.5 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 16.5c0-3 2-5 5-5s5 2 5 5M13 9.3a2.7 2.7 0 1 0-.5-5.3M14.5 11.8c1.9.4 3 2.2 3 4.7') }
 ];
+const GUIDE = [
+  ['start', 'Before you start', 0, 2], ['install', 'Install the app', 0, 1], ['mac', 'On a Mac', 1, 2], ['windows', 'On Windows', 1, 2], ['first', 'Your first project', 0, 1],
+  ['name', 'Name it', 1, 1], ['invite', 'Invite people', 1, 2], ['roles', 'Choose their roles', 2, 2], ['share', 'Share your work', 0, 3]
+] as const;
 
 function Rail({ settings, small }: Demo) {
   const [page, setPage] = useState('inbox');
@@ -23,6 +28,26 @@ function Rail({ settings, small }: Demo) {
       <div style={{ display: 'flex', width: 620, maxWidth: '100%', height: 400, border: '1px solid var(--border)', borderRadius: 'calc(var(--radius) + 4px)', overflow: 'clip' }}>
         <SideRail {...settings} open={open} onOpenChange={setOpen} items={PAGES} value={page} onValueChange={setPage} name="Fieldnote" logo={<svg viewBox="0 0 24 24" width="24" height="24" style={{ stroke: 'none' }}><rect width="24" height="24" rx="7" fill="var(--primary)" /><path d="M8 18V6h9v3.2h-5.5v2h4.3v3h-4.3V18Z" fill="var(--primary-foreground)" /></svg>} />
         <div style={{ flex: 1, minWidth: 0, padding: 26 }}><h3 style={{ fontSize: 22 }}>{PAGES.find(one => one.id === page)?.label}</h3><p style={{ marginTop: 6, color: 'var(--muted-foreground)' }}>Fold the sidebar with the button at the top.</p></div>
+      </div>
+    </Fit>
+  );
+}
+function Contents({ settings, small }: Demo) {
+  const page = useRef<HTMLDivElement>(null);
+  const [items] = useState(() => GUIDE.map(([id, label, depth]) => ({ id: `${small ? 'mini' : 'guide'}-${id}`, label, depth })));
+  return (
+    <Fit small={small} scale={0.6}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 3.2fr)', gap: 'clamp(14px, 4vw, 30px)', width: 640, maxWidth: '100%', height: 380 }}>
+        <SectionTrace {...settings} items={items} scroller={page} />
+        <div ref={page} tabIndex={0} style={{ overflow: 'auto', paddingRight: 14, overscrollBehavior: 'contain' }}>
+          {GUIDE.map(([id, label, depth, length]) => (
+            <section key={id} style={{ paddingBottom: 26 }}>
+              <h3 id={`${small ? 'mini' : 'guide'}-${id}`} style={{ fontSize: 22 - depth * 3, marginBottom: 8 }}>{label}</h3>
+              {Array.from({ length }, (_, i) => <p key={i} style={{ marginBottom: 10, color: 'var(--muted-foreground)', lineHeight: 1.55 }}>{['Take a minute to read this part first. It saves you from starting over later, and you only need to do it once.', 'You can change everything here afterwards, so choose what looks right today and move on.', 'If something looks different on your screen, check that you have the newest version.'][i]}</p>)}
+            </section>
+          ))}
+          <div style={{ height: 120 }} />
+        </div>
       </div>
     </Fit>
   );
@@ -47,5 +72,21 @@ export const WAYFINDING: Entry[] = [
     ],
     usage: a => `import SideRail from '@/components/juice/side-rail';\n\n<SideRail${a}\n  name="Fieldnote"\n  logo={<Logo />}\n  items={[{ id: 'home', label: 'Home', icon: <HomeIcon /> }]}\n  onValueChange={id => navigate(id)}\n/>`,
     Demo: Rail
+  },
+  {
+    slug: 'section-trace', category: 'components', name: 'Section Trace',
+    about: 'A table of contents with a line that follows every indent. The lit part covers exactly the sections on screen.',
+    tip: 'Scroll the text, or press a heading.',
+    draws: 'HTML and SVG', idle: 'Runs only while you scroll', reduced: 'Jumps instead of gliding',
+    props: [
+      plain('items', '{ id, label, depth? }[]', 'required', 'Ids of the headings on your page, in order. depth steps them in.'),
+      plain('scroller', 'RefObject<HTMLElement>', 'the page', 'The scrolling element, when it is not the page.'),
+      plain('offset', 'number', '0', 'Space a fixed header takes at the top, in pixels.'),
+      plain('label', 'string', "'On this page'", 'Heading above the list.'),
+      number('indent', 'How far each level steps in, in pixels.', 14, 0, 30, 1),
+      number('line', 'Thickness of the line in pixels.', 2, 1, 6, 0.5), box
+    ],
+    usage: a => `import SectionTrace from '@/components/juice/section-trace';\n\n<SectionTrace${a}\n  offset={72}\n  items={[\n    { id: 'install', label: 'Install' },\n    { id: 'mac', label: 'On a Mac', depth: 1 }\n  ]}\n/>`,
+    Demo: Contents
   }
 ];
