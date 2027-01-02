@@ -126,7 +126,8 @@ export const STOREFRONT: Entry[] = [
       plain('onItemsChange', '(items) => void', '', 'Called when an amount changes or something is removed.'),
       plain('onCheckout', '(items) => void', '', 'Runs when the button is pressed.'),
       plain('format', '(amount: number) => string', 'dollars', 'Writes the prices.'),
-      plain('title, checkout, empty', 'string', '', 'The texts.'),
+      plain('title, checkout, empty', 'string', '', 'The heading, the button and the note for an empty cart.'),
+      plain('words', '{ … }', 'English', 'Every text inside, so you can translate it.'),
       number('freeFrom', 'Order value that ships for free. 0 hides the bar.', 120, 0, 300, 5),
       number('duration', 'How long rows take to close a gap, in milliseconds.', 420, 150, 1200, 10), box
     ],

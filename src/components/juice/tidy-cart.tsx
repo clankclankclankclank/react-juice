@@ -19,14 +19,30 @@ export interface TidyCartProps {
   empty?: string;
   /** How long rows take to close a gap, in milliseconds. */
   duration?: number;
+  /** Every text inside, so you can translate it. */
+  words?: Partial<typeof WORDS>;
   className?: string;
   style?: CSSProperties;
 }
 
+const WORDS = {
+  items: (count: number) => `${count} ${count === 1 ? 'item' : 'items'}`,
+  away: (amount: ReactNode): ReactNode => <>{amount} away from free shipping</>,
+  free: 'Shipping is free',
+  quantity: (name: string) => `Quantity of ${name}`,
+  remove: (name: string) => `Remove ${name}`,
+  less: 'One less',
+  more: 'One more',
+  removed: (name: string) => `${name} removed`,
+  undo: 'Undo',
+  total: 'Total'
+};
+
 /** A shopping cart that keeps itself in order. Rows close the gap when one leaves, the total counts, and a bar runs up to free shipping. */
 export default function TidyCart({
-  items, defaultItems = [], onItemsChange, onCheckout, freeFrom = 0, format = amount => `$${amount.toFixed(2)}`, title = 'Your cart', checkout = 'Check out', empty = 'Your cart is empty', duration = 420, className, style
+  items, defaultItems = [], onItemsChange, onCheckout, freeFrom = 0, format = amount => `$${amount.toFixed(2)}`, title = 'Your cart', checkout = 'Check out', empty = 'Your cart is empty', duration = 420, words, className, style
 }: TidyCartProps) {
+  const say = { ...WORDS, ...words };
   const [inner, setInner] = useState(defaultItems);
   const [gone, setGone] = useState<{ item: CartItem; at: number } | null>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -56,10 +72,10 @@ export default function TidyCart({
   return (
     <section aria-label={title} className={`rj-cart ${className ?? ''}`} style={style}>
       <style>{styles}</style>
-      <header><strong>{title}</strong><span>{pieces} {pieces === 1 ? 'item' : 'items'}</span></header>
+      <header><strong>{title}</strong><span>{say.items(pieces)}</span></header>
       {freeFrom > 0 && (
         <div className="rj-cart-free" data-done={left <= 0} style={{ '--share': Math.max(0, Math.min(1, total / freeFrom)) } as CSSProperties}>
-          <p>{left > 0 ? <><b>{format(left)}</b> away from free shipping</> : <b>Shipping is free</b>}</p>
+          <p>{left > 0 ? say.away(<b>{format(left)}</b>) : <b>{say.free}</b>}</p>
           <i aria-hidden><svg viewBox="0 0 26 18" width="26" height="18"><path d="M1.5 3h14v10.5h-14zM15.5 6.5h4.7l4.3 3.7v3.3h-9" /><circle cx="6.5" cy="14" r="2.3" /><circle cx="19.5" cy="14" r="2.3" /></svg></i>
         </div>
       )}
@@ -68,21 +84,21 @@ export default function TidyCart({
           <li key={item.id} data-glide={item.id}>
             {item.picture && <div className="rj-cart-picture">{item.picture}</div>}
             <div className="rj-cart-name"><strong>{item.name}</strong>{item.note && <small>{item.note}</small>}</div>
-            <div className="rj-cart-count" role="group" aria-label={`Quantity of ${item.name}`}>
-              <button type="button" aria-label={item.quantity === 1 ? `Remove ${item.name}` : 'One less'} onClick={() => amount(item, item.quantity - 1)}>
+            <div className="rj-cart-count" role="group" aria-label={say.quantity(item.name)}>
+              <button type="button" aria-label={item.quantity === 1 ? say.remove(item.name) : say.less} onClick={() => amount(item, item.quantity - 1)}>
                 <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden>{item.quantity === 1 ? <path d="M2.5 4h9M5.5 4V2.5h3V4M3.7 4l.6 7.5h5.4l.6-7.5" /> : <path d="M3 7h8" />}</svg>
               </button>
               <span key={item.quantity} aria-live="polite">{item.quantity}</span>
-              <button type="button" aria-label="One more" onClick={() => amount(item, item.quantity + 1)}><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden><path d="M3 7h8M7 3v8" /></svg></button>
+              <button type="button" aria-label={say.more} onClick={() => amount(item, item.quantity + 1)}><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden><path d="M3 7h8M7 3v8" /></svg></button>
             </div>
             <em>{format(item.price * item.quantity)}</em>
           </li>
         ))}
         {!rows.length && <li key="empty" className="rj-cart-empty" data-glide=":empty">{empty}</li>}
       </ul>
-      <div className="rj-cart-undo" data-open={!!gone} inert={!gone} role="status"><div>{gone && <>{gone.item.name} removed<button type="button" onClick={undo}>Undo</button></>}</div></div>
+      <div className="rj-cart-undo" data-open={!!gone} inert={!gone} role="status"><div>{gone && <>{say.removed(gone.item.name)}<button type="button" onClick={undo}>{say.undo}</button></>}</div></div>
       <footer>
-        <span>Total</span><strong ref={sum}>{format(total)}</strong>
+        <span>{say.total}</span><strong ref={sum}>{format(total)}</strong>
         <button type="button" disabled={!rows.length} onClick={() => onCheckout?.(rows)}>{checkout}</button>
       </footer>
     </section>
