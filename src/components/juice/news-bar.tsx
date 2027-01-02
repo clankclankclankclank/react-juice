@@ -74,7 +74,7 @@ const styles = `
 .rj-news p[data-side='wait'] { opacity: 0; transform: rotateX(calc(var(--way) * -90deg)); transition: none; }
 .rj-news p[data-side='gone'] { opacity: 0; transform: rotateX(calc(var(--way) * 90deg)); }
 .rj-news p[data-side='now'] { animation: rj-news-in 0.6s cubic-bezier(0.3, 1, 0.3, 1); }
-.rj-news a { color: inherit; font-weight: 600; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.rj-news a { display: inline-block; padding-block: 4px; color: inherit; font-weight: 600; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .rj-news a:hover { text-decoration-color: currentColor; }
 .rj-news button { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background-color 0.2s; }
 .rj-news button:hover { background: color-mix(in srgb, currentColor 15%, transparent); }
