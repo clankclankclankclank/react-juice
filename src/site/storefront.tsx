@@ -110,7 +110,9 @@ export const STOREFRONT: Entry[] = [
       plain('onBook', '(slot: string) => unknown', 'required', 'Books a time. Return a promise to show progress; throw to let people choose again.'),
       plain('timeZone', 'string', "'UTC'", 'Time zone for the times shown. Pass the visitor’s.'),
       plain('locale', 'string', "'en'", 'Language of the days and times.'),
-      plain('title, choose, confirm, booked, none, error', 'string', '', 'The texts.'),
+      plain('title, choose, confirm, booked, none, error, change', 'string', '', 'The texts.'),
+      plain('free', '(count: number) => string', '', 'Says how many times are free on a day.'),
+      plain('names', '{ earlier, later, day }', '', 'Names of the week buttons and the days, for screen readers.'),
       number('weekStart', 'First day of the week, from 0 for Sunday.', 1, 0, 6, 1), box
     ],
     usage: a => `import OpenSlots from '@/components/juice/open-slots';\n\n<OpenSlots${a}\n  slots={['2027-03-02T09:30:00Z', '2027-03-02T11:00:00Z']}\n  timeZone="Europe/Paris"\n  onBook={slot => book(slot)}\n/>`,

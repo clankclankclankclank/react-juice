@@ -18,6 +18,11 @@ export interface OpenSlotsProps {
   booked?: string;
   none?: string;
   error?: string;
+  change?: string;
+  /** Says how many times are free on a day. */
+  free?: (count: number) => string;
+  /** Names of the week buttons and the row of days, for screen readers. */
+  names?: { earlier: string; later: string; day: string };
   className?: string;
   style?: CSSProperties;
 }
@@ -27,7 +32,8 @@ const part = (value: number) => Math.min(1, Math.max(0, value));
 
 /** A booking calendar under a small sky. The sun moves to the hour you point at, so you see what time of day you are choosing. */
 export default function OpenSlots({
-  slots, onBook, timeZone = 'UTC', locale = 'en', weekStart = 1, title = 'Pick a time', choose = 'Choose a time', confirm = 'Book', booked = 'You’re booked', none = 'No free times right now', error = 'That time was just taken. Pick another.', className, style
+  slots, onBook, timeZone = 'UTC', locale = 'en', weekStart = 1, title = 'Pick a time', choose = 'Choose a time', confirm = 'Book', booked = 'You’re booked', none = 'No free times right now', error = 'That time was just taken. Pick another.', change = 'Change the time',
+  free: left = count => `${count} ${count === 1 ? 'time' : 'times'} free`, names = { earlier: 'Earlier week', later: 'Later week', day: 'Day' }, className, style
 }: OpenSlotsProps) {
   const days = useMemo(() => {
     const key = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -113,8 +119,8 @@ export default function OpenSlots({
           {done && <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden><circle cx="24" cy="24" r="22" /><path pathLength="1" d="m15 25 6.2 6 12-13.5" /></svg>}
           <span>{done ? booked : title}</span>
           <strong>{shown ? time(shown) : sun ? date(day, { weekday: 'short', day: 'numeric', month: 'short' }) : none}</strong>
-          {sun && <span>{shown ? date(day, { weekday: 'long', day: 'numeric', month: 'long' }) : `${times.length} ${times.length === 1 ? 'time' : 'times'} free`}</span>}
-          {done && <button ref={again} type="button" onClick={() => { setState('choose'); setSlot(null); follow.current = true; }}>Change the time</button>}
+          {sun && <span>{shown ? date(day, { weekday: 'long', day: 'numeric', month: 'long' }) : left(times.length)}</span>}
+          {done && <button ref={again} type="button" onClick={() => { setState('choose'); setSlot(null); follow.current = true; }}>{change}</button>}
         </div>
       </div>
       {sun && (
@@ -122,12 +128,12 @@ export default function OpenSlots({
           <header>
             <strong>{date(day, { month: 'long', year: 'numeric' })}</strong>
             {[-1, 1].map(step => (
-              <button key={step} type="button" aria-label={step < 0 ? 'Earlier week' : 'Later week'} disabled={!weeks[at + step]} onClick={() => open(free.find(one => monday(one) === weeks[at + step]))}>
+              <button key={step} type="button" aria-label={step < 0 ? names.earlier : names.later} disabled={!weeks[at + step]} onClick={() => open(free.find(one => monday(one) === weeks[at + step]))}>
                 <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden><path d={step < 0 ? 'M7.5 2 3.5 6l4 4' : 'm4.5 2 4 4-4 4'} /></svg>
               </button>
             ))}
           </header>
-          <div ref={strip} key={`week-${week}`} role="radiogroup" aria-label="Day" className="rj-slots-days" onKeyDown={event => {
+          <div ref={strip} key={`week-${week}`} role="radiogroup" aria-label={names.day} className="rj-slots-days" onKeyDown={event => {
             const move = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
             const next = free[free.indexOf(day) + (move ?? 0)];
             if (!move) return;
@@ -139,7 +145,7 @@ export default function OpenSlots({
             <i aria-hidden style={{ transform: `translateX(${(day - week) / DAY * 100}%)` }}><u /></i>
             {Array.from({ length: 7 }, (_, i) => week + i * DAY).map(one => (
               <button key={one} type="button" role="radio" aria-checked={one === day} disabled={!days.has(one)} tabIndex={one === day ? 0 : -1}
-                aria-label={`${date(one, { weekday: 'long', day: 'numeric', month: 'long' })}, ${days.get(one)?.length ?? 0} free`} onClick={() => open(one)}>
+                aria-label={`${date(one, { weekday: 'long', day: 'numeric', month: 'long' })}, ${left(days.get(one)?.length ?? 0)}`} onClick={() => open(one)}>
                 <small>{date(one, { weekday: 'short' })}</small><span>{date(one, { day: 'numeric' })}</span>
               </button>
             ))}
