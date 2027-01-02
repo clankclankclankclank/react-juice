@@ -16,14 +16,19 @@ export interface PromoFieldProps {
   format?: (amount: number) => string;
   prompt?: string;
   error?: string;
+  /** Every text inside, so you can translate it. */
+  words?: Partial<typeof WORDS>;
   className?: string;
   style?: CSSProperties;
 }
 
+const WORDS = { field: 'Promo code', apply: 'Apply', checking: 'Checking', remove: (code: string) => `Remove code ${code}`, total: 'Total' };
+
 /** A discount code field. A good code becomes a ticket, and the total counts down to the new price. */
 export default function PromoField({
-  total, onApply, value, defaultValue = null, onValueChange, format = amount => `$${amount.toFixed(2)}`, prompt = 'Add a promo code', error = 'That code isn’t valid. Check the spelling.', className, style
+  total, onApply, value, defaultValue = null, onValueChange, format = amount => `$${amount.toFixed(2)}`, prompt = 'Add a promo code', error = 'That code isn’t valid. Check the spelling.', words, className, style
 }: PromoFieldProps) {
+  const say = { ...WORDS, ...words };
   const [inner, setInner] = useState(defaultValue);
   const [open, setOpen] = useState(false);
   const [code, setCode] = useState('');
@@ -64,13 +69,13 @@ export default function PromoField({
           <div className="rj-promo-ticket" key={promo.code}>
             <strong>{promo.code}</strong>
             <span>−{format(Math.min(promo.off, total))}</span>
-            <button type="button" aria-label={`Remove code ${promo.code}`} onClick={() => change(null)}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden><path d="m4 4 8 8M12 4l-8 8" /></svg></button>
+            <button type="button" aria-label={say.remove(promo.code)} onClick={() => change(null)}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden><path d="m4 4 8 8M12 4l-8 8" /></svg></button>
           </div>
         ) : open ? (
           <form key="form" onSubmit={submit} data-state={state}>
-            <input ref={input} autoFocus aria-label="Promo code" aria-invalid={state === 'bad'} aria-describedby={id} autoComplete="off" autoCapitalize="characters" spellCheck={false} value={code}
+            <input ref={input} autoFocus aria-label={say.field} aria-invalid={state === 'bad'} aria-describedby={id} autoComplete="off" autoCapitalize="characters" spellCheck={false} value={code}
               onChange={event => { setCode(event.target.value); if (state === 'bad') setState('idle'); }} onKeyDown={event => { if (event.key === 'Escape') setOpen(false); }} />
-            <button disabled={!code.trim()} aria-busy={state === 'busy'}>{state === 'busy' ? 'Checking' : 'Apply'}</button>
+            <button disabled={!code.trim()} aria-busy={state === 'busy'}>{state === 'busy' ? say.checking : say.apply}</button>
           </form>
         ) : (
           <button key="prompt" type="button" className="rj-promo-open" onClick={() => { setOpen(true); setState('idle'); }}>{prompt}</button>
@@ -78,7 +83,7 @@ export default function PromoField({
       </div>
       <p id={id} role="status" data-show={state === 'bad'}>{state === 'bad' ? error : ''}</p>
       <div className="rj-promo-total">
-        <span>Total</span>
+        <span>{say.total}</span>
         <del data-show={!!promo} aria-hidden={!promo}>{format(total)}</del>
         <strong ref={price}>{format(now)}</strong>
       </div>

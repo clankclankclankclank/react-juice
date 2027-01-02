@@ -150,7 +150,8 @@ export const FORMS: Entry[] = [
       plain('value, defaultValue', '{ code, off } | null', 'null', 'The code in use.'),
       plain('onValueChange', '(promo) => void', '', 'Called when a code is added or removed.'),
       plain('format', '(amount: number) => string', 'dollars', 'Writes the amounts.'),
-      plain('prompt, error', 'string', '', 'The link that opens the field, and the message for a bad code.'), box
+      plain('prompt, error', 'string', '', 'The link that opens the field, and the message for a bad code.'),
+      plain('words', '{ … }', 'English', 'Every text inside, so you can translate it.'), box
     ],
     usage: a => `import PromoField from '@/components/juice/promo-field';\n\n<PromoField${a} total={cart.total} onApply={code => checkCode(code)} />`,
     Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 340, maxWidth: '100%' }}><PromoField {...settings} total={148} onApply={async code => { await wait(800); return code === 'FRESH20' ? 29.6 : null; }} /><p style={{ marginTop: 14, color: 'var(--muted-foreground)', fontSize: 14 }}>Demo code: FRESH20</p></div></Fit>
