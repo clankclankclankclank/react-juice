@@ -2,6 +2,7 @@ import { useState } from 'react';
 import FilterPills from '@/components/juice/filter-pills';
 import GlideTable from '@/components/juice/glide-table';
 import MetricTile from '@/components/juice/metric-tile';
+import PageRunner from '@/components/juice/page-runner';
 import ReviewFilter from '@/components/juice/review-filter';
 import StackBars from '@/components/juice/stack-bars';
 import YearGrid from '@/components/juice/year-grid';
@@ -162,5 +163,22 @@ export const LEDGER: Entry[] = [
     ],
     usage: a => `import FilterPills from '@/components/juice/filter-pills';\n\n<FilterPills${a}\n  label="Filter restaurants"\n  filters={[{ id: 'open', label: 'Open now', count: 64 }, { id: 'veg', label: 'Vegetarian', count: 41 }]}\n  onValueChange={setFilters}\n/>`,
     Demo: Food
+  },
+  {
+    slug: 'page-runner', category: 'micro', name: 'Page Runner',
+    about: 'Page numbers on a strip. It runs along under a fixed number of places, so the buttons never move away from your pointer.',
+    tip: 'Press Next several times, then the three dots.',
+    draws: 'HTML and CSS', idle: 'Runs only when something changes', reduced: 'Changes page at once',
+    props: [
+      plain('page, defaultPage', 'number', '1', 'The current page, starting at 1.'),
+      plain('onPageChange', '(page: number) => void', '', 'Receives the new page.'),
+      plain('label', 'string', "'Pages'", 'Name for screen readers.'),
+      number('pages', 'Number of pages.', 24, 1, 80, 1),
+      number('around', 'Page numbers on each side of the current one.', 1, 0, 3, 1),
+      number('size', 'Size of one number in pixels.', 42, 30, 60, 1),
+      number('duration', 'How long the strip takes to move, in milliseconds.', 420, 150, 1200, 10), box
+    ],
+    usage: a => `import PageRunner from '@/components/juice/page-runner';\n\n<PageRunner${a} page={page} onPageChange={setPage} />`,
+    Demo: ({ settings, small }) => <Fit small={small}><PageRunner pages={24} {...settings} defaultPage={7} /></Fit>
   }
 ];
