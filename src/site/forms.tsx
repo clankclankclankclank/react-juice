@@ -6,6 +6,7 @@ import PickMany from '@/components/juice/pick-many';
 import PromiseButton from '@/components/juice/promise-button';
 import PromoField from '@/components/juice/promo-field';
 import QuickPoll from '@/components/juice/quick-poll';
+import SplitAction from '@/components/juice/split-action';
 import { number, plain, toggle, type Entry, type Settings } from './entry';
 import { Fit, wait } from './fit';
 
@@ -21,6 +22,11 @@ const PEOPLE = [
   { id: 'jonas', name: 'Jonas Weber', about: 'Engineering' }, { id: 'priya', name: 'Priya Nair', about: 'Engineering' }, { id: 'luca', name: 'Luca Romano', about: 'Sales' }
 ];
 const SKILLS = ['Accessibility', 'Animation', 'Branding', 'Copywriting', 'Figma', 'Illustration', 'Prototyping', 'React', 'Research', 'TypeScript'].map(label => ({ value: label.toLowerCase(), label }));
+const MERGES = [
+  { id: 'publish', label: 'Publish now', about: 'Goes live for everyone at once' },
+  { id: 'schedule', label: 'Schedule', about: 'Pick a day and time for it to go live' },
+  { id: 'draft', label: 'Save as draft', about: 'Only your team can see it' }
+];
 const POLL = [{ id: 'week', label: 'A four-day week', votes: 412 }, { id: 'remote', label: 'Work from anywhere', votes: 388 }, { id: 'hours', label: 'Flexible hours', votes: 203 }, { id: 'budget', label: 'A learning budget', votes: 91 }];
 
 function Save({ settings, small }: Demo) {
@@ -31,6 +37,17 @@ function Save({ settings, small }: Demo) {
         <PromiseButton {...settings} busy="Saving" done="Saved" action={() => wait(1300)}>Save changes</PromiseButton>
         {/* Fails the first time, to show what happens. */}
         <PromiseButton {...settings} busy="Sending" done="Sent" failed="No connection. Try again" action={async () => { await wait(1100); setTries(tries + 1); if (tries % 2 === 0) throw new Error('offline'); }}>Send invoice</PromiseButton>
+      </div>
+    </Fit>
+  );
+}
+function Split({ settings, small }: Demo) {
+  const [ran, setRan] = useState('');
+  return (
+    <Fit small={small}>
+      <div style={{ display: 'grid', justifyItems: 'center', gap: 14, paddingBottom: 190 }}>
+        <SplitAction {...settings} actions={MERGES} onAction={id => setRan(MERGES.find(one => one.id === id)!.label)} />
+        <span role="status" style={{ position: 'absolute', marginTop: -36, color: 'var(--muted-foreground)' }}>{ran && `“${ran}” pressed`}</span>
       </div>
     </Fit>
   );
@@ -153,5 +170,21 @@ export const FORMS: Entry[] = [
     ],
     usage: a => `import PromiseButton from '@/components/juice/promise-button';\n\n<PromiseButton${a} action={() => saveProfile(form)} busy="Saving" done="Saved">\n  Save changes\n</PromiseButton>`,
     Demo: Save
+  },
+  {
+    slug: 'split-action', category: 'micro', name: 'Split Action',
+    about: 'A button with a menu of alternatives. The one you pick rolls into the button and stays there.',
+    tip: 'Open the arrow and choose another action.',
+    draws: 'HTML and CSS', idle: 'Runs only when something changes', reduced: 'Swaps the label at once',
+    props: [
+      plain('actions', '{ id, label, about? }[]', 'required', 'The choices. The first one starts in the button.'),
+      plain('onAction', '(id: string) => void', 'required', 'Runs when the main part is pressed.'),
+      plain('value, defaultValue', 'string', 'the first action', 'The action in the button.'),
+      plain('onValueChange', '(id: string) => void', '', 'Called when another action is chosen, so you can remember it.'),
+      number('duration', 'How long the menu takes to open, in milliseconds.', 260, 100, 800, 10),
+      toggle('disabled', 'Turns the button off.', false), box
+    ],
+    usage: a => `import SplitAction from '@/components/juice/split-action';\n\n<SplitAction${a}\n  actions={[\n    { id: 'publish', label: 'Publish now', about: 'Goes live at once' },\n    { id: 'draft', label: 'Save as draft' }\n  ]}\n  onAction={id => run(id)}\n/>`,
+    Demo: Split
   }
 ];
