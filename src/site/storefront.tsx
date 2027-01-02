@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 import LaneBoard from '@/components/juice/lane-board';
 import OpenSlots from '@/components/juice/open-slots';
+import SeatPricing from '@/components/juice/seat-pricing';
 import SwatchCard from '@/components/juice/swatch-card';
 import TidyCart from '@/components/juice/tidy-cart';
 import { number, plain, type Entry } from './entry';
@@ -109,5 +110,22 @@ export const STOREFRONT: Entry[] = [
     ],
     usage: a => `import SwatchCard from '@/components/juice/swatch-card';\n\n<SwatchCard${a}\n  name="Lounge chair"\n  price="$480"\n  options={[{ id: 'clay', label: 'Clay', color: '#c8603f', backdrop: '#f0cdb9', picture: <img src="/clay.webp" alt="" /> }]}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small} scale={0.62}><div style={{ width: 310, maxWidth: '100%' }}><SwatchCard {...settings} name="Lounge chair" price="$480" options={CHAIRS} /></div></Fit>
+  },
+  {
+    slug: 'seat-pricing', category: 'components', name: 'Seat Pricing',
+    about: 'Pricing by team size. Seats fill up as you slide, and the price per seat drops a step each time you reach a new tier.',
+    tip: 'Slide past 25 and 75, then switch to yearly.',
+    draws: 'HTML and CSS', idle: 'Sleeps once the price has settled', reduced: 'Shows each price at once',
+    props: [
+      plain('tiers', '{ from, price }[]', 'required', 'Price of one seat per month, by team size. Each applies to every seat once the team reaches it.'),
+      plain('value, defaultValue', 'number', '12', 'Number of seats.'),
+      plain('onValueChange', '(seats, total) => void', '', 'Receives the seats and the monthly total.'),
+      plain('format', '(amount: number) => string', 'dollars', 'Writes the prices.'),
+      plain('unit', '[string, string]', "['seat', 'seats']", 'Name of one seat and of several.'),
+      number('max', 'Most seats on the slider.', 120, 10, 500, 10),
+      number('yearlyMonths', 'Months to pay for when paying yearly. 0 hides the switch.', 10, 0, 12, 1), box
+    ],
+    usage: a => `import SeatPricing from '@/components/juice/seat-pricing';\n\n<SeatPricing${a}\n  tiers={[{ from: 1, price: 12 }, { from: 25, price: 9 }, { from: 75, price: 7 }]}\n  onValueChange={(seats, total) => setPlan({ seats, total })}\n/>`,
+    Demo: ({ settings, small }) => <Fit small={small} scale={0.56}><div style={{ width: 440, maxWidth: '100%' }}><SeatPricing {...settings} tiers={[{ from: 1, price: 12 }, { from: 25, price: 9 }, { from: 75, price: 7 }]} /></div></Fit>
   }
 ];
