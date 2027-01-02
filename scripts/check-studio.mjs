@@ -66,6 +66,16 @@ try {
   const tokyo = await renderPixel('open-slots', { ...late, timeZone: 'Asia/Tokyo' });
   assert.match(tokyo, /Tue, Jan 5/);
   assert.match(tokyo, />8:30\sAM</);
+  // A price drops for every seat from the first seat of a tier, not one later.
+  const tiers = [{ from: 1, price: 12 }, { from: 25, price: 9 }];
+  assert.match(await renderPixel('seat-pricing', { tiers, value: 24 }), /\$288<[\s\S]*\$12</);
+  assert.match(await renderPixel('seat-pricing', { tiers, value: 25 }), /\$225<[\s\S]*\$9</);
+  const cart = { freeFrom: 50, items: [{ id: 'a', name: 'Mug', price: 18, quantity: 2 }] };
+  assert.match(await renderPixel('tidy-cart', cart), /\$14\.00<[\s\S]*\$36\.00</);
+  // A code worth more than the order never makes the total negative.
+  const promo = await renderPixel('promo-field', { total: 10, value: { code: 'BIG', off: 25 }, onApply() {} });
+  assert.match(promo, /−\$10\.00/);
+  assert.match(promo, /<strong>\$0\.00/);
   const caption = await renderPixel('kinetic-caption', {
     text: 'one  two three',
     bpm: 120,
