@@ -19,10 +19,16 @@ export interface OneLineCardProps {
   disabled?: boolean;
   /** How long the number takes to fold away, in milliseconds. */
   duration?: number;
+  /** Every text inside, so you can translate it. */
+  words?: Partial<typeof WORDS>;
   className?: string;
   style?: CSSProperties;
 }
 
+const WORDS = {
+  number: 'Card number', expiry: 'Expiry date, month and year', cvc: 'Security code', expiryHint: 'MM/YY', cvcHint: 'CVC',
+  badNumber: 'Check the card number', badExpiry: 'Check the expiry date'
+};
 const brandOf = (number: string) =>
   /^4/.test(number) ? 'visa' as const : /^(5[1-5]|2[2-7])/.test(number) ? 'mastercard' as const : /^3[47]/.test(number) ? 'amex' as const : 'card' as const;
 const group = (number: string) =>
@@ -43,7 +49,8 @@ function current(expiry: string) {
 }
 
 /** A card form on one line. A finished number folds down to its last four digits and makes room for the rest. */
-export default function OneLineCard({ label = 'Card details', onChange, disabled, duration = 520, className, style }: OneLineCardProps) {
+export default function OneLineCard({ label = 'Card details', onChange, disabled, duration = 520, words, className, style }: OneLineCardProps) {
+  const say = { ...WORDS, ...words };
   const [card, setCard] = useState({ number: '', expiry: '', cvc: '' });
   const [at, setAt] = useState<'number' | 'expiry' | 'cvc' | null>(null);
   const number = useRef<HTMLInputElement>(null);
@@ -57,7 +64,7 @@ export default function OneLineCard({ label = 'Card details', onChange, disabled
   const code = brand === 'amex' ? 4 : 3;
   const full = card.number.length === size;
   const folded = full && valid(card.number) && at !== 'number';
-  const problem = full && !valid(card.number) ? 'Check the card number' : card.expiry.length === 4 && !current(card.expiry) ? 'Check the expiry date' : '';
+  const problem = full && !valid(card.number) ? say.badNumber : card.expiry.length === 4 && !current(card.expiry) ? say.badExpiry : '';
   const written = group(card.number);
 
   // Spaces come and go while typing, so keep the caret behind the same digit.
@@ -121,14 +128,14 @@ export default function OneLineCard({ label = 'Card details', onChange, disabled
           </g>
         </svg>
         <div className="rj-card-number">
-          <input ref={number} aria-label="Card number" aria-invalid={full && !valid(card.number)} aria-describedby={id} inputMode="numeric" autoComplete="cc-number"
+          <input ref={number} aria-label={say.number} aria-invalid={full && !valid(card.number)} aria-describedby={id} inputMode="numeric" autoComplete="cc-number"
             placeholder="1234 1234 1234 1234" value={written} onChange={typeNumber} onFocus={() => setAt('number')} onBlur={() => setAt(null)} />
         </div>
         <div className="rj-card-rest">
-          <input ref={expiry} aria-label="Expiry date, month and year" aria-describedby={id} inputMode="numeric" autoComplete="cc-exp" placeholder="MM/YY" tabIndex={folded || at ? 0 : -1}
+          <input ref={expiry} aria-label={say.expiry} aria-describedby={id} inputMode="numeric" autoComplete="cc-exp" placeholder={say.expiryHint} tabIndex={folded || at ? 0 : -1}
             value={card.expiry.length > 2 ? `${card.expiry.slice(0, 2)}/${card.expiry.slice(2)}` : card.expiry}
             onChange={event => typeExpiry(event.target.value)} onKeyDown={back(!card.expiry, number.current)} onFocus={() => setAt('expiry')} onBlur={() => setAt(null)} />
-          <input ref={cvc} aria-label="Security code" aria-describedby={id} inputMode="numeric" autoComplete="cc-csc" placeholder="CVC" tabIndex={folded || at ? 0 : -1}
+          <input ref={cvc} aria-label={say.cvc} aria-describedby={id} inputMode="numeric" autoComplete="cc-csc" placeholder={say.cvcHint} tabIndex={folded || at ? 0 : -1}
             value={card.cvc} onChange={event => update({ cvc: event.target.value.replace(/\D/g, '').slice(0, code) })}
             onKeyDown={back(!card.cvc, expiry.current)} onFocus={() => setAt('cvc')} onBlur={() => setAt(null)} />
         </div>

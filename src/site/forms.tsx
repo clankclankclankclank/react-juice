@@ -134,6 +134,7 @@ export const FORMS: Entry[] = [
       plain('label', 'string', "'Card details'", 'Label above the field.'),
       plain('onChange', '(details: CardDetails) => void', '', 'Receives number, expiry, cvc, brand and complete. Hand them to your payment provider and never store them: handling raw card numbers has its own security rules (PCI DSS).'),
       number('duration', 'How long the number takes to fold away, in milliseconds.', 520, 150, 1200, 10),
+      plain('words', '{ … }', 'English', 'Every text inside, so you can translate it.'),
       toggle('disabled', 'Locks the form.', false), box
     ],
     usage: a => `import OneLineCard from '@/components/juice/one-line-card';\n\n<OneLineCard${a} onChange={card => setReady(card.complete)} />`,
