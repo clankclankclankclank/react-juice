@@ -9,6 +9,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const SHARED = {
   '@/lib/light-surface': { path: 'lib/light-surface.tsx', type: 'registry:lib', requires: ['@/hooks/use-onscreen-frame', '@/lib/pixel-shader'] },
   '@/hooks/use-onscreen-frame': { path: 'hooks/use-onscreen-frame.ts', type: 'registry:hook' },
+  '@/hooks/use-glide': { path: 'hooks/use-glide.ts', type: 'registry:hook' },
   '@/lib/pixel-shader': { path: 'lib/pixel-shader.ts', type: 'registry:lib' }
 };
 const names = (await readdir(`${root}src/components/juice`)).map(file => file.replace('.tsx', ''));
