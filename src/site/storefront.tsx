@@ -1,10 +1,32 @@
 import { type ReactNode } from 'react';
 import LaneBoard from '@/components/juice/lane-board';
 import OpenSlots from '@/components/juice/open-slots';
+import SwatchCard from '@/components/juice/swatch-card';
 import TidyCart from '@/components/juice/tidy-cart';
 import { number, plain, type Entry } from './entry';
 import { Fit, wait } from './fit';
 
+/** One armchair in any fabric, drawn for the product card. */
+const Chair = ({ seat, side, dark }: { seat: string; side: string; dark: string }) => (
+  <svg viewBox="0 0 300 300" aria-hidden>
+    <ellipse cx="150" cy="252" rx="96" ry="9" fill="#000" opacity=".16" />
+    <path d="M84 214 74 250M216 214l10 36M108 218l-3 26M192 218l3 26" stroke="#4a3526" strokeWidth="8" strokeLinecap="round" />
+    <path d="M92 96q0-34 34-34h48q34 0 34 34v76H92Z" fill={side} />
+    <path d="M104 100q0-27 27-27h38q27 0 27 27v66h-92Z" fill={seat} />
+    <path d="M150 74v88" stroke={dark} strokeWidth="2" opacity=".35" />
+    <path d="M62 142q0-19 19-19t19 19v44h100v-44q0-19 19-19t19 19v60q0 18-18 18H80q-18 0-18-18Z" fill={side} />
+    <path d="M100 160q0-9 9-9h82q9 0 9 9v24q0 7-7 7h-86q-7 0-7-7Z" fill={seat} />
+    <path d="M100 189h100v5H100z" fill={dark} opacity=".3" />
+    <path d="M70 144q0-12 11-12M230 144q0-12-11-12" fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="3" strokeLinecap="round" />
+  </svg>
+);
+const CHAIRS = [
+  { id: 'clay', label: 'Clay', color: '#c8603f', backdrop: '#f0cdb9', picture: <Chair seat="#d9714f" side="#bd5637" dark="#7a2f1a" /> },
+  { id: 'moss', label: 'Moss', color: '#6c7f4c', backdrop: '#d5dcbd', picture: <Chair seat="#7f935c" side="#64774a" dark="#35431f" /> },
+  { id: 'ink', label: 'Ink', color: '#2f4468', backdrop: '#b9c9e2', picture: <Chair seat="#3d5580" side="#2b3f63" dark="#121f38" /> },
+  { id: 'oat', label: 'Oat', color: '#dccbaa', backdrop: '#a98f6b', picture: <Chair seat="#eadcc0" side="#d4c19c" dark="#8d7748" /> },
+  { id: 'plum', label: 'Plum', color: '#6d3a58', backdrop: '#dcbccd', picture: <Chair seat="#814868" side="#66354f" dark="#331525" />, soldOut: true }
+];
 const thing = (back: string, art: ReactNode) => <svg viewBox="0 0 52 52" aria-hidden style={{ stroke: 'none' }}><rect width="52" height="52" fill={back} />{art}</svg>;
 const GOODS = [
   { id: 'mug', name: 'Stoneware mug', note: 'Sand', price: 18, quantity: 2, picture: thing('#e7d7bf', <><path d="M14 17h20v17q0 5-5 5H19q-5 0-5-5Z" fill="#8a5a3c" stroke="none" /><path d="M34 21h3q4 0 4 5t-4 5h-3" stroke="#8a5a3c" strokeWidth="3" /><path d="M14 17h20v4H14z" fill="#a87350" stroke="none" /></>) },
@@ -70,5 +92,22 @@ export const STOREFRONT: Entry[] = [
     ],
     usage: a => `import TidyCart from '@/components/juice/tidy-cart';\n\n<TidyCart${a}\n  defaultItems={[{ id: 'mug', name: 'Stoneware mug', price: 18, quantity: 2 }]}\n  onCheckout={items => pay(items)}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small} scale={0.52}><div style={{ width: 420, maxWidth: '100%' }}><TidyCart {...settings} defaultItems={GOODS} /></div></Fit>
+  },
+  {
+    slug: 'swatch-card', category: 'components', name: 'Swatch Card',
+    about: 'A product card where the color you pick spreads over the picture from the very dot you pressed.',
+    tip: 'Press the color dots, quickly if you like.',
+    draws: 'HTML and CSS', idle: 'Runs only when something changes', reduced: 'Changes color at once',
+    props: [
+      plain('name, price', 'string', 'required', 'The texts under the picture.'),
+      plain('options', '{ id, label, color, backdrop, picture, soldOut? }[]', 'required', 'One entry per color. picture can be an image or your own drawing.'),
+      plain('value, defaultValue', 'string', 'the first option', 'The chosen color.'),
+      plain('onValueChange', '(id: string) => void', '', 'Receives the chosen color.'),
+      plain('children', 'ReactNode', '', 'Anything below the dots, such as an “Add to cart” button.'),
+      number('ratio', 'Shape of the picture, width divided by height.', 1, 0.6, 1.8, 0.05),
+      number('duration', 'How long a new color takes to spread, in milliseconds.', 720, 200, 2000, 20), box
+    ],
+    usage: a => `import SwatchCard from '@/components/juice/swatch-card';\n\n<SwatchCard${a}\n  name="Lounge chair"\n  price="$480"\n  options={[{ id: 'clay', label: 'Clay', color: '#c8603f', backdrop: '#f0cdb9', picture: <img src="/clay.webp" alt="" /> }]}\n/>`,
+    Demo: ({ settings, small }) => <Fit small={small} scale={0.62}><div style={{ width: 310, maxWidth: '100%' }}><SwatchCard {...settings} name="Lounge chair" price="$480" options={CHAIRS} /></div></Fit>
   }
 ];
