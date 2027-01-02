@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import CrowdRange from '@/components/juice/crowd-range';
 import EditInPlace from '@/components/juice/edit-in-place';
+import FeedbackPill from '@/components/juice/feedback-pill';
 import MentionField from '@/components/juice/mention-field';
 import OneLineCard from '@/components/juice/one-line-card';
 import PickMany from '@/components/juice/pick-many';
@@ -217,5 +218,22 @@ export const FORMS: Entry[] = [
     ],
     usage: a => `import EditInPlace from '@/components/juice/edit-in-place';\n\n<h1>\n  <EditInPlace${a} label="Project name" value={name} onSave={rename} />\n</h1>`,
     Demo: Title
+  },
+  {
+    slug: 'feedback-pill', category: 'micro', name: 'Feedback Pill',
+    about: '“Was this helpful?” in a small pill. An answer opens it into a note, and sending folds it up again.',
+    tip: 'Press a thumb, write a note or skip it.',
+    draws: 'HTML and CSS', idle: 'Runs only when something changes', reduced: 'Changes size at once',
+    props: [
+      plain('onSend', '({ helpful, note? }) => void', 'required', 'Called with the answer straight away, and again with a note if one is sent.'),
+      plain('question, thanks', 'string', "'Was this page helpful?'", 'The question, and what it says at the end.'),
+      plain('prompts', '{ yes, no }', '', 'What to ask after a yes and after a no.'),
+      number('duration', 'How long the pill takes to change shape, in milliseconds.', 480, 150, 1200, 10), box
+    ],
+    usage: a => `import FeedbackPill from '@/components/juice/feedback-pill';\n\n<FeedbackPill${a} onSend={answer => track('feedback', answer)} />`,
+    Demo: ({ settings, small }) => {
+      const [round, setRound] = useState(0);
+      return <Fit small={small}><div style={{ display: 'grid', justifyItems: 'center', gap: 18 }}><FeedbackPill key={round} {...settings} onSend={() => {}} /><button type="button" className="button" onClick={() => setRound(round + 1)}>Start again</button></div></Fit>;
+    }
   }
 ];
