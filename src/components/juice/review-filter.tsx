@@ -13,21 +13,31 @@ export interface ReviewFilterProps {
   star?: string;
   /** How long the reviews take to move, in milliseconds. */
   duration?: number;
+  /** Every text inside, so you can translate it. */
+  words?: Partial<typeof WORDS>;
   className?: string;
   style?: CSSProperties;
 }
 
+const WORDS = {
+  reviews: (count: number) => `${count.toLocaleString('en')} ${count === 1 ? 'review' : 'reviews'}`,
+  rating: (stars: string) => `${stars} out of 5 stars`,
+  bar: (stars: number, count: number) => `${stars} ${stars === 1 ? 'star' : 'stars'}, ${count} ${count === 1 ? 'review' : 'reviews'}`,
+  showing: (stars: number) => `Showing ${stars} ${stars === 1 ? 'star' : 'stars'}`,
+  all: 'Show all'
+};
 const SHAPE = 'M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8L6 11.8l-4.3-4 5.8-.7Z';
-function Stars({ value, color }: { value: number; color: string }) {
+function Stars({ value, color, label }: { value: number; color: string; label: (stars: string) => string }) {
   return (
-    <span className="rj-reviews-stars" role="img" aria-label={`${value.toFixed(1).replace('.0', '')} out of 5 stars`} style={{ '--fill': `${value * 20}%`, color } as CSSProperties}>
+    <span className="rj-reviews-stars" role="img" aria-label={label(value.toFixed(1).replace('.0', ''))} style={{ '--fill': `${value * 20}%`, color } as CSSProperties}>
       {[0, 1].map(layer => <svg key={layer} viewBox="0 0 100 20" aria-hidden>{[0, 1, 2, 3, 4].map(i => <path key={i} d={SHAPE} transform={`translate(${i * 20})`} />)}</svg>)}
     </span>
   );
 }
 
 /** Ratings that answer back. Press a bar in the summary and only those reviews stay, sliding up to close the gaps. */
-export default function ReviewFilter({ reviews, counts, star = '#f5a524', duration = 460, className, style }: ReviewFilterProps) {
+export default function ReviewFilter({ reviews, counts, star = '#f5a524', duration = 460, words, className, style }: ReviewFilterProps) {
+  const say = { ...WORDS, ...words };
   const [only, setOnly] = useState<number | null>(null);
   const list = useRef<HTMLUListElement>(null);
   useGlide(list, { duration, stagger: 24 });
@@ -41,21 +51,21 @@ export default function ReviewFilter({ reviews, counts, star = '#f5a524', durati
       <style>{styles}</style>
       <div className="rj-reviews-in">
         <div className="rj-reviews-sum">
-          <div><strong>{average.toFixed(1)}</strong><span><Stars value={average} color={star} /><small>{total.toLocaleString('en')} {total === 1 ? 'review' : 'reviews'}</small></span></div>
+          <div><strong>{average.toFixed(1)}</strong><span><Stars value={average} color={star} label={say.rating} /><small>{say.reviews(total)}</small></span></div>
           {[5, 4, 3, 2, 1].map(n => {
             const count = tally[n - 1];
             return (
-              <button key={n} type="button" aria-pressed={only === n} disabled={!count} aria-label={`${n} stars, ${count} reviews`} data-dim={only !== null && only !== n} onClick={() => setOnly(only === n ? null : n)}>
+              <button key={n} type="button" aria-pressed={only === n} disabled={!count} aria-label={say.bar(n, count)} data-dim={only !== null && only !== n} onClick={() => setOnly(only === n ? null : n)}>
                 <span>{n}</span><i style={{ '--share': total ? count / total : 0, '--star': star } as CSSProperties} /><span>{total ? Math.round(count / total * 100) : 0}%</span>
               </button>
             );
           })}
-          <p role="status">{only !== null && <>Showing {only} {only === 1 ? 'star' : 'stars'} <button type="button" onClick={() => setOnly(null)}>Show all</button></>}</p>
+          <p role="status">{only !== null && <>{say.showing(only)} <button type="button" onClick={() => setOnly(null)}>{say.all}</button></>}</p>
         </div>
         <ul ref={list}>
           {shown.map(review => (
             <li key={review.id} data-glide={review.id}>
-              <div><Stars value={review.stars} color={star} />{review.date && <small>{review.date}</small>}</div>
+              <div><Stars value={review.stars} color={star} label={say.rating} />{review.date && <small>{review.date}</small>}</div>
               {review.title && <h4>{review.title}</h4>}
               <p>{review.text}</p>
               <small>{review.name}</small>

@@ -142,6 +142,7 @@ export const LEDGER: Entry[] = [
       plain('reviews', '{ id, name, stars, title?, text, date? }[]', 'required', 'The reviews you show.'),
       plain('counts', '[n1, n2, n3, n4, n5]', 'from the reviews', 'Star counts when you have more reviews than you load.'),
       plain('star', 'string', "'#f5a524'", 'Color of the stars.'),
+      plain('words', '{ … }', 'English', 'Every text inside, so you can translate it.'),
       number('duration', 'How long the reviews take to move, in milliseconds.', 460, 150, 1500, 10), box
     ],
     usage: a => `import ReviewFilter from '@/components/juice/review-filter';\n\n<ReviewFilter${a}\n  reviews={[{ id: '1', name: 'Marta', stars: 5, text: 'Boils faster than our old one.' }]}\n/>`,
