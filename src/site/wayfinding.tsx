@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import SectionTrace from '@/components/juice/section-trace';
+import SetupList from '@/components/juice/setup-list';
 import SideRail from '@/components/juice/side-rail';
 import { number, plain, type Entry, type Settings } from './entry';
 import { Fit } from './fit';
@@ -18,6 +19,12 @@ const GUIDE = [
   ['start', 'Before you start', 0, 2], ['install', 'Install the app', 0, 1], ['mac', 'On a Mac', 1, 2], ['windows', 'On Windows', 1, 2], ['first', 'Your first project', 0, 1],
   ['name', 'Name it', 1, 1], ['invite', 'Invite people', 1, 2], ['roles', 'Choose their roles', 2, 2], ['share', 'Share your work', 0, 3]
 ] as const;
+const TASKS = [
+  { id: 'logo', title: 'Add your logo', text: 'It appears on invoices and in emails to your customers.', action: 'Upload logo' },
+  { id: 'bank', title: 'Connect a bank account', text: 'Payouts arrive every Friday. It takes about two minutes.', action: 'Connect bank' },
+  { id: 'team', title: 'Invite your team', text: 'Everyone gets their own sign-in, and you decide what they see.', action: 'Send invites' },
+  { id: 'invoice', title: 'Send a first invoice', text: 'Try it on yourself to see what your customers get.', action: 'Create invoice' }
+];
 
 function Rail({ settings, small }: Demo) {
   const [page, setPage] = useState('inbox');
@@ -88,5 +95,21 @@ export const WAYFINDING: Entry[] = [
     ],
     usage: a => `import SectionTrace from '@/components/juice/section-trace';\n\n<SectionTrace${a}\n  offset={72}\n  items={[\n    { id: 'install', label: 'Install' },\n    { id: 'mac', label: 'On a Mac', depth: 1 }\n  ]}\n/>`,
     Demo: Contents
+  },
+  {
+    slug: 'setup-list', category: 'components', name: 'Setup List',
+    about: 'First steps for a new account. Finish one and the next opens by itself; finish them all and the list folds up.',
+    tip: 'Press the buttons, or tick the steps in any order.',
+    draws: 'HTML and SVG', idle: 'Runs only when something changes', reduced: 'Opens and folds at once',
+    props: [
+      plain('tasks', '{ id, title, text?, action? }[]', 'required', 'The steps in their best order.'),
+      plain('done, defaultDone', 'string[]', '[]', 'Ids of finished steps.'),
+      plain('onDoneChange', '(done: string[]) => void', '', 'Called when a step is ticked or unticked.'),
+      plain('onAction', '(id: string) => void', '', 'Runs when a step’s button is pressed. Without it, the button finishes the step.'),
+      plain('title, finished', 'string', "'Get set up'", 'Headings before and after everything is done.'),
+      number('duration', 'How long a step takes to open, in milliseconds.', 420, 150, 1200, 10), box
+    ],
+    usage: a => `import SetupList from '@/components/juice/setup-list';\n\n<SetupList${a}\n  tasks={[{ id: 'logo', title: 'Add your logo', text: 'It appears on invoices.', action: 'Upload logo' }]}\n  onAction={id => open(id)}\n/>`,
+    Demo: ({ settings, small }) => <Fit small={small} scale={0.62}><div style={{ width: 400, maxWidth: '100%', minHeight: small ? undefined : 390 }}><SetupList {...settings} tasks={TASKS} defaultDone={['logo']} /></div></Fit>
   }
 ];
