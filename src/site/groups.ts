@@ -18,5 +18,6 @@ export const GROUPS = {
   forms: () => import('./forms').then(file => file.FORMS),
   ledger: () => import('./ledger').then(file => file.LEDGER),
   wayfinding: () => import('./wayfinding').then(file => file.WAYFINDING),
+  storefront: () => import('./storefront').then(file => file.STOREFRONT),
   harvest: () => import('./harvest').then(file => file.HARVEST)
 } satisfies Record<string, () => Promise<Entry[]>>;
