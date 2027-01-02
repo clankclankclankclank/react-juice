@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import ChatThread, { type ChatMessage } from '@/components/juice/chat-thread';
+import CodeSteps from '@/components/juice/code-steps';
 import LaneBoard from '@/components/juice/lane-board';
 import OpenSlots from '@/components/juice/open-slots';
 import SeatPricing from '@/components/juice/seat-pricing';
@@ -45,6 +46,13 @@ const CARDS = [
   { id: '1', lane: 'todo', title: 'Write the welcome email', foot: 'Due Friday' }, { id: '2', lane: 'todo', title: 'Shorter sign-up form', foot: 'Design' }, { id: '3', lane: 'todo', title: 'Ask five customers about exports' },
   { id: '4', lane: 'doing', title: 'Dark mode for invoices', foot: 'Design' }, { id: '5', lane: 'doing', title: 'Speed up search', foot: 'Due Tuesday' }, { id: '6', lane: 'done', title: 'New pricing page', foot: 'Live since Monday' }
 ];
+const STEPS = [
+  { title: 'Start with a button', text: 'It only shows a number for now.', code: `export function Counter() {\n  return (\n    <button>\n      Count is 0\n    </button>\n  );\n}` },
+  { title: 'Give it a memory', text: 'useState keeps the number between two renders.', code: `import { useState } from 'react';\n\nexport function Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <button>\n      Count is {count}\n    </button>\n  );\n}` },
+  { title: 'Make it count', text: 'Each press asks React for a number that is one higher.', code: `import { useState } from 'react';\n\nexport function Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <button onClick={() => setCount(count + 1)}>\n      Count is {count}\n    </button>\n  );\n}` },
+  { title: 'Move the logic out', text: 'Now any component can count.', code: `import { useState } from 'react';\n\nfunction useCounter() {\n  const [count, setCount] = useState(0);\n  return { count, add: () => setCount(count + 1) };\n}\n\nexport function Counter() {\n  const { count, add } = useCounter();\n  return (\n    <button onClick={add}>\n      Count is {count}\n    </button>\n  );\n}` }
+];
+// Made-up companies.
 
 const ANSWERS = ['Yes, we can. What is the order number?', 'Got it. I changed the address and the parcel is still on time for Thursday.', 'Happy to help! Anything else I can look at?'];
 function Support({ settings, small }: Demo) {
@@ -166,5 +174,21 @@ export const STOREFRONT: Entry[] = [
     ],
     usage: a => `import ChatThread from '@/components/juice/chat-thread';\n\n<ChatThread${a}\n  name="Tom"\n  messages={messages}\n  typing={typing}\n  onSend={text => send(text)}\n/>`,
     Demo: Support
+  },
+  {
+    slug: 'code-steps', category: 'components', name: 'Code Steps',
+    about: 'Code that explains itself. Between steps, lines you already know slide to their new place and only the new ones light up.',
+    tip: 'Press Next and follow the lines.',
+    draws: 'HTML and CSS', idle: 'Runs only when something changes', reduced: 'Changes step at once',
+    props: [
+      plain('steps', '{ title, text?, code }[]', 'required', 'The same file at each step of the explanation.'),
+      plain('step, defaultStep', 'number', '0', 'The current step.'),
+      plain('onStepChange', '(step: number) => void', '', 'Receives the new step.'),
+      plain('file', 'string', '', 'File name above the code.'),
+      plain('numbers', 'boolean', 'true', 'Shows line numbers.'),
+      number('duration', 'How long lines take to move, in milliseconds.', 480, 150, 1500, 10), box
+    ],
+    usage: a => `import CodeSteps from '@/components/juice/code-steps';\n\n<CodeSteps${a}\n  file="counter.tsx"\n  steps={[\n    { title: 'Start with a button', code: first },\n    { title: 'Give it a memory', code: second }\n  ]}\n/>`,
+    Demo: ({ settings, small }) => <Fit small={small} scale={0.56}><CodeSteps {...settings} file="counter.tsx" steps={STEPS} defaultStep={small ? 1 : 0} /></Fit>
   }
 ];
