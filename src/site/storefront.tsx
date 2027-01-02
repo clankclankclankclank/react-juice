@@ -1,8 +1,17 @@
+import { type ReactNode } from 'react';
 import LaneBoard from '@/components/juice/lane-board';
 import OpenSlots from '@/components/juice/open-slots';
+import TidyCart from '@/components/juice/tidy-cart';
 import { number, plain, type Entry } from './entry';
 import { Fit, wait } from './fit';
 
+const thing = (back: string, art: ReactNode) => <svg viewBox="0 0 52 52" aria-hidden style={{ stroke: 'none' }}><rect width="52" height="52" fill={back} />{art}</svg>;
+const GOODS = [
+  { id: 'mug', name: 'Stoneware mug', note: 'Sand', price: 18, quantity: 2, picture: thing('#e7d7bf', <><path d="M14 17h20v17q0 5-5 5H19q-5 0-5-5Z" fill="#8a5a3c" stroke="none" /><path d="M34 21h3q4 0 4 5t-4 5h-3" stroke="#8a5a3c" strokeWidth="3" /><path d="M14 17h20v4H14z" fill="#a87350" stroke="none" /></>) },
+  { id: 'beans', name: 'Coffee beans', note: '500 g, medium roast', price: 14.5, quantity: 1, picture: thing('#cfdccb', <><path d="M16 14h20l2 27H14Z" fill="#2f5d4a" stroke="none" /><path d="M15.5 13h21v4h-21z" fill="#1f4435" stroke="none" /><ellipse cx="26" cy="29" rx="5" ry="6.5" fill="#e9dfc7" stroke="none" /><path d="M26 23q-2 6 0 12" stroke="#2f5d4a" strokeWidth="1.6" /></>) },
+  { id: 'kettle', name: 'Pour-over kettle', note: 'Matte black', price: 46, quantity: 1, picture: thing('#f0c9a8', <><path d="M19 20h17l4 20H16Z" fill="#26262b" stroke="none" /><path d="M17 36Q10 32 9 20" stroke="#26262b" strokeWidth="3" /><path d="M36 22q10 1 7 15" stroke="#7b4a2b" strokeWidth="3" /><path d="M24 20v-3h7v3" stroke="#26262b" strokeWidth="3" /></>) }
+];
+// Free times on the working days of two fixed weeks, so the demo never runs out.
 const TIMES = [4, 5, 6, 7, 8, 11, 12, 13, 14].flatMap((day, n) =>
   ['09:00', '09:30', '10:30', '11:00', '13:00', '14:30', '15:00', '16:30'].filter((_, i) => (i * 5 + n * 3) % 7 > (n % 3)).slice(-6).map(time => `2027-01-${String(day).padStart(2, '0')}T${time}:00Z`));
 const LANES = [{ id: 'todo', title: 'To do' }, { id: 'doing', title: 'In progress', limit: 2 }, { id: 'done', title: 'Done' }];
@@ -44,5 +53,22 @@ export const STOREFRONT: Entry[] = [
     ],
     usage: a => `import OpenSlots from '@/components/juice/open-slots';\n\n<OpenSlots${a}\n  slots={['2027-03-02T09:30:00Z', '2027-03-02T11:00:00Z']}\n  timeZone="Europe/Paris"\n  onBook={slot => book(slot)}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small} scale={0.52}><div style={{ width: 400, maxWidth: '100%' }}><OpenSlots {...settings} slots={TIMES} title="Book a fitting" onBook={() => wait(900)} /></div></Fit>
+  },
+  {
+    slug: 'tidy-cart', category: 'components', name: 'Tidy Cart',
+    about: 'A shopping cart that keeps itself in order. Rows close the gap when one leaves, the total counts, and a van drives up to free shipping.',
+    tip: 'Add another mug, then remove something and undo it.',
+    draws: 'HTML and SVG', idle: 'Sleeps once the total has settled', reduced: 'Changes at once',
+    props: [
+      plain('items, defaultItems', '{ id, name, price, quantity, note?, picture? }[]', '[]', 'What is in the cart.'),
+      plain('onItemsChange', '(items) => void', '', 'Called when an amount changes or something is removed.'),
+      plain('onCheckout', '(items) => void', '', 'Runs when the button is pressed.'),
+      plain('format', '(amount: number) => string', 'dollars', 'Writes the prices.'),
+      plain('title, checkout, empty', 'string', '', 'The texts.'),
+      number('freeFrom', 'Order value that ships for free. 0 hides the bar.', 120, 0, 300, 5),
+      number('duration', 'How long rows take to close a gap, in milliseconds.', 420, 150, 1200, 10), box
+    ],
+    usage: a => `import TidyCart from '@/components/juice/tidy-cart';\n\n<TidyCart${a}\n  defaultItems={[{ id: 'mug', name: 'Stoneware mug', price: 18, quantity: 2 }]}\n  onCheckout={items => pay(items)}\n/>`,
+    Demo: ({ settings, small }) => <Fit small={small} scale={0.52}><div style={{ width: 420, maxWidth: '100%' }}><TidyCart {...settings} defaultItems={GOODS} /></div></Fit>
   }
 ];
