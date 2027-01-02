@@ -89,7 +89,7 @@ const styles = `
 .rj-swatch-dots label:hover:not([data-on='true'], [data-out='true']) { scale: 1.12; }
 .rj-swatch-dots label[data-out='true'] { cursor: not-allowed; opacity: 0.45; background: linear-gradient(135deg, #0000 46%, currentColor 46% 54%, #0000 54%), var(--dot); }
 .rj-swatch-dots label:has(:focus-visible) { outline: 2px solid var(--ring, var(--primary, #1f5fe0)); outline-offset: 6px; }
-.rj-swatch-dots input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: inherit; }
+.rj-swatch-dots input { position: absolute; inset: -4px; margin: 0; width: calc(100% + 8px); height: calc(100% + 8px); opacity: 0; cursor: inherit; }
 .rj-swatch-dots > span { margin-left: auto; font-size: 0.9em; color: var(--muted-foreground, #777); animation: rj-swatch-name 0.35s; }
 @keyframes rj-swatch-spread { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(160% at var(--x) var(--y)); } }
 @keyframes rj-swatch-settle { from { transform: scale(1.12) translateY(5%); } }
