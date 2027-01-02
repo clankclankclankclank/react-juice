@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CrowdRange from '@/components/juice/crowd-range';
+import EditInPlace from '@/components/juice/edit-in-place';
 import MentionField from '@/components/juice/mention-field';
 import OneLineCard from '@/components/juice/one-line-card';
 import PickMany from '@/components/juice/pick-many';
@@ -37,6 +38,19 @@ function Save({ settings, small }: Demo) {
         <PromiseButton {...settings} busy="Saving" done="Saved" action={() => wait(1300)}>Save changes</PromiseButton>
         {/* Fails the first time, to show what happens. */}
         <PromiseButton {...settings} busy="Sending" done="Sent" failed="No connection. Try again" action={async () => { await wait(1100); setTries(tries + 1); if (tries % 2 === 0) throw new Error('offline'); }}>Send invoice</PromiseButton>
+      </div>
+    </Fit>
+  );
+}
+function Title({ settings, small }: Demo) {
+  const [name, setName] = useState('Spring campaign');
+  const [owner, setOwner] = useState('Ana Duarte');
+  const keep = (set: (text: string) => void) => async (text: string) => { await wait(900); set(text); };
+  return (
+    <Fit small={small}>
+      <div style={{ display: 'grid', gap: 16, width: 380, maxWidth: '100%' }}>
+        <div style={{ fontSize: 34, fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1.2 }}><EditInPlace {...settings} label="Project name" value={name} onSave={keep(setName)} /></div>
+        <div style={{ color: 'var(--muted-foreground)' }}>Owned by <span style={{ color: 'var(--foreground)' }}><EditInPlace {...settings} label="Owner" value={owner} onSave={keep(setOwner)} /></span></div>
       </div>
     </Fit>
   );
@@ -186,5 +200,22 @@ export const FORMS: Entry[] = [
     ],
     usage: a => `import SplitAction from '@/components/juice/split-action';\n\n<SplitAction${a}\n  actions={[\n    { id: 'publish', label: 'Publish now', about: 'Goes live at once' },\n    { id: 'draft', label: 'Save as draft' }\n  ]}\n  onAction={id => run(id)}\n/>`,
     Demo: Split
+  },
+  {
+    slug: 'edit-in-place', category: 'micro', name: 'Edit in Place',
+    about: 'Text you can click and change where it stands. A line runs out from your click, and nothing around it moves.',
+    tip: 'Click the title, type, and press Enter. Escape puts the old text back.',
+    draws: 'HTML and CSS', idle: 'Runs only when something changes', reduced: 'Shows the line at once',
+    props: [
+      plain('label', 'string', 'required', 'What is being edited, for screen readers.'),
+      plain('value', 'string', 'required', 'The saved text.'),
+      plain('onSave', '(value: string) => unknown', 'required', 'Saves the text. Return a promise to show progress; throw to keep the editor open.'),
+      plain('placeholder, error', 'string', "'Empty'", 'Text for an empty value, and the message when saving fails.'),
+      plain('allowEmpty', 'boolean', 'false', 'Lets people clear the text.'),
+      number('maxLength', 'Most characters allowed.', 40, 5, 200, 1),
+      number('line', 'Thickness of the line in pixels.', 2, 1, 5, 0.5), box
+    ],
+    usage: a => `import EditInPlace from '@/components/juice/edit-in-place';\n\n<h1>\n  <EditInPlace${a} label="Project name" value={name} onSave={rename} />\n</h1>`,
+    Demo: Title
   }
 ];
