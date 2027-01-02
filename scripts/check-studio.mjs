@@ -46,6 +46,20 @@ try {
   ]) {
     assert.doesNotMatch(await renderPixel(slug, props), /NaN|Infinity/, slug);
   }
+  // The practical pieces get real data, which is sometimes missing or not chosen yet.
+  for (const [slug, props] of [
+    ['open-slots', { slots: [], onBook() {} }],
+    ['open-slots', { slots: ['soon', '2027-01-04T09:00:00Z'], onBook() {} }],
+    ['stack-bars', { label: 'Visits', series: [], data: [] }],
+    ['stack-bars', { label: 'Visits', series: [{ key: 'a', label: 'A' }], data: [{ label: 'Mon', values: {} }] }],
+    ['glide-table', { label: 'Empty', columns: [], rows: [], rowKey: String }],
+    ['metric-tile', { label: 'Visits', points: [] }],
+    ['tidy-cart', { defaultItems: [] }],
+    ['review-filter', { reviews: [] }],
+    ['year-grid', { days: [] }],
+  ]) {
+    assert.doesNotMatch(await renderPixel(slug, props), /NaN|Infinity/, slug);
+  }
   const caption = await renderPixel('kinetic-caption', {
     text: 'one  two three',
     bpm: 120,
