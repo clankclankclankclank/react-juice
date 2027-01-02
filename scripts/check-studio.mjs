@@ -60,6 +60,12 @@ try {
   ]) {
     assert.doesNotMatch(await renderPixel(slug, props), /NaN|Infinity/, slug);
   }
+  // Half past eleven at night in London is already the next morning in Tokyo.
+  const late = { slots: ['2027-01-04T23:30:00Z'], onBook() {} };
+  assert.match(await renderPixel('open-slots', late), /Mon, Jan 4/);
+  const tokyo = await renderPixel('open-slots', { ...late, timeZone: 'Asia/Tokyo' });
+  assert.match(tokyo, /Tue, Jan 5/);
+  assert.match(tokyo, />8:30\sAM</);
   const caption = await renderPixel('kinetic-caption', {
     text: 'one  two three',
     bpm: 120,
