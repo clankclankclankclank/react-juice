@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import GlideTable from '@/components/juice/glide-table';
 import MetricTile from '@/components/juice/metric-tile';
+import ReviewFilter from '@/components/juice/review-filter';
 import StackBars from '@/components/juice/stack-bars';
 import YearGrid from '@/components/juice/year-grid';
 import { number, plain, type Entry, type Settings } from './entry';
@@ -29,6 +30,13 @@ const REVENUE = [18200, 19100, 18700, 21400, 22900, 22100, 24800, 26300, 25700, 
 const CHURN = [4.1, 4.3, 3.9, 3.8, 3.9, 3.4, 3.5, 3.1, 2.9, 3.0, 2.6, 2.4];
 const CHANNELS = [{ key: 'direct', label: 'Direct' }, { key: 'search', label: 'Search' }, { key: 'social', label: 'Social' }];
 const TRAFFIC = [[42, 31, 12], [48, 36, 15], [45, 41, 22], [53, 44, 19], [61, 52, 27], [58, 63, 35], [66, 71, 31]].map(([direct, search, social], i) => ({ label: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i], values: { direct: direct * 100, search: search * 100, social: social * 100 } }));
+const REVIEWS = [
+  { id: 'a', name: 'Marta', stars: 5, title: 'Quiet and quick', text: 'Boils faster than our old one and you can talk next to it. The handle stays cool.', date: 'Dec 18' },
+  { id: 'b', name: 'Devon', stars: 4, title: 'Great, short cable', text: 'Everything I hoped for. I just wish the cable were a little longer.', date: 'Dec 11' },
+  { id: 'c', name: 'Ines', stars: 5, title: 'Pours without drips', text: 'The spout makes pour-over coffee easy. Worth the price.', date: 'Dec 2' },
+  { id: 'd', name: 'Paul', stars: 2, title: 'Lid got loose', text: 'The lid started to wobble after a month. Support is sending a new one.', date: 'Nov 27' },
+  { id: 'e', name: 'Sofia', stars: 4, text: 'Looks lovely on the counter, and my kids can read the temperature.', date: 'Nov 19' }
+];
 
 function Customers({ settings, small }: Demo) {
   const [rows, setRows] = useState(CUSTOMERS);
@@ -118,5 +126,19 @@ export const LEDGER: Entry[] = [
     ],
     usage: a => `import YearGrid from '@/components/juice/year-grid';\n\n<YearGrid${a}\n  days={[{ date: '2026-12-31', value: 4 }]}\n  unit={['workout', 'workouts']}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small} scale={0.5}><YearGrid {...settings} {...(small && { weeks: 34 })} days={RUNS} end="2026-12-31" label="Workouts in 2026" unit={['workout', 'workouts']} /></Fit>
+  },
+  {
+    slug: 'review-filter', category: 'components', name: 'Review Filter',
+    about: 'Ratings that answer back. Press a bar in the summary and only those reviews stay, sliding up to close the gaps.',
+    tip: 'Press the bar for four stars, then press it again.',
+    draws: 'HTML and SVG', idle: 'Runs only when something changes', reduced: 'Filters at once',
+    props: [
+      plain('reviews', '{ id, name, stars, title?, text, date? }[]', 'required', 'The reviews you show.'),
+      plain('counts', '[n1, n2, n3, n4, n5]', 'from the reviews', 'Star counts when you have more reviews than you load.'),
+      plain('star', 'string', "'#f5a524'", 'Color of the stars.'),
+      number('duration', 'How long the reviews take to move, in milliseconds.', 460, 150, 1500, 10), box
+    ],
+    usage: a => `import ReviewFilter from '@/components/juice/review-filter';\n\n<ReviewFilter${a}\n  reviews={[{ id: '1', name: 'Marta', stars: 5, text: 'Boils faster than our old one.' }]}\n/>`,
+    Demo: ({ settings, small }) => <Fit small={small} scale={0.5}><ReviewFilter {...settings} reviews={small ? REVIEWS.slice(0, 2) : REVIEWS} /></Fit>
   }
 ];
