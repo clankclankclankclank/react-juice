@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import GlideTable from '@/components/juice/glide-table';
+import MetricTile from '@/components/juice/metric-tile';
 import StackBars from '@/components/juice/stack-bars';
 import { number, plain, type Entry, type Settings } from './entry';
 import { Fit } from './fit';
@@ -17,6 +18,9 @@ const COLUMNS = [
   { key: 'spend', label: 'Spend', align: 'right' as const, bar: true, render: (row: typeof CUSTOMERS[number]) => money(row.spend) },
   { key: 'seen', label: 'Last seen', align: 'right' as const, render: (row: typeof CUSTOMERS[number]) => row.seen === 1 ? 'Yesterday' : `${row.seen} days ago` }
 ];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const REVENUE = [18200, 19100, 18700, 21400, 22900, 22100, 24800, 26300, 25700, 28900, 31200, 34600];
+const CHURN = [4.1, 4.3, 3.9, 3.8, 3.9, 3.4, 3.5, 3.1, 2.9, 3.0, 2.6, 2.4];
 const CHANNELS = [{ key: 'direct', label: 'Direct' }, { key: 'search', label: 'Search' }, { key: 'social', label: 'Social' }];
 const TRAFFIC = [[42, 31, 12], [48, 36, 15], [45, 41, 22], [53, 44, 19], [61, 52, 27], [58, 63, 35], [66, 71, 31]].map(([direct, search, social], i) => ({ label: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i], values: { direct: direct * 100, search: search * 100, social: social * 100 } }));
 
@@ -69,5 +73,27 @@ export const LEDGER: Entry[] = [
     ],
     usage: a => `import StackBars from '@/components/juice/stack-bars';\n\n<StackBars${a}\n  label="Visits"\n  series={[{ key: 'direct', label: 'Direct' }, { key: 'search', label: 'Search' }]}\n  data={[{ label: 'Mon', values: { direct: 4200, search: 3100 } }]}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small} scale={0.58}><StackBars {...settings} label="Visits this week" series={CHANNELS} data={TRAFFIC} /></Fit>
+  },
+  {
+    slug: 'metric-tile', category: 'components', name: 'Metric Tile',
+    about: 'One number from a dashboard with its trend. Run along the line and the number rewinds to that day.',
+    tip: 'Move your pointer along the line.',
+    draws: 'HTML and SVG', idle: 'Sleeps once the number has settled', reduced: 'Shows each number at once',
+    props: [
+      plain('label', 'string', 'required', 'What is measured.'),
+      plain('points', '{ label, value }[]', 'required', 'Readings from oldest to newest. The last one is the big number.'),
+      plain('previous', 'number', 'the first reading', 'What the change is compared with.'),
+      plain('format', '(value: number) => string', '', 'Writes the number.'),
+      plain('good', "'up' | 'down'", "'up'", 'Whether more is good news. Decides the color of the change.'),
+      plain('note', 'string', '', 'Words after the change.'),
+      number('height', 'Height of the line in pixels.', 64, 30, 140, 2), box
+    ],
+    usage: a => `import MetricTile from '@/components/juice/metric-tile';\n\n<MetricTile${a}\n  label="Revenue"\n  points={months.map(month => ({ label: month.name, value: month.revenue }))}\n  format={value => \`$\${Math.round(value).toLocaleString()}\`}\n  note="since January"\n/>`,
+    Demo: ({ settings, small }) => (
+      <Fit small={small} scale={0.62}><div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 14, width: 540, maxWidth: '100%' }}>
+        <MetricTile {...settings} label="Revenue" points={REVENUE.map((value, i) => ({ label: MONTHS[i], value }))} format={money} note="since January" />
+        <MetricTile {...settings} label="Churn" good="down" points={CHURN.map((value, i) => ({ label: MONTHS[i], value }))} format={value => `${value.toFixed(1)}%`} note="since January" />
+      </div></Fit>
+    )
   }
 ];
