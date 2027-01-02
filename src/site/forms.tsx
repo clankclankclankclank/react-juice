@@ -1,12 +1,17 @@
+import { useState } from 'react';
 import CrowdRange from '@/components/juice/crowd-range';
 import MentionField from '@/components/juice/mention-field';
 import OneLineCard from '@/components/juice/one-line-card';
 import PickMany from '@/components/juice/pick-many';
+import PromiseButton from '@/components/juice/promise-button';
 import PromoField from '@/components/juice/promo-field';
 import QuickPoll from '@/components/juice/quick-poll';
-import { number, plain, toggle, type Entry } from './entry';
+import { number, plain, toggle, type Entry, type Settings } from './entry';
 import { Fit, wait } from './fit';
 
+type Demo = { settings: Settings; small?: boolean };
+
+// A fixed spread of nightly prices, so the page looks the same on the server and in the browser.
 const NIGHTS = Array.from({ length: 420 }, (_, i) => {
   const r = (n: number) => Math.abs(Math.sin(i * n) * 9973) % 1;
   return Math.round(Math.min(498, i % 9 ? 44 + (r(12.9) + r(4.1) + r(7.7)) * 92 : 300 + (r(3.3) + r(8.8)) * 88));
@@ -17,6 +22,19 @@ const PEOPLE = [
 ];
 const SKILLS = ['Accessibility', 'Animation', 'Branding', 'Copywriting', 'Figma', 'Illustration', 'Prototyping', 'React', 'Research', 'TypeScript'].map(label => ({ value: label.toLowerCase(), label }));
 const POLL = [{ id: 'week', label: 'A four-day week', votes: 412 }, { id: 'remote', label: 'Work from anywhere', votes: 388 }, { id: 'hours', label: 'Flexible hours', votes: 203 }, { id: 'budget', label: 'A learning budget', votes: 91 }];
+
+function Save({ settings, small }: Demo) {
+  const [tries, setTries] = useState(0);
+  return (
+    <Fit small={small}>
+      <div style={{ display: 'grid', gap: 18, justifyItems: 'center' }}>
+        <PromiseButton {...settings} busy="Saving" done="Saved" action={() => wait(1300)}>Save changes</PromiseButton>
+        {/* Fails the first time, to show what happens. */}
+        <PromiseButton {...settings} busy="Sending" done="Sent" failed="No connection. Try again" action={async () => { await wait(1100); setTries(tries + 1); if (tries % 2 === 0) throw new Error('offline'); }}>Send invoice</PromiseButton>
+      </div>
+    </Fit>
+  );
+}
 
 const box = plain('className, style', 'string, CSSProperties', '', 'Passed to the outer element.');
 export const FORMS: Entry[] = [
@@ -120,5 +138,20 @@ export const FORMS: Entry[] = [
     ],
     usage: a => `import QuickPoll from '@/components/juice/quick-poll';\n\n<QuickPoll${a}\n  question="What matters most in a job?"\n  options={[\n    { id: 'remote', label: 'Work from anywhere', votes: 388 },\n    { id: 'hours', label: 'Flexible hours', votes: 203 }\n  ]}\n  onVote={id => sendVote(id)}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 400, maxWidth: '100%' }}><QuickPoll {...settings} question="Which perk would you choose?" options={POLL} /></div></Fit>
+  },
+  {
+    slug: 'promise-button', category: 'micro', name: 'Promise Button',
+    about: 'A button that runs your async work and tells the truth about it: waiting, done, or failed and ready to retry.',
+    tip: 'The second button fails the first time. Press it again.',
+    draws: 'HTML and SVG', idle: 'Runs only while your work does', reduced: 'Changes its label without moving',
+    props: [
+      plain('action', '() => Promise<unknown>', 'required', 'Your work. The button waits for it, and shows the failure if it throws.'),
+      plain('children', 'ReactNode', 'required', 'The first label.'),
+      plain('busy, done, failed', 'string', "'Saving', 'Saved', …", 'Labels for the other states.'),
+      number('reset', 'Seconds before the first label comes back. 0 keeps the result.', 2.4, 0, 8, 0.2),
+      toggle('disabled', 'Turns the button off.', false), box
+    ],
+    usage: a => `import PromiseButton from '@/components/juice/promise-button';\n\n<PromiseButton${a} action={() => saveProfile(form)} busy="Saving" done="Saved">\n  Save changes\n</PromiseButton>`,
+    Demo: Save
   }
 ];
