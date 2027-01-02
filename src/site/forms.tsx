@@ -1,7 +1,12 @@
+import CrowdRange from '@/components/juice/crowd-range';
 import PickMany from '@/components/juice/pick-many';
 import { number, plain, type Entry } from './entry';
 import { Fit } from './fit';
 
+const NIGHTS = Array.from({ length: 420 }, (_, i) => {
+  const r = (n: number) => Math.abs(Math.sin(i * n) * 9973) % 1;
+  return Math.round(Math.min(498, i % 9 ? 44 + (r(12.9) + r(4.1) + r(7.7)) * 92 : 300 + (r(3.3) + r(8.8)) * 88));
+});
 const SKILLS = ['Accessibility', 'Animation', 'Branding', 'Copywriting', 'Figma', 'Illustration', 'Prototyping', 'React', 'Research', 'TypeScript'].map(label => ({ value: label.toLowerCase(), label }));
 
 const box = plain('className, style', 'string, CSSProperties', '', 'Passed to the outer element.');
@@ -23,5 +28,25 @@ export const FORMS: Entry[] = [
     ],
     usage: a => `import PickMany from '@/components/juice/pick-many';\n\n<PickMany${a}\n  label="Skills"\n  options={[\n    { value: 'react', label: 'React' },\n    { value: 'figma', label: 'Figma' }\n  ]}\n  onValueChange={setSkills}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 400, maxWidth: '100%', paddingBottom: 210 }}><PickMany {...settings} label="What are you good at?" options={SKILLS} defaultValue={['react', 'animation']} placeholder="Search skills" /></div></Fit>
+  },
+  {
+    slug: 'crowd-range', category: 'components', name: 'Crowd Range',
+    about: 'A range slider that shows how many results sit at each value, and lets go of the ones you leave out.',
+    tip: 'Drag either handle and watch the count.',
+    draws: 'HTML and CSS', idle: 'Runs only when something changes', reduced: 'Bars change at once',
+    props: [
+      plain('label', 'string', 'required', 'What is being filtered.'),
+      plain('values', 'number[]', 'required', 'Every price, size or age you have. The bars are counted from these.'),
+      plain('value, defaultValue', '[number, number]', 'the full range', 'Lowest and highest value allowed.'),
+      plain('onValueChange', '(range, matches) => void', '', 'Receives the range and how many values are inside it.'),
+      plain('min, max', 'number', 'from the values', 'Ends of the slider.'),
+      plain('format', '(value: number) => string', 'String', 'Writes the two values, for example as money.'),
+      plain('unit', '[string, string]', "['result', 'results']", 'Name of one result and of several.'),
+      number('bars', 'Number of bars.', 36, 8, 60, 1),
+      number('height', 'Height of the tallest bar in pixels.', 84, 30, 160, 2),
+      number('step', 'Distance between two values.', 5, 1, 50, 1), box
+    ],
+    usage: a => `import CrowdRange from '@/components/juice/crowd-range';\n\n<CrowdRange${a}\n  label="Price per night"\n  values={stays.map(stay => stay.price)}\n  format={price => \`$\${price}\`}\n  unit={['stay', 'stays']}\n  onValueChange={setRange}\n/>`,
+    Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 400, maxWidth: '100%' }}><CrowdRange {...settings} label="Price per night" values={NIGHTS} min={40} max={500} defaultValue={[110, 240]} format={price => `$${price}`} unit={['stay', 'stays']} /></div></Fit>
   }
 ];
