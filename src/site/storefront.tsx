@@ -1,11 +1,14 @@
-import { type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import ChatThread, { type ChatMessage } from '@/components/juice/chat-thread';
 import LaneBoard from '@/components/juice/lane-board';
 import OpenSlots from '@/components/juice/open-slots';
 import SeatPricing from '@/components/juice/seat-pricing';
 import SwatchCard from '@/components/juice/swatch-card';
 import TidyCart from '@/components/juice/tidy-cart';
-import { number, plain, type Entry } from './entry';
+import { number, plain, type Entry, type Settings } from './entry';
 import { Fit, wait } from './fit';
+
+type Demo = { settings: Settings; small?: boolean };
 
 /** One armchair in any fabric, drawn for the product card. */
 const Chair = ({ seat, side, dark }: { seat: string; side: string; dark: string }) => (
@@ -42,6 +45,25 @@ const CARDS = [
   { id: '1', lane: 'todo', title: 'Write the welcome email', foot: 'Due Friday' }, { id: '2', lane: 'todo', title: 'Shorter sign-up form', foot: 'Design' }, { id: '3', lane: 'todo', title: 'Ask five customers about exports' },
   { id: '4', lane: 'doing', title: 'Dark mode for invoices', foot: 'Design' }, { id: '5', lane: 'doing', title: 'Speed up search', foot: 'Due Tuesday' }, { id: '6', lane: 'done', title: 'New pricing page', foot: 'Live since Monday' }
 ];
+
+const ANSWERS = ['Yes, we can. What is the order number?', 'Got it. I changed the address and the parcel is still on time for Thursday.', 'Happy to help! Anything else I can look at?'];
+function Support({ settings, small }: Demo) {
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    { id: '1', text: 'Hi, this is Tom from support.' }, { id: '2', text: 'How can I help today?', note: '10:02' }, { id: '3', mine: true, text: 'I moved last week. Can you send my order to the new place?', note: '10:03' }, { id: '4', text: ANSWERS[0], note: '10:03' }
+  ]);
+  const [typing, setTyping] = useState(false);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const send = (text: string) => {
+    const turn = messages.filter(message => message.mine).length;
+    setMessages(all => [...all, { id: `${all.length + 1}`, mine: true, text, note: 'Now' }]);
+    timers.current.push(
+      setTimeout(() => setTyping(true), 700),
+      setTimeout(() => { setTyping(false); setMessages(all => [...all, { id: `${all.length + 1}`, text: ANSWERS[1 + (turn + 1) % 2], note: 'Now' }]); }, 2500)
+    );
+  };
+  return <Fit small={small} scale={0.58}><div style={{ width: 380, maxWidth: '100%' }}><ChatThread {...settings} name="Tom" messages={messages} typing={typing || !!small} onSend={send} /></div></Fit>;
+}
 
 const box = plain('className, style', 'string, CSSProperties', '', 'Passed to the outer element.');
 export const STOREFRONT: Entry[] = [
@@ -127,5 +149,22 @@ export const STOREFRONT: Entry[] = [
     ],
     usage: a => `import SeatPricing from '@/components/juice/seat-pricing';\n\n<SeatPricing${a}\n  tiers={[{ from: 1, price: 12 }, { from: 25, price: 9 }, { from: 75, price: 7 }]}\n  onValueChange={(seats, total) => setPlan({ seats, total })}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small} scale={0.56}><div style={{ width: 440, maxWidth: '100%' }}><SeatPricing {...settings} tiers={[{ from: 1, price: 12 }, { from: 25, price: 9 }, { from: 75, price: 7 }]} /></div></Fit>
+  },
+  {
+    slug: 'chat-thread', category: 'components', name: 'Chat Thread',
+    about: 'A chat window. Your words lift out of the text box into a bubble, and the typing dots grow into the reply.',
+    tip: 'Write something and press Enter.',
+    draws: 'HTML and CSS', idle: 'Moves only while someone is typing', reduced: 'Messages appear in place',
+    props: [
+      plain('messages', '{ id, text, mine?, note? }[]', 'required', 'The conversation, oldest first.'),
+      plain('onSend', '(text: string) => void', 'required', 'Receives what was written. Add it to messages.'),
+      plain('name', 'string', 'required', 'Who you are talking to.'),
+      plain('typing', 'boolean', 'false', 'Shows that the other side is writing.'),
+      plain('placeholder', 'string', "'Write a message'", 'Text in the empty box.'),
+      number('height', 'Height in pixels.', 420, 260, 640, 10),
+      number('bounce', 'How much a bubble springs when it lands.', 0.5, 0, 1, 0.05), box
+    ],
+    usage: a => `import ChatThread from '@/components/juice/chat-thread';\n\n<ChatThread${a}\n  name="Tom"\n  messages={messages}\n  typing={typing}\n  onSend={text => send(text)}\n/>`,
+    Demo: Support
   }
 ];
