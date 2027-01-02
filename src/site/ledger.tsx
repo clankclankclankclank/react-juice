@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import FilterPills from '@/components/juice/filter-pills';
 import GlideTable from '@/components/juice/glide-table';
 import MetricTile from '@/components/juice/metric-tile';
 import ReviewFilter from '@/components/juice/review-filter';
 import StackBars from '@/components/juice/stack-bars';
 import YearGrid from '@/components/juice/year-grid';
-import { number, plain, type Entry, type Settings } from './entry';
+import { number, plain, toggle, type Entry, type Settings } from './entry';
 import { Fit } from './fit';
 
 type Demo = { settings: Settings; small?: boolean };
@@ -37,6 +38,7 @@ const REVIEWS = [
   { id: 'd', name: 'Paul', stars: 2, title: 'Lid got loose', text: 'The lid started to wobble after a month. Support is sending a new one.', date: 'Nov 27' },
   { id: 'e', name: 'Sofia', stars: 4, text: 'Looks lovely on the counter, and my kids can read the temperature.', date: 'Nov 19' }
 ];
+const CUISINES = [{ id: 'open', label: 'Open now', count: 64 }, { id: 'veg', label: 'Vegetarian', count: 41 }, { id: 'italian', label: 'Italian', count: 23 }, { id: 'japanese', label: 'Japanese', count: 18 }, { id: 'garden', label: 'Garden', count: 12 }, { id: 'kids', label: 'Kids’ menu', count: 29 }, { id: 'late', label: 'Open late', count: 15 }, { id: 'dogs', label: 'Dogs welcome', count: 9 }];
 
 function Customers({ settings, small }: Demo) {
   const [rows, setRows] = useState(CUSTOMERS);
@@ -47,6 +49,9 @@ function Customers({ settings, small }: Demo) {
       {rows.length < CUSTOMERS.length && <button type="button" className="button" style={{ marginTop: 14 }} onClick={() => setRows(CUSTOMERS)}>Bring them back</button>}
     </Fit>
   );
+}
+function Food({ settings, small }: Demo) {
+  return <Fit small={small}><div style={{ width: 540, maxWidth: '100%' }}><FilterPills {...settings} label="Filter restaurants" filters={CUISINES} defaultValue={['veg']} /></div></Fit>;
 }
 
 const box = plain('className, style', 'string, CSSProperties', '', 'Passed to the outer element.');
@@ -140,5 +145,22 @@ export const LEDGER: Entry[] = [
     ],
     usage: a => `import ReviewFilter from '@/components/juice/review-filter';\n\n<ReviewFilter${a}\n  reviews={[{ id: '1', name: 'Marta', stars: 5, text: 'Boils faster than our old one.' }]}\n/>`,
     Demo: ({ settings, small }) => <Fit small={small} scale={0.5}><ReviewFilter {...settings} reviews={small ? REVIEWS.slice(0, 2) : REVIEWS} /></Fit>
+  },
+  {
+    slug: 'filter-pills', category: 'micro', name: 'Filter Pills',
+    about: 'Filters for a list or a shop. The ones you turn on move to the front, so what is active is always in view.',
+    tip: 'Turn on two or three, then clear them all.',
+    draws: 'HTML and CSS', idle: 'Runs only when something changes', reduced: 'Changes places at once',
+    props: [
+      plain('label', 'string', 'required', 'What is filtered, for screen readers.'),
+      plain('filters', '{ id, label, count? }[]', 'required', 'The filters in their usual order.'),
+      plain('value, defaultValue', 'string[]', '[]', 'Active filters.'),
+      plain('onValueChange', '(value: string[]) => void', '', 'Receives the active filters.'),
+      plain('clearLabel', 'string', "'Clear'", 'Text of the button that turns everything off.'),
+      number('duration', 'How long a pill takes to reach its place, in milliseconds.', 460, 150, 1500, 10),
+      toggle('still', 'Keeps everything in place instead.', false), box
+    ],
+    usage: a => `import FilterPills from '@/components/juice/filter-pills';\n\n<FilterPills${a}\n  label="Filter restaurants"\n  filters={[{ id: 'open', label: 'Open now', count: 64 }, { id: 'veg', label: 'Vegetarian', count: 41 }]}\n  onValueChange={setFilters}\n/>`,
+    Demo: Food
   }
 ];
