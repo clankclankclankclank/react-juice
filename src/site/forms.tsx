@@ -3,6 +3,7 @@ import MentionField from '@/components/juice/mention-field';
 import OneLineCard from '@/components/juice/one-line-card';
 import PickMany from '@/components/juice/pick-many';
 import PromoField from '@/components/juice/promo-field';
+import QuickPoll from '@/components/juice/quick-poll';
 import { number, plain, toggle, type Entry } from './entry';
 import { Fit, wait } from './fit';
 
@@ -15,6 +16,7 @@ const PEOPLE = [
   { id: 'jonas', name: 'Jonas Weber', about: 'Engineering' }, { id: 'priya', name: 'Priya Nair', about: 'Engineering' }, { id: 'luca', name: 'Luca Romano', about: 'Sales' }
 ];
 const SKILLS = ['Accessibility', 'Animation', 'Branding', 'Copywriting', 'Figma', 'Illustration', 'Prototyping', 'React', 'Research', 'TypeScript'].map(label => ({ value: label.toLowerCase(), label }));
+const POLL = [{ id: 'week', label: 'A four-day week', votes: 412 }, { id: 'remote', label: 'Work from anywhere', votes: 388 }, { id: 'hours', label: 'Flexible hours', votes: 203 }, { id: 'budget', label: 'A learning budget', votes: 91 }];
 
 const box = plain('className, style', 'string, CSSProperties', '', 'Passed to the outer element.');
 export const FORMS: Entry[] = [
@@ -102,5 +104,21 @@ export const FORMS: Entry[] = [
     ],
     usage: a => `import PromoField from '@/components/juice/promo-field';\n\n<PromoField${a} total={cart.total} onApply={code => checkCode(code)} />`,
     Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 340, maxWidth: '100%' }}><PromoField {...settings} total={148} onApply={async code => { await wait(800); return code === 'FRESH20' ? 29.6 : null; }} /><p style={{ marginTop: 14, color: 'var(--muted-foreground)', fontSize: 14 }}>Demo code: FRESH20</p></div></Fit>
+  },
+  {
+    slug: 'quick-poll', category: 'components', name: 'Quick Poll',
+    about: 'A poll whose answers turn into the chart. Vote, and each button fills up to its share.',
+    tip: 'Choose an answer, change your mind, or press it again to take it back.',
+    draws: 'HTML and CSS', idle: 'Sleeps once the numbers have settled', reduced: 'Shows the result at once',
+    props: [
+      plain('question', 'string', 'required', 'Heading above the answers.'),
+      plain('options', '{ id, label, votes }[]', 'required', 'Votes so far, without the vote of the person looking at it.'),
+      plain('value, defaultValue', 'string | null', 'null', 'The chosen answer.'),
+      plain('onVote', '(id: string | null) => void', '', 'Receives the answer, or null when it is taken back.'),
+      number('duration', 'Seconds for the bars to fill.', 0.8, 0.2, 2, 0.1),
+      toggle('open', 'Shows the results before anyone has voted.', false), box
+    ],
+    usage: a => `import QuickPoll from '@/components/juice/quick-poll';\n\n<QuickPoll${a}\n  question="What matters most in a job?"\n  options={[\n    { id: 'remote', label: 'Work from anywhere', votes: 388 },\n    { id: 'hours', label: 'Flexible hours', votes: 203 }\n  ]}\n  onVote={id => sendVote(id)}\n/>`,
+    Demo: ({ settings, small }) => <Fit small={small}><div style={{ width: 400, maxWidth: '100%' }}><QuickPoll {...settings} question="Which perk would you choose?" options={POLL} /></div></Fit>
   }
 ];
