@@ -10,6 +10,8 @@ export interface StackBarsProps {
   mode?: 'stacked' | 'side';
   defaultMode?: 'stacked' | 'side';
   onModeChange?: (mode: 'stacked' | 'side') => void;
+  /** Names of the two views, and of the switch between them. */
+  views?: { stacked: string; side: string; label: string };
   format?: (value: number) => string;
   /** Height of the plot in pixels. */
   height?: number;
@@ -38,7 +40,7 @@ function Count({ value, format }: { value: number; format: (value: number) => st
 
 /** A bar chart that unstacks. The same bars slide apart to compare, then climb back on top of each other for the total. */
 export default function StackBars({
-  label, series, data, mode, defaultMode = 'stacked', onModeChange, format = whole, height = 210, thickness = 22, duration = 620, className, style
+  label, series, data, mode, defaultMode = 'stacked', onModeChange, views = { stacked: 'Total', side: 'Compare', label: 'Layout' }, format = whole, height = 210, thickness = 22, duration = 620, className, style
 }: StackBarsProps) {
   const [inner, setInner] = useState(defaultMode);
   const [hidden, setHidden] = useState<readonly string[]>([]);
@@ -68,9 +70,9 @@ export default function StackBars({
           <strong><Count value={shown.reduce((sum, one) => sum + total(one.key), 0)} format={format} /></strong>
           <small>{rows.length === 1 || !data.length ? rows[0]?.label : `${data[0].label} – ${data[data.length - 1].label}`}</small>
         </div>
-        <div role="group" aria-label="Layout" data-side={side}>
-          <button type="button" aria-pressed={!side} onClick={() => change('stacked')}>Total</button>
-          <button type="button" aria-pressed={side} onClick={() => change('side')}>Compare</button>
+        <div role="group" aria-label={views.label} data-side={side}>
+          <button type="button" aria-pressed={!side} onClick={() => change('stacked')}>{views.stacked}</button>
+          <button type="button" aria-pressed={side} onClick={() => change('side')}>{views.side}</button>
         </div>
       </figcaption>
       <div className="rj-bars-plot" style={{ height }} onPointerLeave={() => setAt(null)}>

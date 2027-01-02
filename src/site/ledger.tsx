@@ -86,6 +86,7 @@ export const LEDGER: Entry[] = [
       plain('data', '{ label, values }[]', 'required', 'One entry per bar. values holds a number for each series key.'),
       plain('mode, defaultMode', "'stacked' | 'side'", "'stacked'", 'How the bars stand.'),
       plain('onModeChange', '(mode) => void', '', 'Called when someone switches.'),
+      plain('views', '{ stacked, side, label }', '', 'Names of the two views, and of the switch.'),
       plain('format', '(value: number) => string', '', 'Writes the numbers.'),
       number('height', 'Height of the plot in pixels.', 210, 120, 400, 10),
       number('thickness', 'Width of one stacked bar in pixels.', 22, 8, 40, 1),
