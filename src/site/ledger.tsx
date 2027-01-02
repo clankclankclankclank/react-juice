@@ -2,6 +2,7 @@ import { useState } from 'react';
 import GlideTable from '@/components/juice/glide-table';
 import MetricTile from '@/components/juice/metric-tile';
 import StackBars from '@/components/juice/stack-bars';
+import YearGrid from '@/components/juice/year-grid';
 import { number, plain, type Entry, type Settings } from './entry';
 import { Fit } from './fit';
 
@@ -18,6 +19,11 @@ const COLUMNS = [
   { key: 'spend', label: 'Spend', align: 'right' as const, bar: true, render: (row: typeof CUSTOMERS[number]) => money(row.spend) },
   { key: 'seen', label: 'Last seen', align: 'right' as const, render: (row: typeof CUSTOMERS[number]) => row.seen === 1 ? 'Yesterday' : `${row.seen} days ago` }
 ];
+const wave = (i: number, n: number) => Math.abs(Math.sin(i * n) * 9973) % 1;
+const RUNS = Array.from({ length: 371 }, (_, i) => {
+  const rest = wave(i, 12.9) < 0.34 - (i % 7 === 6 ? 0.25 : 0);
+  return { date: new Date(Date.UTC(2026, 11, 31) - (370 - i) * 86_400_000).toISOString().slice(0, 10), value: rest ? 0 : Math.ceil(wave(i, 4.7) * 7 * (0.55 + 0.45 * Math.sin(i / 37))) + 1 };
+});
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const REVENUE = [18200, 19100, 18700, 21400, 22900, 22100, 24800, 26300, 25700, 28900, 31200, 34600];
 const CHURN = [4.1, 4.3, 3.9, 3.8, 3.9, 3.4, 3.5, 3.1, 2.9, 3.0, 2.6, 2.4];
@@ -95,5 +101,22 @@ export const LEDGER: Entry[] = [
         <MetricTile {...settings} label="Churn" good="down" points={CHURN.map((value, i) => ({ label: MONTHS[i], value }))} format={value => `${value.toFixed(1)}%`} note="since January" />
       </div></Fit>
     )
+  },
+  {
+    slug: 'year-grid', category: 'components', name: 'Year Grid',
+    about: 'A year of activity, one square per day. The days fill in like a wave, and a label follows the one you point at.',
+    tip: 'Point at a day, or press Tab and use the arrow keys.',
+    draws: 'HTML and CSS', idle: 'Still after the first wave', reduced: 'Shows every day at once',
+    props: [
+      plain('days', "{ date: 'YYYY-MM-DD', value }[]", 'required', 'One entry per day. Missing days count as zero.'),
+      plain('end', 'string', 'the latest day', 'Last day shown.'),
+      plain('unit', '[string, string]', "['event', 'events']", 'Name of one thing and of several.'),
+      plain('onPick', '(date, value) => void', '', 'Called when a day is pressed.'),
+      plain('label, locale', 'string', "'Activity', 'en'", 'Name for screen readers, and the language of the dates.'),
+      number('weeks', 'Number of weeks.', 53, 8, 53, 1),
+      number('cell', 'Size of one day in pixels.', 12, 8, 22, 1), box
+    ],
+    usage: a => `import YearGrid from '@/components/juice/year-grid';\n\n<YearGrid${a}\n  days={[{ date: '2026-12-31', value: 4 }]}\n  unit={['workout', 'workouts']}\n/>`,
+    Demo: ({ settings, small }) => <Fit small={small} scale={0.5}><YearGrid {...settings} {...(small && { weeks: 34 })} days={RUNS} end="2026-12-31" label="Workouts in 2026" unit={['workout', 'workouts']} /></Fit>
   }
 ];
