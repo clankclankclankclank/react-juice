@@ -42,10 +42,10 @@ Every component has a live demo with controls, its props and its full source. Al
 
 | Category | Count | What you'll find |
 | --- | ---: | --- |
-| [Components](https://reactjuice.dev/components?category=components) | 67 | Galleries, menus, cards, docks and pickers you can drag, flip and throw |
+| [Components](https://reactjuice.dev/components?category=components) | 67 | Forms, tables, charts, carts and booking, plus galleries, menus and cards you can drag and throw |
 | [Text](https://reactjuice.dev/components?category=text) | 30 | Headlines that fill, swell, flip, stretch and cast shadows |
 | [Backgrounds](https://reactjuice.dev/components?category=backgrounds) | 28 | Liquid, light, weather and a black hole, for whole sections |
-| [Micro](https://reactjuice.dev/components?category=micro) | 34 | Buttons, sliders, tabs and confirmations that answer your hand |
+| [Micro](https://reactjuice.dev/components?category=micro) | 34 | Buttons, filters, sliders, tabs and confirmations that answer your hand |
 
 ## Installation
 
